@@ -1,0 +1,50 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+
+    <!-- Matrimony = tab1 -->
+    <ion-tab-button 
+      tab="matrimony" 
+      href="/tabs/matrimony"
+      (click)="onTabClick('matrimony', $event)">
+      <ion-icon aria-hidden="true" name="heart"></ion-icon>
+      <ion-label>Matrimony</ion-label>
+    </ion-tab-button>
+
+    <!-- Business = tab2 -->
+    <ion-tab-button 
+      tab="business" 
+      href="/tabs/business"
+      (click)="onTabClick('business', $event)">
+      <ion-icon aria-hidden="true" name="storefront"></ion-icon>
+      <ion-label>Business</ion-label>
+    </ion-tab-button>
+
+    <!-- Home = tab3 -->
+    <ion-tab-button 
+      tab="home" 
+      href="/tabs/home"
+      (click)="onTabClick('home', $event)">
+      <ion-icon aria-hidden="true" name="home"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+
+    <!-- Volunteer = tab4 -->
+    <ion-tab-button 
+      tab="volunteer" 
+      href="/tabs/volunteer"
+      (click)="onTabClick('volunteer', $event)">
+      <ion-icon aria-hidden="true" name="people"></ion-icon>
+      <ion-label>Volunteer</ion-label>
+    </ion-tab-button>
+
+    <!-- More = tab5 -->
+    <ion-tab-button 
+      tab="more" 
+      href="/tabs/more"
+      (click)="onTabClick('more', $event)">
+      <ion-icon aria-hidden="true" name="ellipsis-horizontal-circle"></ion-icon>
+      <ion-label>More</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>

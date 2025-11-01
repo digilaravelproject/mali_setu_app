@@ -1,0 +1,627 @@
+// Business Details Page Styles - Ignore Dark Mode
+.business-details-container {
+  padding: 16px;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.loading-container, .error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  text-align: center;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.main-image-container {
+  position: relative;
+  margin-bottom: 20px;
+  
+  .main-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  
+  .verification-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+.section-heading {
+  margin-bottom: 16px;
+  
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000000 !important;
+  }
+}
+
+.starting-text {
+  margin-bottom: 20px;
+  
+  p {
+    margin: 0;
+    color: #333333 !important;
+    line-height: 1.5;
+  }
+}
+
+.contact-options {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  
+  .contact-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8f9fa !important;
+    min-width: 80px;
+    cursor: pointer;
+    
+    ion-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    
+    span {
+      font-size: 0.8rem;
+      color: #000000 !important;
+    }
+    
+    .wp-icon { color: #25D366 !important; }
+    .earth-icon { color: #007bff !important; }
+    .book-icon { color: #6c757d !important; }
+  }
+}
+
+.direction-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f8f9fa !important;
+  border-radius: 8px;
+  
+  .direction-left, .direction-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #000000 !important;
+  }
+  
+  .call-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #28a745 !important;
+    color: white !important;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    
+    .call-icon {
+      color: white !important;
+    }
+  }
+}
+
+.section-container {
+  margin-bottom: 30px;
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #000000 !important;
+    }
+  }
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  
+  .item-card {
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: #ffffff !important;
+    
+    &:active {
+      transform: scale(0.98);
+    }
+    
+    .item-image {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+    
+    .item-title {
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #000000 !important;
+    }
+    
+    .item-description {
+      font-size: 0.8rem;
+      color: #666666 !important;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .item-price {
+      font-weight: bold;
+      color: #28a745 !important;
+      font-size: 0.9rem;
+    }
+    
+    .item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .item-duration {
+        font-size: 0.8rem;
+        color: #666666 !important;
+      }
+    }
+  }
+}
+
+.add-buttons-section {
+  margin: 30px 0;
+  
+  .add-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    
+    .add-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #007bff !important;
+      color: white !important;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.gallery-section {
+  margin-bottom: 30px;
+  
+  h2 {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    color: #000000 !important;
+  }
+  
+  .gallery-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    
+    .gallery-img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+  }
+}
+
+.about-section, .contact-info-section, .address-section, .documents-section {
+  margin-bottom: 24px;
+  
+  h2 {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    color: #000000 !important;
+  }
+}
+
+.about-grid, .contact-grid {
+  display: grid;
+  gap: 12px;
+  
+  .about-item, .contact-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f8f9fa !important;
+    border-radius: 8px;
+    
+    .about-label {
+      color: #666666 !important;
+      font-weight: 500;
+    }
+    
+    .about-value {
+      color: #000000 !important;
+      font-weight: 500;
+    }
+  }
+}
+
+.contact-grid {
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    ion-icon {
+      font-size: 18px;
+      color: #666666 !important;
+    }
+    
+    span {
+      color: #000000 !important;
+    }
+  }
+}
+
+.documents-section {
+  .document-item {
+    margin-bottom: 16px;
+    
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      color: #000000 !important;
+    }
+    
+    p {
+      margin: 0;
+      color: #666666 !important;
+      background: #f8f9fa !important;
+      padding: 12px;
+      border-radius: 8px;
+    }
+  }
+}
+
+.footer-button-container {
+  margin: 30px 0;
+  text-align: center;
+  
+  .view-leads-btn {
+    padding: 16px 32px;
+    background: #007bff !important;
+    color: white !important;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    width: 100%;
+    max-width: 300px;
+    cursor: pointer;
+  }
+}
+
+// Force light theme on all elements
+ion-content {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+ion-header {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+ion-toolbar {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-title {
+  --color: #000000 !important;
+}
+
+ion-back-button {
+  --color: #000000 !important;
+}
+
+ion-button {
+  --background: #007bff !important;
+  --color: white !important;
+}
+
+ion-card {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+ion-card-header {
+  --background: #ffffff !important;
+}
+
+ion-card-title {
+  --color: #000000 !important;
+}
+
+ion-card-content {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+ion-badge {
+  --background: #6c757d !important;
+  --color: white !important;
+}
+
+// Responsive adjustments for all screen sizes
+
+// 375px to 667px (iPhone 6/7/8, X, etc.)
+@media (min-width: 375px) and (max-width: 667px) {
+  .business-details-container {
+    padding: 16px;
+    
+    .main-image-container .main-image {
+      height: 180px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// 414px to 896px (iPhone XR, 11, etc.)
+@media (min-width: 414px) and (max-width: 896px) {
+  .business-details-container {
+    padding: 18px;
+    
+    .main-image-container .main-image {
+      height: 200px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+}
+
+// 390px to 844px (iPhone 12/13 Pro)
+@media (min-width: 390px) and (max-width: 844px) {
+  .business-details-container {
+    padding: 17px;
+    
+    .main-image-container .main-image {
+      height: 190px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// 430px to 932px (iPhone 14 Pro Max)
+@media (min-width: 430px) and (max-width: 932px) {
+  .business-details-container {
+    padding: 20px;
+    
+    .main-image-container .main-image {
+      height: 220px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+}
+
+// 412px to 915px (Samsung Galaxy devices)
+@media (min-width: 412px) and (max-width: 915px) {
+  .business-details-container {
+    padding: 18px;
+    
+    .main-image-container .main-image {
+      height: 200px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// 360px to 740px (Various Android devices)
+@media (min-width: 360px) and (max-width: 740px) {
+  .business-details-container {
+    padding: 15px;
+    
+    .main-image-container .main-image {
+      height: 170px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    
+    .footer-button-container .view-leads-btn {
+      max-width: 280px;
+    }
+  }
+}
+
+// Tablets and larger screens
+@media (min-width: 768px) {
+  .business-details-container {
+    padding: 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    
+    .main-image-container .main-image {
+      height: 260px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    
+    .gallery-images {
+      grid-template-columns: repeat(4, 1fr);
+      
+      .gallery-img {
+        height: 100px;
+      }
+    }
+  }
+}
+
+// Larger tablets
+@media (min-width: 1024px) {
+  .business-details-container {
+    max-width: 800px;
+    
+    .main-image-container .main-image {
+      height: 300px;
+    }
+    
+    .items-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+// Adjustments for landscape orientation
+@media (max-height: 500px) and (orientation: landscape) {
+  .business-details-container {
+    .main-image-container .main-image {
+      height: 180px;
+    }
+    
+    .gallery-images .gallery-img {
+      width: 100px;
+      height: 75px;
+    }
+  }
+}
+
+// Adjust font sizes for very small screens
+@media (max-width: 340px) {
+  .business-details-container {
+    .section-heading h2 {
+      font-size: 1.3rem;
+    }
+    
+    .starting-text p {
+      font-size: 0.95rem;
+    }
+    
+    .contact-options .contact-option span {
+      font-size: 0.9rem;
+    }
+    
+    .gallery-section h2,
+    .about-section h2,
+    .contact-info-section h2,
+    .address-section h2,
+    .documents-section h2 {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+// Ensure proper spacing on all devices
+@media (max-width: 320px) {
+  .business-details-container {
+    padding: 12px;
+    
+    .contact-options {
+      flex-direction: column;
+      gap: 8px;
+      
+      .contact-option {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-width: auto;
+        
+        ion-icon {
+          margin-bottom: 0;
+          margin-right: 8px;
+        }
+      }
+    }
+    
+    .direction-section {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+  }
+}
+
+// Override any potential dark mode styles
+@media (prefers-color-scheme: dark) {
+  .business-details-container,
+  .loading-container,
+  .error-container,
+  ion-content,
+  ion-header,
+  ion-toolbar,
+  ion-card,
+  ion-card-header,
+  ion-card-content {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  .contact-options .contact-option,
+  .direction-section,
+  .about-item,
+  .contact-item,
+  .documents-section .document-item p {
+    background: #f8f9fa !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6,
+  p, span, div {
+    color: #000000 !important;
+  }
+}

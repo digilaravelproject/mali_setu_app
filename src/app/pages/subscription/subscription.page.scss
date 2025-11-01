@@ -1,0 +1,396 @@
+// Subscription Page Styles - Ignore Dark Mode
+:host {
+  --primary-color: #e53935;
+  --text-color: #333333;
+  --text-muted: #666666;
+  --border-color: #e0e0e0;
+  --bg-color: #fafafa;
+  --card-bg: #ffffff;
+  --divider-color: #eeeeee;
+}
+
+/* Force light theme on all elements */
+ion-content {
+  --background: #fafafa !important;
+}
+
+.subscription-content {
+  --background: #fafafa !important;
+  background: #fafafa !important;
+}
+
+.container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fafafa !important;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: #333333 !important;
+  text-align: start;
+}
+
+/* Plan card */
+.plan-card {
+  background: #ffffff !important;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin: 0 0 20px 0;
+  border: 1px solid #e0e0e0 !important;
+}
+
+.plan-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: #ffffff !important;
+  --color: #333333 !important;
+}
+
+.plan-label {
+  margin-left: 12px;
+}
+
+.plan-name {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0 0 4px 0;
+  color: #333333 !important;
+}
+
+.plan-price {
+  font-size: 16px;
+  margin: 0;
+  color: #e53935 !important;
+  font-weight: 600;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #666666 !important;
+  font-size: 14px;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+/* Terms container */
+.terms-container {
+  background: #ffffff !important;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0 !important;
+}
+
+.terms-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: #666666 !important;
+  text-align: center;
+}
+
+.terms-text a {
+  color: #666666 !important;
+  text-decoration: none;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: #e53935;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: #eeeeee !important;
+  margin: 20px 0;
+}
+
+/* Payment button */
+.payment-button {
+  border-radius: 10px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-weight: 600;
+  margin: 20px 0;
+  --background: #e53935 !important;
+  --color: white !important;
+  --background-hover: #d32f2f !important;
+  --background-activated: #c62828 !important;
+}
+
+/* Header styling */
+ion-header {
+  --background: #ffffff !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-toolbar {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --border-width: 0 0 1px 0 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-title {
+  --color: #333333 !important;
+  font-weight: 600;
+}
+
+ion-back-button {
+  --color: #333333 !important;
+}
+
+/* Card content */
+ion-card-content {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  padding: 16px !important;
+}
+
+/* Responsive design */
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+  }
+  
+  .plan-name {
+    font-size: 16px;
+  }
+  
+  .plan-price {
+    font-size: 15px;
+  }
+  
+  .terms-text {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 400px) {
+  .container {
+    padding: 14px;
+  }
+}
+
+@media (min-width: 401px) and (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .container {
+    padding: 24px;
+    max-width: 700px;
+  }
+  
+  .section-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+  
+  .plan-card {
+    margin-bottom: 24px;
+  }
+  
+  .plan-name {
+    font-size: 20px;
+  }
+  
+  .plan-price {
+    font-size: 18px;
+  }
+  
+  .terms-text {
+    font-size: 15px;
+  }
+  
+  .payment-button {
+    --padding-top: 18px;
+    --padding-bottom: 18px;
+    font-size: 16px;
+  }
+}
+
+/* Large screen styles */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 800px;
+  }
+}
+
+/* Specific device adjustments */
+@media (width: 375px) and (height: 667px) {
+  .container {
+    padding: 14px;
+  }
+}
+
+@media (width: 414px) and (height: 896px) {
+  .container {
+    padding: 18px;
+  }
+}
+
+@media (width: 390px) and (height: 844px) {
+  .plan-card {
+    border-radius: 14px;
+  }
+}
+
+@media (width: 412px) and (height: 915px) {
+  .terms-container {
+    padding: 18px;
+  }
+}
+
+@media (width: 360px) and (height: 740px) {
+  .plan-item {
+    --min-height: 60px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 320px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .section-title {
+    font-size: 17px;
+  }
+  
+  .plan-name {
+    font-size: 15px;
+  }
+  
+  .plan-price {
+    font-size: 14px;
+  }
+  
+  .terms-text {
+    font-size: 12px;
+  }
+}
+
+/* Height adjustments for content */
+@media (max-height: 600px) {
+  .container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+  .container {
+    padding: 10px;
+  }
+  
+  .plan-item {
+    --min-height: 50px;
+  }
+}
+
+/* Override any potential dark mode styles */
+@media (prefers-color-scheme: dark) {
+  :host {
+    --primary-color: #e53935 !important;
+    --text-color: #333333 !important;
+    --text-muted: #666666 !important;
+    --border-color: #e0e0e0 !important;
+    --bg-color: #fafafa !important;
+    --card-bg: #ffffff !important;
+    --divider-color: #eeeeee !important;
+  }
+
+  .subscription-content,
+  .container,
+  .plan-card,
+  .plan-item,
+  .terms-container,
+  ion-header,
+  ion-toolbar,
+  ion-card-content {
+    background: #ffffff !important;
+    color: #333333 !important;
+  }
+
+  .section-title,
+  .plan-name,
+  .plan-price,
+  .terms-text,
+  .terms-text a,
+  ion-title {
+    color: #333333 !important;
+  }
+
+  .original-price {
+    color: #666666 !important;
+  }
+
+  .divider {
+    background: #eeeeee !important;
+  }
+
+  .payment-button {
+    --background: #e53935 !important;
+  color: white !important;
+  }
+}
+
+/* Force checkbox to be visible */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e53935 !important;
+  border-radius: 3px;
+  background: white !important;
+}
+
+/* Ensure all text remains visible */
+* {
+  color: #333333 !important;
+}
+
+/* Additional overrides for Ionic components */
+ion-content {
+  color: #333333 !important;
+}
+
+ion-item {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+}
+
+ion-label {
+  --color: #333333 !important;
+}
+
+ion-card {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+}
+
+/* Button states */
+ion-button {
+  --background: #e53935 !important;
+  --background-hover: #d32f2f !important;
+  --background-activated: #c62828 !important;
+  --background-focused: #e53935 !important;
+  --color: white !important;
+  --color-hover: white !important;
+  --color-activated: white !important;
+  --color-focused: white !important;
+}

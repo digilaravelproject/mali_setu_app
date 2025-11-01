@@ -1,0 +1,150 @@
+<ion-header [translucent]="true" class="fixed-light-header ion-no-border">
+  <ion-toolbar class="details-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-btn">
+        <ion-icon slot="icon-only" class="arrow text-dark"name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title class="details-title">Category Details</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="loadCategoryDetails(category?.id || 0)" class="refresh-btn" [disabled]="!category">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="details-content">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-container">
+      <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+      <p class="loading-text">Loading category details...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-container">
+    <div class="error-content">
+      <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+      <h3 class="error-title">Unable to Load Details</h3>
+      <p class="error-message">{{ errorMessage }}</p>
+      <div class="action-buttons">
+        <ion-button (click)="goBack()" fill="outline" class="back-action-btn">
+          <ion-icon slot="start" name="arrow-back"></ion-icon>
+          Go Back
+        </ion-button>
+        <ion-button (click)="loadCategoryDetails(category?.id || 0)" class="retry-action-btn">
+          <ion-icon slot="start" name="reload"></ion-icon>
+          Try Again
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Details -->
+  <div *ngIf="category && !isLoading" class="category-details-container">
+    <div class="details-card">
+      <!-- Header Section -->
+      <div class="details-header">
+        <div class="category-image-section">
+          <img 
+            [src]="getImageUrl(category.photo)" 
+            [alt]="category.name"
+            class="details-image"
+            (error)="handleImageError($event)"
+          />
+          <div class="image-overlay-gradient"></div>
+        </div>
+        
+        <div class="header-content">
+          <div class="title-section">
+            <h1 class="category-title">{{ category.name }}</h1>
+            <div class="status-section">
+              <div class="status-badge" [class.active]="category.is_active">
+                {{ category.is_active ? 'Active' : 'Inactive' }}
+              </div>
+              <div class="category-id">ID: {{ category.id }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Content -->
+      <div class="details-content-section">
+        <!-- Description Section -->
+        <div class="detail-section">
+          <div class="section-header">
+            <ion-icon name="document-text-outline" class="section-icon"></ion-icon>
+            <h3 class="section-title">Description</h3>
+          </div>
+          <div class="section-content">
+            <p class="description-text">{{ category.description || 'No description provided' }}</p>
+          </div>
+        </div>
+
+        <!-- Metadata Section -->
+        <div class="metadata-grid">
+          <div class="metadata-item">
+            <div class="metadata-icon-container">
+              <ion-icon name="calendar-outline" class="metadata-icon"></ion-icon>
+            </div>
+            <div class="metadata-content">
+              <label class="metadata-label">Created Date</label>
+              <p class="metadata-value">{{ formatDate(category.created_at) }}</p>
+            </div>
+          </div>
+
+          <div class="metadata-item">
+            <div class="metadata-icon-container">
+              <ion-icon name="time-outline" class="metadata-icon"></ion-icon>
+            </div>
+            <div class="metadata-content">
+              <label class="metadata-label">Created Time</label>
+              <p class="metadata-value">{{ formatTime(category.created_at) }}</p>
+            </div>
+          </div>
+
+          <div class="metadata-item">
+            <div class="metadata-icon-container">
+              <ion-icon name="refresh-outline" class="metadata-icon"></ion-icon>
+            </div>
+            <div class="metadata-content">
+              <label class="metadata-label">Last Updated</label>
+              <p class="metadata-value">{{ formatDate(category.updated_at) }}</p>
+            </div>
+          </div>
+
+          <div class="metadata-item">
+            <div class="metadata-icon-container">
+              <ion-icon name="shield-checkmark-outline" class="metadata-icon"></ion-icon>
+            </div>
+            <div class="metadata-content">
+              <label class="metadata-label">Status</label>
+              <p class="metadata-value" [class.active-text]="category.is_active" [class.inactive-text]="!category.is_active">
+                {{ category.is_active ? 'Active' : 'Inactive' }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="additional-info">
+          <div class="info-item">
+            <ion-icon name="business-outline" class="info-icon"></ion-icon>
+            <span class="info-text">Business Category</span>
+          </div>
+          <div class="info-item">
+            <ion-icon name="layers-outline" class="info-icon"></ion-icon>
+            <span class="info-text">Management System</span>
+          </div>
+        </div>
+      </div>
+
+   
+    </div>
+  </div>
+</ion-content>

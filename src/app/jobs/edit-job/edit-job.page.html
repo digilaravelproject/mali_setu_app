@@ -1,0 +1,425 @@
+<ion-header [translucent]="true" class="ion-no-border custom-header force-light-header">
+  <ion-toolbar class="custom-toolbar force-light-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button 
+        defaultHref="/business-data" 
+        text="" 
+        class="custom-back-button force-dark-elements"
+        icon="arrow-back-outline"
+      ></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title force-dark-text">Edit Job</ion-title>
+    <ion-buttons slot="end">
+      <ion-button 
+        (click)="retryLoad()" 
+        [disabled]="loading" 
+        fill="clear" 
+        class="action-icon force-dark-elements"
+      >
+        <ion-icon 
+          slot="icon-only" 
+          name="refresh-outline"
+          aria-label="Refresh"
+        ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+
+<ion-content [fullscreen]="true" class="edit-job-content">
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-container">
+      <div class="loading-spinner"></div>
+      <p>Loading job details...</p>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card class="error-card">
+      <ion-card-content class="error-content">
+        <div class="error-icon-wrapper">
+          <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+        </div>
+        <h3>Unable to Load Job</h3>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()" class="retry-btn">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Edit Job Form -->
+  <div *ngIf="!loading && !error && job" class="edit-job-container">
+    <form [formGroup]="jobForm" (ngSubmit)="onSubmit()" class="job-form">
+      
+      <!-- Form Header -->
+      <div class="form-header">
+        <div class="header-icon">
+          <ion-icon name="create-outline"></ion-icon>
+        </div>
+        <h1 class="form-title">Edit Job Posting</h1>
+        <p class="form-subtitle">Update the job details below</p>
+      </div>
+
+      <!-- Basic Information Section -->
+      <section class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <ion-icon name="information-circle-outline" class="section-icon"></ion-icon>
+            Basic Information
+          </h2>
+          <p class="section-description">Core details about the job position</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Job Title -->
+          <div class="form-group full-width">
+            <label for="title" class="form-label">
+              Job Title *
+              <span class="required-indicator">*</span>
+            </label>
+            <input
+              type="text"
+              id="title"
+              formControlName="title"
+              placeholder="Enter job title"
+              class="form-input"
+              [class.error]="jobForm.get('title')?.invalid && jobForm.get('title')?.touched"
+            >
+            <div *ngIf="jobForm.get('title')?.invalid && jobForm.get('title')?.touched" class="error-message">
+              <span *ngIf="jobForm.get('title')?.errors?.['required']">Job title is required</span>
+              <span *ngIf="jobForm.get('title')?.errors?.['minlength']">Title must be at least 3 characters</span>
+            </div>
+          </div>
+
+          <!-- Job Type and Experience Level -->
+          <div class="form-group">
+            <label for="job_type" class="form-label">
+              Job Type *
+              <span class="required-indicator">*</span>
+            </label>
+            <select
+              id="job_type"
+              formControlName="job_type"
+              class="form-select"
+              [class.error]="jobForm.get('job_type')?.invalid && jobForm.get('job_type')?.touched"
+            >
+              <option value="">Select job type</option>
+              <option value="On-site">On-site</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+            <div *ngIf="jobForm.get('job_type')?.invalid && jobForm.get('job_type')?.touched" class="error-message">
+              Job type is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="experience_level" class="form-label">
+              Experience Level *
+              <span class="required-indicator">*</span>
+            </label>
+            <select
+              id="experience_level"
+              formControlName="experience_level"
+              class="form-select"
+              [class.error]="jobForm.get('experience_level')?.invalid && jobForm.get('experience_level')?.touched"
+            >
+              <option value="">Select level</option>
+              <option value="entry">Entry Level</option>
+              <option value="mid">Mid Level</option>
+              <option value="senior">Senior Level</option>
+              <option value="executive">Executive</option>
+            </select>
+            <div *ngIf="jobForm.get('experience_level')?.invalid && jobForm.get('experience_level')?.touched" class="error-message">
+              Experience level is required
+            </div>
+          </div>
+
+          <!-- Employment Type and Category -->
+          <div class="form-group">
+            <label for="employment_type" class="form-label">
+              Employment Type *
+              <span class="required-indicator">*</span>
+            </label>
+            <select
+              id="employment_type"
+              formControlName="employment_type"
+              class="form-select"
+              [class.error]="jobForm.get('employment_type')?.invalid && jobForm.get('employment_type')?.touched"
+            >
+              <option value="">Select type</option>
+              <option value="full-time">Full Time</option>
+              <option value="part-time">Part Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+            <div *ngIf="jobForm.get('employment_type')?.invalid && jobForm.get('employment_type')?.touched" class="error-message">
+              Employment type is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category" class="form-label">
+              Category *
+              <span class="required-indicator">*</span>
+            </label>
+            <input
+              type="text"
+              id="category"
+              formControlName="category"
+              placeholder="e.g., Software Development"
+              class="form-input"
+              [class.error]="jobForm.get('category')?.invalid && jobForm.get('category')?.touched"
+            >
+            <div *ngIf="jobForm.get('category')?.invalid && jobForm.get('category')?.touched" class="error-message">
+              Category is required
+            </div>
+          </div>
+
+          <!-- Location and Salary -->
+          <div class="form-group">
+            <label for="location" class="form-label">
+              Location *
+              <span class="required-indicator">*</span>
+            </label>
+            <input
+              type="text"
+              id="location"
+              formControlName="location"
+              placeholder="e.g., Pune, Maharashtra"
+              class="form-input"
+              [class.error]="jobForm.get('location')?.invalid && jobForm.get('location')?.touched"
+            >
+            <div *ngIf="jobForm.get('location')?.invalid && jobForm.get('location')?.touched" class="error-message">
+              Location is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="salary_range" class="form-label">
+              Salary Range *
+              <span class="required-indicator">*</span>
+            </label>
+            <input
+              type="text"
+              id="salary_range"
+              formControlName="salary_range"
+              placeholder="e.g., ₹60,000 - ₹80,000 per month"
+              class="form-input"
+              [class.error]="jobForm.get('salary_range')?.invalid && jobForm.get('salary_range')?.touched"
+            >
+            <div *ngIf="jobForm.get('salary_range')?.invalid && jobForm.get('salary_range')?.touched" class="error-message">
+              Salary range is required
+            </div>
+          </div>
+
+          <!-- Application Deadline -->
+          <div class="form-group full-width">
+            <label for="application_deadline" class="form-label">
+              Application Deadline *
+              <span class="required-indicator">*</span>
+            </label>
+            <input
+              type="date"
+              id="application_deadline"
+              formControlName="application_deadline"
+              class="form-input"
+              [class.error]="jobForm.get('application_deadline')?.invalid && jobForm.get('application_deadline')?.touched"
+            >
+            <div *ngIf="jobForm.get('application_deadline')?.invalid && jobForm.get('application_deadline')?.touched" class="error-message">
+              Application deadline is required
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Job Description Section -->
+      <section class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <ion-icon name="document-text-outline" class="section-icon"></ion-icon>
+            Job Description & Requirements
+          </h2>
+          <p class="section-description">Detailed information about the role and requirements</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Job Description -->
+          <div class="form-group full-width">
+            <label for="description" class="form-label">
+              Job Description *
+              <span class="required-indicator">*</span>
+            </label>
+            <textarea
+              id="description"
+              formControlName="description"
+              placeholder="Describe the job responsibilities, role, and expectations..."
+              rows="6"
+              class="form-textarea"
+              [class.error]="jobForm.get('description')?.invalid && jobForm.get('description')?.touched"
+            ></textarea>
+            <div class="character-count">
+              {{ jobForm.get('description')?.value?.length || 0 }}/2000 characters
+            </div>
+            <div *ngIf="jobForm.get('description')?.invalid && jobForm.get('description')?.touched" class="error-message">
+              <span *ngIf="jobForm.get('description')?.errors?.['required']">Job description is required</span>
+              <span *ngIf="jobForm.get('description')?.errors?.['minlength']">Description must be at least 50 characters</span>
+            </div>
+          </div>
+
+          <!-- Requirements -->
+          <div class="form-group full-width">
+            <label for="requirements" class="form-label">
+              Requirements
+            </label>
+            <textarea
+              id="requirements"
+              formControlName="requirements"
+              placeholder="List the required qualifications, skills, and experience..."
+              rows="4"
+              class="form-textarea"
+            ></textarea>
+            <div class="character-count">
+              {{ jobForm.get('requirements')?.value?.length || 0 }}/1000 characters
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Benefits Section -->
+      <section class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <ion-icon name="construct-outline" class="section-icon"></ion-icon>
+            Skills & Benefits
+          </h2>
+          <p class="section-description">Required skills and offered benefits</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Skills Required -->
+          <div class="form-group full-width">
+            <label for="skills_required" class="form-label">
+              Skills Required
+              <span class="helper-text">(Separate skills with commas)</span>
+            </label>
+            <input
+              type="text"
+              id="skills_required"
+              formControlName="skills_required"
+              placeholder="e.g., PHP, Laravel, MySQL, REST API"
+              class="form-input"
+            >
+            <div class="skills-preview" *ngIf="skillsArray.length > 0">
+              <span *ngFor="let skill of skillsArray" class="skill-tag">
+                {{ skill }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Benefits -->
+          <div class="form-group full-width">
+            <label for="benefits" class="form-label">
+              Benefits & Perks
+              <span class="helper-text">(Separate benefits with commas)</span>
+            </label>
+            <input
+              type="text"
+              id="benefits"
+              formControlName="benefits"
+              placeholder="e.g., Health insurance, Flexible hours, Paid time off"
+              class="form-input"
+            >
+            <div class="benefits-preview" *ngIf="benefitsArray.length > 0">
+              <span *ngFor="let benefit of benefitsArray" class="benefit-tag">
+                {{ benefit }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Job Status Section -->
+      <section class="form-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <ion-icon name="settings-outline" class="section-icon"></ion-icon>
+            Job Status
+          </h2>
+          <p class="section-description">Manage job visibility and status</p>
+        </div>
+
+        <div class="form-grid">
+          <!-- Job Status -->
+          <div class="form-group">
+            <label for="status" class="form-label">
+              Job Status
+            </label>
+            <select
+              id="status"
+              formControlName="status"
+              class="form-select"
+            >
+              <option value="pending">Pending</option>
+              <option value="active">Active</option>
+              <option value="closed">Closed</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+
+          <!-- Active Status -->
+          <div class="form-group">
+            <label class="form-label">Active Status</label>
+            <div class="toggle-group">
+              <label class="toggle-label">
+                <input
+                  type="checkbox"
+                  formControlName="is_active"
+                  class="toggle-input"
+                >
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">
+                  {{ jobForm.get('is_active')?.value ? 'Active' : 'Inactive' }}
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <section class="action-section">
+        <div class="action-buttons">
+          <button
+            type="button"
+            (click)="cancelEdit()"
+            class="btn btn-secondary"
+            [disabled]="submitting"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+            Cancel
+          </button>
+          
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="jobForm.invalid || submitting"
+          >
+            <ion-icon name="checkmark-outline"></ion-icon>
+            {{ submitting ? 'Updating...' : 'Update' }}
+          </button>
+        </div>
+
+  
+      </section>
+    </form>
+  </div>
+</ion-content>

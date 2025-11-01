@@ -1,0 +1,128 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Business Dashboard</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="retryLoad()" [disabled]="loading">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <!-- Error Message -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card color="danger">
+      <ion-card-content>
+        <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Loading business data...</p>
+  </div>
+
+  <!-- Business Dashboard Content -->
+  <div *ngIf="!loading && !error" class="business-dashboard">
+    
+    <!-- Business Header - Show First Business -->
+    <div class="business-header" *ngIf="selectedBusiness" (click)="selectBusiness(selectedBusiness)">
+      <div class="business-info">
+        <h1 class="business-name">{{ selectedBusiness.business_name }}</h1>
+        <p class="business-type">{{ selectedBusiness.business_type | titlecase }} Business</p>
+        <p class="business-created">Created {{ getDaysSinceCreated() }}</p>
+        <p class="business-user-id" *ngIf="userHasBusinesses">Your Business</p>
+        <p class="business-user-id" *ngIf="!userHasBusinesses">Featured Business</p>
+      </div>
+      <ion-button fill="clear" class="contact-btn text-white" (click)="contactBusiness()">
+Enquiry      </ion-button>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-container">
+      <div class="tabs-navigation">
+        <button   class="tab-button pink-btn active" (click)="navigateToTotalBusiness()">All Businesses</button>
+        <button class="tab-button white-btn" routerLink="/business-list">My Business</button>
+      </div>
+    </div>
+
+    <!-- Leads Overview Card -->
+    <div class="leads-overview-card">
+      <ion-card>
+        <ion-card-content>
+          <div class="leads-overview">
+            <div class="leads-info">
+              <div class="leads-icon">
+                <ion-icon name="business-outline"></ion-icon>
+              </div>
+              <div class="leads-text">
+                <h3>Other Businesses</h3>
+                <p>Explore more business opportunities</p>
+              </div>
+            </div>
+            <div class="leads-count">
+              {{ otherBusinesses.length }}
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Recent Activity Section - Show 2nd & 3rd Businesses -->
+    <div class="section-header">
+      <h2>Other Businesses</h2>
+      <a class="view-all" (click)="viewAllLeads()">View all</a>
+    </div>
+
+    <!-- Activity List - Display 2nd & 3rd Businesses -->
+    <div class="leads-list">
+      <div *ngFor="let activity of recentLeads; let i = index" class="lead-card" (click)="selectLeadBusiness(activity)">
+        <ion-card>
+          <ion-card-content>
+            <div class="lead-row">
+              <div class="lead-info">
+                <h3>{{ activity.visitor_name }}</h3>
+                <p class="business-type">{{ getBusinessTypeFromId(activity.business_id) | titlecase }} Business</p>
+                <p class="location">{{ activity.visitor_location }}</p>
+                <p class="business-created">Created {{ formatDate(activity.created_at) }}</p>
+              </div>
+              <div class="lead-action">
+                <span class="status-badge" [class]="getStatusBadgeClass(activity.status)">{{ activity.status }}</span>
+                <a class="see-detail" (click)="selectLeadBusiness(activity)">See detail</a>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- No Activities Message -->
+    <div *ngIf="recentLeads.length === 0" class="empty-leads">
+      <ion-card>
+        <ion-card-content>
+          <ion-icon name="business-outline" class="empty-icon"></ion-icon>
+          <h3>No Other Businesses</h3>
+          <p>There are no other businesses to display at the moment.</p>
+          <ion-button expand="block" (click)="navigateToTotalBusiness()" class="ion-margin-top">
+            Explore All Businesses
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

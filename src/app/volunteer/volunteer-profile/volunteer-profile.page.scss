@@ -1,0 +1,589 @@
+// Force light mode for all elements
+:host {
+  --ion-background-color: #f8f9fa !important;
+  --ion-text-color: #333333 !important;
+}
+
+.volunteer-profile-content {
+  --background: #f8f9fa !important;
+  background: #f8f9fa !important;
+  
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+    background: #f8f9fa !important;
+    
+    .loading-spinner {
+      text-align: center;
+      background: #f8f9fa !important;
+      
+      ion-spinner {
+        width: 48px;
+        height: 48px;
+        --color: #C62D86 !important;
+      }
+      
+      p {
+        margin-top: 16px;
+        color: #666666 !important;
+        font-size: 16px;
+        background: transparent !important;
+      }
+    }
+  }
+  
+  .error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+    padding: 20px;
+    background: #f8f9fa !important;
+    
+    .error-content {
+      text-align: center;
+      max-width: 400px;
+      background: #f8f9fa !important;
+      
+      .error-icon {
+        font-size: 64px;
+        color: #ff6b6b !important;
+        margin-bottom: 20px;
+      }
+      
+      h3 {
+        color: #333333 !important;
+        margin-bottom: 12px;
+        font-weight: 600;
+        background: transparent !important;
+      }
+      
+      p {
+        color: #666666 !important;
+        margin-bottom: 24px;
+        line-height: 1.5;
+        background: transparent !important;
+      }
+      
+      .retry-btn {
+        --background: #C62D86 !important;
+        --background-activated: #8a1c5a !important;
+        --background-hover: #8a1c5a !important;
+        --border-radius: 12px;
+        --padding-top: 16px;
+        --padding-bottom: 16px;
+        font-weight: 600;
+        max-width: 200px;
+        margin: 0 auto;
+        --color: white !important;
+      }
+    }
+  }
+  
+  .profile-container {
+    padding-bottom: 40px;
+    background: #f8f9fa !important;
+  }
+  
+  .profile-header {
+    position: relative;
+    background: linear-gradient(135deg, #C62D86 0%, #8a1c5a 100%) !important;
+    padding: 20px 0 80px 0;
+    overflow: hidden;
+    
+    .header-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+          background: linear-gradient(135deg, #C62D86 0%, #8a1c5a 100%) !important;
+
+    //   background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.1)"><circle cx="20" cy="20" r="5"/><circle cx="80" cy="40" r="8"/><circle cx="40" cy="80" r="6"/></svg>');
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 16px;
+      
+        .back-btn {
+          --border-radius: 10px;
+          width: 44px;
+          height: 44px;
+          margin: 0;
+          
+          ion-icon {
+            font-size: 24px;
+          }
+        }
+      
+      .profile-info {
+        flex: 1;
+        
+        .profile-name {
+          color: white !important;
+          margin: 0;
+          font-size: 24px;
+          font-weight: 700;
+          background: transparent !important;
+        }
+      }
+    }
+  }
+  
+  .profile-content {
+    margin-top: -60px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 3;
+    background: transparent !important;
+  }
+  
+  .profile-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(198, 45, 134, 0.1) !important;
+    margin-bottom: 16px;
+    border: 1px solid rgba(198, 45, 134, 0.1) !important;
+    background: white !important;
+    --background: white !important;
+    
+    ion-card-header {
+      padding: 20px 20px 0 20px;
+      background: white !important;
+      
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333333 !important;
+        background: transparent !important;
+        
+        .title-icon {
+          color: #C62D86 !important;
+          font-size: 20px;
+        }
+      }
+    }
+    
+    ion-card-content {
+      padding: 16px 20px 20px 20px;
+      background: white !important;
+    }
+    
+    &.bio-card {
+      .bio-text {
+        color: #555555 !important;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 15px;
+        background: transparent !important;
+      }
+    }
+    
+    &.skills-card, &.interests-card {
+      .skills-container, .interests-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        background: transparent !important;
+        
+        .skill-tag, .interest-tag {
+          background: linear-gradient(135deg, #C62D86, #8a1c5a) !important;
+          color: white !important;
+          padding: 6px 12px;
+          border-radius: 20px;
+          font-size: 13px;
+          font-weight: 500;
+          box-shadow: 0 2px 8px rgba(198, 45, 134, 0.3);
+        }
+        
+        .no-data {
+          color: #999999 !important;
+          font-style: italic;
+          font-size: 14px;
+          background: transparent !important;
+        }
+      }
+    }
+    
+    &.experience-card {
+      .experience-text {
+        color: #555555 !important;
+        line-height: 1.5;
+        margin: 0;
+        font-size: 15px;
+        background: transparent !important;
+      }
+    }
+    
+    &.availability-card {
+      .availability-badge {
+        background: #e8f5e8 !important;
+        color: #2e7d32 !important;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: inline-block;
+        font-size: 14px;
+      }
+    }
+    
+    &.location-card {
+      .location-text {
+        color: #555555 !important;
+        margin: 0;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent !important;
+      }
+    }
+    
+    &.status-card {
+      .status-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: transparent !important;
+        
+        .status-info {
+          background: transparent !important;
+          
+          .status-badge {
+            background: #ffeb3b !important;
+            color: #333333 !important;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            
+            &.active {
+              background: #4caf50 !important;
+              color: white !important;
+            }
+          }
+          
+          .status-text {
+            color: #666666 !important;
+            font-size: 12px;
+            margin: 4px 0 0 0;
+            background: transparent !important;
+          }
+        }
+        
+        .last-updated {
+          background: transparent !important;
+          
+          p {
+            color: #999999 !important;
+            font-size: 12px;
+            margin: 0;
+            text-align: right;
+            background: transparent !important;
+          }
+        }
+      }
+    }
+  }
+  
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    background: transparent !important;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  .quick-actions-bottom {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: transparent !important;
+    
+    .update-btn {
+      --background: #C62D86 !important;
+      --background-activated: #8a1c5a !important;
+      --background-hover: #8a1c5a !important;
+      --border-radius: 12px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-weight: 600;
+      height: 50px;
+      --color: white !important;
+    }
+    
+    .refresh-bottom-btn {
+      --border-color: #C62D86 !important;
+      --color: #C62D86 !important;
+      --border-radius: 12px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-weight: 600;
+      height: 50px;
+    }
+  }
+  
+  // Edit Modal Styles
+  .edit-modal {
+    --border-radius: 20px 20px 0 0;
+    --background: #f8f9fa !important;
+    
+    .edit-modal-header {
+      --background: white !important;
+      background: white !important;
+      
+      ion-toolbar {
+        --background: white !important;
+        background: white !important;
+        
+        .modal-close-btn, .modal-save-btn {
+          --color: #C62D86 !important;
+        }
+        
+        .modal-title {
+          color: #333333 !important;
+          font-weight: 600;
+        }
+      }
+    }
+    
+    .edit-modal-content {
+      --background: #f8f9fa !important;
+      background: #f8f9fa !important;
+      
+      .edit-form {
+        background: transparent !important;
+        padding: 0;
+        
+        .form-item {
+          --background: white !important;
+          background: white !important;
+          --border-radius: 12px;
+          margin-bottom: 16px;
+          border-radius: 12px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+          
+          .form-label {
+            color: #333333 !important;
+            font-weight: 600;
+            margin-bottom: 8px;
+          }
+          
+          ion-input, ion-textarea, ion-select {
+            --padding-start: 0;
+            --padding-end: 0;
+            --background: white !important;
+            background: white !important;
+            --color: #333333 !important;
+          }
+          
+          .custom-textarea, .custom-input, .custom-select {
+            --background: white !important;
+            background: white !important;
+            --color: #333333 !important;
+            --placeholder-color: #999999 !important;
+          }
+        }
+      }
+      
+      .saving-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: #f8f9fa !important;
+        
+        ion-spinner {
+          width: 32px;
+          height: 32px;
+          --color: #C62D86 !important;
+          margin-bottom: 12px;
+        }
+        
+        p {
+          color: #666666 !important;
+          margin: 0;
+          background: transparent !important;
+        }
+      }
+      
+      .modal-actions-bottom {
+        padding: 20px 16px;
+        background: #f8f9fa !important;
+        
+        .update-bottom-btn {
+          --background: #C62D86 !important;
+          --background-activated: #8a1c5a !important;
+          --background-hover: #8a1c5a !important;
+          --border-radius: 12px;
+          --padding-top: 16px;
+          --padding-bottom: 16px;
+          font-weight: 600;
+          height: 50px;
+          --color: white !important;
+          
+          &:disabled {
+            --background: #cccccc !important;
+            --color: #666666 !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 360px) {
+  .volunteer-profile-content {
+    .profile-header .header-content {
+      flex-direction: row;
+      text-align: left;
+      gap: 12px;
+    }
+    
+    .profile-content {
+      margin-top: -70px;
+    }
+    
+    .profile-card {
+      border-radius: 12px;
+      
+      ion-card-header {
+        padding: 16px 16px 0 16px;
+      }
+      
+      ion-card-content {
+        padding: 12px 16px 16px 16px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .volunteer-profile-content {
+    .profile-content {
+      max-width: 700px;
+      margin: -60px auto 0 auto;
+      padding: 0 24px;
+    }
+  }
+}
+
+@media (min-width: 1025px) {
+  .volunteer-profile-content {
+    .profile-content {
+      max-width: 800px;
+      margin: -60px auto 0 auto;
+      padding: 0 32px;
+    }
+    
+    .details-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .quick-actions-bottom {
+      flex-direction: row;
+      
+      ion-button {
+        flex: 1;
+      }
+    }
+  }
+}
+
+// Specific screen size optimizations
+@media (width: 375px) and (height: 667px) {
+  .volunteer-profile-content .profile-header {
+    padding-bottom: 70px;
+  }
+}
+
+@media (width: 414px) and (height: 896px) {
+  .volunteer-profile-content .profile-header {
+    padding-bottom: 90px;
+  }
+}
+
+@media (width: 390px) and (height: 844px) {
+  .volunteer-profile-content .profile-header {
+    padding-bottom: 85px;
+  }
+}
+
+@media (width: 412px) and (height: 915px) {
+  .volunteer-profile-content .profile-header {
+    padding-bottom: 95px;
+  }
+}
+
+@media (width: 430px) and (height: 932px) {
+  .volunteer-profile-content .profile-header {
+    padding-bottom: 100px;
+  }
+}
+
+// Toast customization
+.custom-toast {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --background: #C62D86 !important;
+  --color: white !important;
+  
+  &.toast-success {
+    --background: #4caf50 !important;
+  }
+  
+  &.toast-danger {
+    --background: #f44336 !important;
+  }
+  
+  &.toast-warning {
+    --background: #ff9800 !important;
+  }
+  
+  &.toast-primary {
+    --background: #C62D86 !important;
+  }
+}
+
+// Force light mode for all Ionic components
+ion-content, ion-card, ion-item, ion-list, ion-header, ion-toolbar, ion-title, ion-button, ion-input, ion-textarea, ion-select, ion-label, ion-spinner {
+  --background: white !important;
+  background: white !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+// Override any dark mode styles
+@media (prefers-color-scheme: dark) {
+  :host {
+    --ion-background-color: #f8f9fa !important;
+    --ion-text-color: #333333 !important;
+  }
+  
+  .volunteer-profile-content {
+    --background: #f8f9fa !important;
+    background: #f8f9fa !important;
+  }
+  
+  ion-content, ion-card, ion-item, ion-list, ion-header, ion-toolbar, ion-title, ion-button, ion-input, ion-textarea, ion-select, ion-label, ion-spinner {
+    --background: white !important;
+    background: white !important;
+    --color: #333333 !important;
+    color: #333333 !important;
+  }
+}

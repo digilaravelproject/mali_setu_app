@@ -1,0 +1,179 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="businessId ? '/business-data/' + businessId : '/business-list'"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Product</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="create-product-content">
+  <div class="content-container">
+    
+    <!-- Business Info -->
+    <ion-card *ngIf="businessName" class="business-info-card">
+      <ion-card-content>
+        <div class="business-info">
+          <ion-icon name="business-outline" class="business-icon"></ion-icon>
+          <div class="business-details">
+            <h3>Adding product to:</h3>
+            <p class="business-name">{{ businessName }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Authentication Status -->
+    <ion-card class="auth-status-card" *ngIf="!authService.isLoggedIn()">
+      <ion-card-content>
+        <div class="auth-status invalid">
+          <ion-icon name="warning-outline"></ion-icon>
+          <span>Please login to create products</span>
+        </div>
+        <ion-button fill="outline" size="small" routerLink="/login">
+          Login Now
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Main Form -->
+    <ion-card class="main-card" [class.disabled]="!authService.isLoggedIn()">
+      <ion-card-content>
+        
+        <!-- Image Upload Section -->
+        <div class="image-section">
+          <h3>Product Images</h3>
+          <p class="section-subtitle">Upload images of your product (max 5)</p>
+          
+          <div class="image-preview-container" *ngIf="imagePreviews.length > 0">
+            <div class="image-preview" *ngFor="let image of imagePreviews; let i = index">
+              <img [src]="image" alt="Product image preview">
+              <ion-button fill="clear" class="remove-image-btn" (click)="removeImage(i)">
+                <ion-icon name="close-circle-outline" color="danger"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+          
+          <div class="upload-btn-container">
+            <ion-button 
+              fill="outline" 
+              class="upload-btn" 
+              (click)="triggerFileInput()"
+              [disabled]="!authService.isLoggedIn() || imagePreviews.length >= 5">
+              <ion-icon name="camera-outline" slot="start"></ion-icon>
+              {{ imagePreviews.length > 0 ? 'Add More Photos' : 'Upload Photos' }} 
+              ({{ imagePreviews.length }}/5)
+            </ion-button>
+            <input 
+              type="file" 
+              #fileInput 
+              style="display: none" 
+              multiple 
+              accept="image/*" 
+              (change)="onFileSelected($event)"
+              [disabled]="!authService.isLoggedIn()">
+          </div>
+          
+          <div class="image-note" *ngIf="imagePreviews.length === 0">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            Upload at least one product image (Max 5MB per image)
+          </div>
+        </div>
+
+        <!-- Product Form -->
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+          
+          <!-- Product Name -->
+          <div class="form-group">
+            <ion-label class="input-label">
+              Product Name *
+              <span class="character-count">{{ productForm.get('name')?.value?.length || 0 }}/100</span>
+            </ion-label>
+            <ion-input 
+              formControlName="name"
+              type="text" 
+              placeholder="Enter product name"
+              class="custom-input"
+              [class.invalid]="isFieldInvalid('name')"
+              [disabled]="!authService.isLoggedIn()">
+            </ion-input>
+            <div class="error-text" *ngIf="isFieldInvalid('name')">
+              <ion-icon name="warning-outline"></ion-icon>
+              {{ getFieldError('name') }}
+            </div>
+          </div>
+
+          <!-- Product Description -->
+          <div class="form-group">
+            <ion-label class="input-label">
+              Product Description *
+              <span class="character-count">{{ productForm.get('description')?.value?.length || 0 }}/500</span>
+            </ion-label>
+            <ion-textarea 
+              formControlName="description"
+              placeholder="Describe your product in detail (minimum 10 characters)"
+              class="custom-textarea"
+              rows="4"
+              [class.invalid]="isFieldInvalid('description')"
+              [disabled]="!authService.isLoggedIn()">
+            </ion-textarea>
+            <div class="error-text" *ngIf="isFieldInvalid('description')">
+              <ion-icon name="warning-outline"></ion-icon>
+              {{ getFieldError('description') }}
+            </div>
+            <div class="note-text" *ngIf="!isFieldInvalid('description') && productForm.get('description')?.value">
+              <ion-icon name="information-circle-outline"></ion-icon>
+              Describe features, specifications, and benefits
+            </div>
+          </div>
+
+          <!-- Product Price -->
+          <div class="form-group">
+            <ion-label class="input-label">Product Price (₹) *</ion-label>
+            <ion-input 
+              formControlName="cost"
+              type="number" 
+              placeholder="0.00"
+              class="custom-input"
+              [class.invalid]="isFieldInvalid('cost')"
+              [disabled]="!authService.isLoggedIn()">
+            </ion-input>
+            <div class="error-text" *ngIf="isFieldInvalid('cost')">
+              <ion-icon name="warning-outline"></ion-icon>
+              {{ getFieldError('cost') }}
+            </div>
+            <div class="note-text" *ngIf="!isFieldInvalid('cost') && productForm.get('cost')?.value">
+              <ion-icon name="information-circle-outline"></ion-icon>
+              Price in Indian Rupees
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <ion-button 
+            type="submit" 
+            expand="block" 
+            class="submit-btn"
+            [disabled]="!canSubmit()">
+            <ion-icon name="bag-outline" slot="start"></ion-icon>
+            Create Product
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Help Text -->
+    <div class="help-section" *ngIf="!authService.isLoggedIn()">
+      <ion-card color="light">
+        <ion-card-content>
+          <h4>Authentication Required</h4>
+          <p>You need to be logged in to create products for your business.</p>
+          <ion-button expand="block" routerLink="/login">
+            Login to Continue
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

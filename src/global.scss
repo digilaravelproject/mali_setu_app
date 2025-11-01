@@ -1,0 +1,241 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&display=swap');
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+// @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* use env and fallbacks so missing env doesn't break */
+ion-app, ion-content, html, body {
+  --ion-safe-area-top: env(safe-area-inset-top, 0px);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --ion-safe-area-left: env(safe-area-inset-left, 0px);
+  --ion-safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+/* Only apply to content areas — header will be handled naturally */
+ion-content {
+  padding-top: var(--ion-safe-area-top);
+  padding-bottom: var(--ion-safe-area-bottom);
+  padding-left: max(var(--ion-safe-area-left), 16px);
+  padding-right: max(var(--ion-safe-area-right), 16px);
+}
+
+/* small tweak to toolbar/title if you need extra space */
+ion-header ion-toolbar {
+  padding-top: var(--ion-safe-area-top);
+}
+
+
+
+
+
+
+// Remove all duplicate :root definitions and keep only these:
+
+:root {
+  --primary-color: #C62D86;
+  --background-color: #ffffff;
+  --text-color: #111111;
+  --card-background: #f8f8f8;
+  --border-color: #9e9e9e;
+  --placeholder-color: #9e9e9e;
+  --button-text: #111111;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #ffffff;
+  --button-inactive-text: #111111;
+  --header-bg: #ffffff;
+  --header-border: #e0e0e0;
+  --text-muted: #666666;
+  --soft-pink: #f8bbd0;
+}
+
+:root.dark {
+  --primary-color: #C62D86;
+  --background-color: #121212;
+  --text-color: #f5f5f5;
+  --card-background: #1e1e1e;
+  --border-color: #333333;
+  --placeholder-color: #888888;
+  --button-text: #ffffff;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #2a2a2a;
+  --button-inactive-text: #cccccc;
+  --header-bg: #1e1e1e;
+  --header-border: #333333;
+  --text-muted: #b0b0b0;
+  --soft-pink: #1a1a1a;
+}
+
+/* Apply vars globally */
+ion-app, ion-content, html, body {
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+// Remove or comment out this line:
+ @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ /* Global dark mode styles */
+body.dark {
+  --ion-background-color: #121212;
+  --ion-background-color-rgb: 18, 18, 18;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  --ion-border-color: #333333;
+  --ion-item-background: #1a1a1a;
+}
+
+body.light {
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: #000000;
+  --ion-text-color-rgb: 0, 0, 0;
+  --ion-border-color: #e0e0e0;
+  --ion-item-background: #ffffff;
+}
+
+/* Ensure all ion-content has proper background */
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+/* Set default body class */
+body {
+  @media (prefers-color-scheme: dark) {
+    &.dark {
+      --ion-background-color: #121212;
+      --ion-background-color-rgb: 18, 18, 18;
+      --ion-text-color: #ffffff;
+      --ion-text-color-rgb: 255, 255, 255;
+      --ion-border-color: #333333;
+      --ion-item-background: #1a1a1a;
+    }
+  }
+  
+  @media (prefers-color-scheme: light) {
+    &.light {
+      --ion-background-color: #ffffff;
+      --ion-background-color-rgb: 255, 255, 255;
+      --ion-text-color: #000000;
+      --ion-text-color-rgb: 0, 0, 0;
+      --ion-border-color: #e0e0e0;
+      --ion-item-background: #ffffff;
+    }
+  }
+}
+
+
+:host {
+  --page-padding: clamp(12px, 2.5vw, 20px);
+  --card-radius: 18px;
+  --soft-shadow: 0 6px 24px rgba(0,0,0,.06);
+  --text-1: #111827;
+  --text-2: #6b7280;
+  --primary: #C62D86;
+  --skyblue-color: #12b9e2;
+  --skyblue-hover: #0fa0c4;
+  --white-color: #fff;
+  --gray-300: #e0e0e0;
+  --gray-600: #6c757d;
+  --safe-area-top: 0px;
+  --safe-area-bottom: 0px;
+  
+  /* Consistent white colors - ignoring dark mode */
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --border-color: rgba(0,0,0,0.08);
+  --header-bg: #ffffff;
+  --search-bg: #ffffff;
+  --search-border: #e0e0e0;
+  --search-placeholder: #8b8b8b;
+  --icon-color: #000000;
+  --banner-filter: none;
+}
+
+
+/* Safe area insets for notches */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+}
+
+/* Apply safe areas to your app */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ensure content doesn't go under notch */
+.app-container {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}

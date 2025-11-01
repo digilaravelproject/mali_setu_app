@@ -1,0 +1,103 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="top-toolbar">
+    <!-- Back arrow -->
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <!-- Business Name + Enquiries Button -->
+    <div class="header-title">
+      <h1>Business Name</h1>
+      <ion-button size="small" class="enquiries-btn">Enquiries</ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="business-page">
+  <!-- Overview Section -->
+  <div class="overview-section">
+    <h2>Overview</h2>
+
+    <!-- Lead Square -->
+    <div class="lead-square">
+      <div class="lead-icon">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <div class="lead-text">Lead</div>
+      <div class="lead-count">12</div>
+    </div>
+  </div>
+
+  <!-- Recent Leads Section -->
+  <div class="recent-leads-section">
+    <div class="recent-leads-header">
+      <h3>Recent Leads</h3>
+      <ion-button fill="clear" class="view-all-btn">View All</ion-button>
+    </div>
+
+    <!-- Visitor Boxes -->
+    <div class="visitor-boxes">
+      <div class="visitor-box active">
+        <h4>Sarah Johnson</h4>
+        <p class="location">New York, NY</p>
+        <p class="date">2 hours ago</p>
+        <div class="see-details">See details</div>
+      </div>
+      <div class="visitor-box">
+        <h4>Michael Chen</h4>
+        <p class="location">San Francisco, CA</p>
+        <p class="date">5 hours ago</p>
+        <div class="see-details">See details</div>
+      </div>
+      <div class="visitor-box">
+        <h4>Emily Rodriguez</h4>
+        <p class="location">Chicago, IL</p>
+        <p class="date">Yesterday</p>
+        <div class="see-details">See details</div>
+      </div>
+      <div class="visitor-box">
+        <h4>David Kim</h4>
+        <p class="location">Boston, MA</p>
+        <p class="date">2 days ago</p>
+        <div class="see-details">See details</div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+
+
+
+
+
+
+<ion-content class="ion-padding">
+  <h2>Arrow & Chevron & Caret Icons</h2>
+
+  <p><ion-icon name="arrow-back"></ion-icon> arrow-back</p>
+  <p><ion-icon name="arrow-forward"></ion-icon> arrow-forward</p>
+  <p><ion-icon name="arrow-up"></ion-icon> arrow-up</p>
+  <p><ion-icon name="arrow-down"></ion-icon> arrow-down</p>
+
+  <p><ion-icon name="chevron-back"></ion-icon> chevron-back</p>
+  <p><ion-icon name="chevron-forward"></ion-icon> chevron-forward</p>
+  <p><ion-icon name="chevron-up"></ion-icon> chevron-up</p>
+  <p><ion-icon name="chevron-down"></ion-icon> chevron-down</p>
+
+  <p><ion-icon name="caret-back"></ion-icon> caret-back</p>
+  <p><ion-icon name="caret-forward"></ion-icon> caret-forward</p>
+  <p><ion-icon name="caret-up"></ion-icon> caret-up</p>
+  <p><ion-icon name="caret-down"></ion-icon> caret-down</p>
+
+  <p><ion-icon name="arrow-back-circle"></ion-icon> arrow-back-circle</p>
+  <p><ion-icon name="arrow-forward-circle"></ion-icon> arrow-forward-circle</p>
+  <p><ion-icon name="arrow-up-circle"></ion-icon> arrow-up-circle</p>
+  <p><ion-icon name="arrow-down-circle"></ion-icon> arrow-down-circle</p>
+
+  <p><ion-icon name="return-down-back"></ion-icon> return-down-back</p>
+  <p><ion-icon name="return-down-forward"></ion-icon> return-down-forward</p>
+  <p><ion-icon name="return-up-back"></ion-icon> return-up-back</p>
+  <p><ion-icon name="return-up-forward"></ion-icon> return-up-forward</p>
+</ion-content> 

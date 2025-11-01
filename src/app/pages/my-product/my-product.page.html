@@ -1,0 +1,40 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Products</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="products-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col 
+          size="12" 
+          size-sm="6" 
+          size-md="4" 
+          size-lg="3" 
+          *ngFor="let product of products"
+        >
+          <ion-card class="product-card">
+            <ion-card-content>
+              <!-- Product Header Row at Bottom -->
+              <div class="product-header">
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-actions">
+                  <ion-icon name="pencil" class="edit-icon" (click)="editProduct(product)"></ion-icon>
+                  <ion-icon name="trash" class="delete-icon" (click)="deleteProduct(product)"></ion-icon>
+                </div>
+              </div>
+
+              <!-- Product Contact Number just below header -->
+              <div class="product-contact">{{ product.contactNo }}</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

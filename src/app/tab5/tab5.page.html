@@ -1,0 +1,174 @@
+<ion-header class="ion-no-border ">
+  <ion-toolbar>
+    <!-- <ion-buttons slot="start">
+      <ion-button >
+        <ion-icon name="arrow-back" routerLink="/tabs" class="text-arrow"></ion-icon>
+      </ion-button>
+    </ion-buttons> -->
+  </ion-toolbar>
+
+  <!-- Second line: user info -->
+  <div class="header-user">
+    <div class="header-info">
+      <p class="header-small">Set at least one child to visible.</p>
+      <h2 class="header-name">{{ displayName }}</h2>
+      <p class="header-email">{{ userEmail }}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content>
+  <!-- General Section -->
+  <div class="section">
+    <h3 class="section-title">General</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item (click)="myprofile()">
+        <ion-icon name="person-outline" slot="start" class="menu-icon"></ion-icon>
+        My Profile
+      </ion-item>
+      <ion-item>
+        <ion-icon name="language-outline" slot="start" class="menu-icon"></ion-icon>
+        App Language
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- User Management Section -->
+  <div class="section">
+    <h3 class="section-title">User Management</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item>
+        <ion-icon name="checkmark-circle-outline" slot="start" class="menu-icon"></ion-icon>
+        User Approval
+      </ion-item>
+      <ion-item>
+        <ion-icon name="people-outline" slot="start" class="menu-icon"></ion-icon>
+        Active User
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Business Section -->
+  <div class="section">
+    <h3 class="section-title">Business</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item routerLink="/active-business"> 
+        <ion-icon name="business-outline" slot="start"   class="menu-icon"></ion-icon>
+        Active Business
+      </ion-item>
+      <ion-item>
+        <ion-icon name="checkmark-done-outline" slot="start" class="menu-icon"></ion-icon>
+        Business Approval
+      </ion-item>
+      <ion-item routerLink="/edit-details">
+        <ion-icon name="pricetags-outline" slot="start" class="menu-icon"></ion-icon>
+        Business Type
+      </ion-item>
+      <ion-item routerLink="/saved-business">
+        <ion-icon name="bookmark-outline" slot="start" class="menu-icon"></ion-icon>
+        Saved Business
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Volunteer Section -->
+  <div class="section">
+    <h3 class="section-title">Volunteer</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item>
+        <ion-icon name="heart-outline" slot="start" class="menu-icon"></ion-icon>
+        Active Volunteer
+      </ion-item>
+      <ion-item>
+        <ion-icon name="checkmark-done-circle-outline" slot="start" class="menu-icon"></ion-icon>
+        Volunteer Approval
+      </ion-item>
+      <ion-item>
+        <ion-icon name="download-outline" slot="start" class="menu-icon"></ion-icon>
+        Volunteer Excel Download
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Legal Section -->
+  <div class="section">
+    <h3 class="section-title">Legal</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item href="https://www.privacypolicies.com/live/5739b9d1-d724-44c6-8b94-961e38b46341">
+        <ion-icon name="shield-checkmark-outline" slot="start" class="menu-icon"></ion-icon>
+        Privacy Policy
+      </ion-item>
+      <ion-item>
+        <ion-icon name="document-text-outline" slot="start" class="menu-icon"></ion-icon>
+        Terms and Condition
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- App Section -->
+  <div class="section">
+    <h3 class="section-title">App</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item>
+        <ion-icon name="share-social-outline" slot="start" class="menu-icon"></ion-icon>
+        Share this App
+      </ion-item>
+      <ion-item routerLink="/blank">
+        <ion-icon name="document-outline" slot="start" class="menu-icon"></ion-icon>
+        Blank page
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Account Section -->
+  <div class="section">
+    <h3 class="section-title">Account</h3>
+    <ion-list lines="full" class="menu-list">
+      <ion-item (click)="logout()" class="logout-item">
+        <ion-icon name="log-out-outline" slot="start" class="menu-icon logout-icon"></ion-icon>
+        Logout
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Pink Card -->
+  <ion-card class="business-card" routerLink="/buisness-registeration-page">
+    <ion-card-content>
+      <div class="business-text">
+        <h2>Do You Want to Register Your Business ?</h2>
+        <p>Showcase your Business and get leads</p>
+      </div>
+      <ion-icon name="arrow-forward" class="business-icon"></ion-icon>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Footer -->
+  <div class="app-footer">
+    <div class="footer-inner">
+      <p class="footer-subtitle">Initiative by</p>
+      <h1 class="footer-title">Anushka Foundation</h1>
+    </div>
+  </div>
+
+
+
+  <!-- Logout Confirmation Popup -->
+<div *ngIf="showLogoutPopup" class="logout-popup-overlay">
+  <div class="logout-popup-card">
+    <div class="logout-icon">
+      <ion-icon name="log-out-outline" class="logout-icon-svg"></ion-icon>
+    </div>
+    <h3 class="logout-title">Logout</h3>
+    <p class="logout-message">Are you sure you want to logout?</p>
+    
+    <div class="logout-buttons">
+      <button class="logout-btn cancel-btn" (click)="cancelLogout()">
+        Cancel
+      </button>
+      <button class="logout-btn confirm-btn" (click)="confirmLogout()">
+        Yes, Logout
+      </button>
+    </div>
+  </div>
+</div>
+</ion-content>

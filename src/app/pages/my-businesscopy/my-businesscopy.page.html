@@ -1,0 +1,74 @@
+<!-- my-businesscopy.page.html -->
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Business name</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="person" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="dashboard-container">
+    <!-- Overview Section -->
+    <h2 class="section-title">Overview</h2>
+    
+    <div class="overview-cards">
+      <ion-card class="stats-card leads-card">
+        <ion-card-content>
+          <div class="card-header">
+            <div class="card-title">Leads</div>
+            <ion-icon name="person" color="danger" class="card-icon"></ion-icon>
+          </div>
+          <div class="card-value">
+            <div class="main-value">230</div>
+            <div class="trend-indicator positive">
+              <ion-icon name="arrow-up"></ion-icon>
+              <span>90.2%</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stats-card clicks-card">
+        <ion-card-content>
+          <div class="card-header">
+            <div class="card-title">Number of</div>
+            <ion-icon name="analytics" color="primary" class="card-icon"></ion-icon>
+          </div>
+          <div class="card-subtitle">Clicks</div>
+          <div class="card-value">
+            <div class="main-value">2300</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Recent Leads Section -->
+    <div class="recent-leads-header">
+      <h2 class="section-title">Recent Leads</h2>
+      <ion-button fill="clear" color="danger" class="view-all-btn">View all</ion-button>
+    </div>
+
+    <div class="recent-leads">
+      <ion-card class="lead-card" *ngFor="let lead of recentLeads">
+        <ion-card-content>
+          <div class="lead-info">
+            <div class="lead-name">{{ lead.name }}</div>
+            <div class="lead-location">{{ lead.location }}</div>
+            <div class="lead-date">{{ lead.date }}</div>
+          </div>
+          <ion-button fill="clear" color="danger" class="detail-btn">
+            <span>See detail</span>
+            <ion-icon name="chevron-forward" class="detail-icon"></ion-icon>
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

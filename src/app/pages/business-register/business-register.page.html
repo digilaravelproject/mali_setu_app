@@ -1,0 +1,218 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2" icon="chevron-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Register Business</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="business-register-content">
+  <div class="container">
+    <!-- Error Message -->
+    <ion-card *ngIf="error && !success" color="danger" class="error-card">
+      <ion-card-content>
+        <div class="error-content">
+          <p>{{ error }}</p>
+          <ion-button fill="clear" color="light" (click)="clearError()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Registration Form -->
+    <div *ngIf="!success" class="form-container">
+      <ion-card class="form-card">
+        <ion-card-content>
+          <h1 class="form-title">Register Business</h1>
+          <p class="form-subtitle">Fill in the details below to register your business</p>
+
+          <form (ngSubmit)="onSubmit()" #businessForm="ngForm">
+            
+            <!-- Business Name -->
+            <div class="form-item" [class.error]="showError('business_name')">
+              <ion-label position="stacked" class="form-label">
+                Business Name <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="business-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="text"
+                  [(ngModel)]="businessData.business_name"
+                  name="business_name"
+                  placeholder="Enter your business name"
+                  class="form-input"
+                  required>
+                </ion-input>
+              </div>
+              <div *ngIf="showError('business_name')" class="error-message">
+                Business name is required
+              </div>
+            </div>
+
+            <!-- Business Type -->
+            <div class="form-item" [class.error]="showError('business_type')">
+              <ion-label position="stacked" class="form-label">
+                Business Type <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="grid-outline" class="input-icon"></ion-icon>
+                <select
+                  [(ngModel)]="businessData.business_type"
+                  name="business_type"
+                  class="form-select"
+                  required>
+                  <option value="" disabled selected>Select business type</option>
+                  <option *ngFor="let type of businessTypes" [value]="type.value">
+                    {{ type.label }}
+                  </option>
+                </select>
+                <ion-icon name="chevron-down" class="select-arrow"></ion-icon>
+              </div>
+            </div>
+
+            <!-- Business Category -->
+            <div class="form-item" [class.error]="showError('category_id')">
+              <ion-label position="stacked" class="form-label">
+                Business Category <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="list-outline" class="input-icon"></ion-icon>
+                <select
+                  [(ngModel)]="businessData.category_id"
+                  name="category_id"
+                  class="form-select"
+                  required>
+                  <option value="" disabled selected>Select category</option>
+                  <option *ngFor="let category of categories" [value]="category.id">
+                    {{ category.name }}
+                  </option>
+                </select>
+                <ion-icon name="chevron-down" class="select-arrow"></ion-icon>
+              </div>
+              <div *ngIf="showError('category_id')" class="error-message">
+                Please select a business category
+              </div>
+            </div>
+
+            <!-- Loading Spinner for Categories -->
+            <div *ngIf="loading" class="loading-container">
+              <ion-spinner name="crescent"></ion-spinner>
+              <p>Loading categories...</p>
+            </div>
+
+            <!-- Business Description -->
+            <div class="form-item" [class.error]="showError('description')">
+              <ion-label position="stacked" class="form-label">
+                Business Description <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="document-text-outline" class="input-icon textarea-icon"></ion-icon>
+                <ion-textarea
+                  [(ngModel)]="businessData.description"
+                  name="description"
+                  placeholder="Describe your business, products, or services..."
+                  rows="4"
+                  class="form-textarea"
+                  required>
+                </ion-textarea>
+              </div>
+              <div *ngIf="showError('description')" class="error-message">
+                Business description is required
+              </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="section-header">
+              <h3>Contact Information</h3>
+              <p class="section-subtitle">How customers can reach your business</p>
+            </div>
+
+            <!-- Contact Phone -->
+            <div class="form-item" [class.error]="showError('contact_phone')">
+              <ion-label position="stacked" class="form-label">
+                Contact Phone <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="call-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="tel"
+                  [(ngModel)]="businessData.contact_phone"
+                  name="contact_phone"
+                  placeholder="Enter 10-digit phone number"
+                  (ionInput)="onPhoneInput($event)"
+                  maxlength="10"
+                  class="form-input"
+                  required>
+                </ion-input>
+              </div>
+              <div *ngIf="showError('contact_phone')" class="error-message">
+                {{ phoneErrorMessage }}
+              </div>
+            </div>
+
+            <!-- Contact Email -->
+            <div class="form-item" [class.error]="showError('contact_email')">
+              <ion-label position="stacked" class="form-label">
+                Contact Email <span class="required">*</span>
+              </ion-label>
+              <div class="input-container">
+                <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="email"
+                  [(ngModel)]="businessData.contact_email"
+                  name="contact_email"
+                  placeholder="Enter email address"
+                  class="form-input"
+                  required>
+                </ion-input>
+              </div>
+              <div *ngIf="showError('contact_email')" class="error-message">
+                {{ emailErrorMessage }}
+              </div>
+            </div>
+
+            <!-- Website (Optional) -->
+            <div class="form-item">
+              <ion-label position="stacked" class="form-label">Website (Optional)</ion-label>
+              <div class="input-container">
+                <ion-icon name="globe-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="url"
+                  [(ngModel)]="businessData.website"
+                  name="website"
+                  placeholder="https://example.com"
+                  class="form-input">
+                </ion-input>
+              </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-section">
+              <ion-button
+                type="submit"
+                expand="block"
+                [disabled]="submitting || loading"
+                class="submit-btn">
+                <ion-spinner *ngIf="submitting" name="crescent"></ion-spinner>
+                <ion-icon *ngIf="!submitting" name="checkmark-circle-outline" slot="start"></ion-icon>
+                {{ submitting ? 'Registering...' : 'Register Business' }}
+              </ion-button>
+
+              <ion-button
+                expand="block"
+                fill="outline"
+                (click)="goBack()"
+                class="cancel-btn">
+                <ion-icon name="chevron-back" slot="start"></ion-icon>
+                Cancel
+              </ion-button>
+            </div>
+
+          </form>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

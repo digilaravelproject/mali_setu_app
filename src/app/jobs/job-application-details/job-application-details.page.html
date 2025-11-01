@@ -1,0 +1,284 @@
+
+
+<ion-header [translucent]="true" class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/job-applications" text="" class="custom-back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="custom-title">Applications Details</ion-title>
+    <ion-buttons slot="end">
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="application-details-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshApplication($event)">
+    <ion-refresher-content 
+      pullingIcon="chevron-down" 
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="container">
+    
+    <!-- Loading State -->
+    <div *ngIf="loading && !refreshing" class="loading-container">
+      <div class="loading-spinner">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+      <p class="loading-text">Loading application details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-icon">
+        <ion-icon name="warning-outline"></ion-icon>
+      </div>
+      <h3 class="error-title">Unable to Load Application</h3>
+      <p class="error-message">{{ error }}</p>
+      <div class="action-buttons">
+        <ion-button expand="block" (click)="loadApplication()" class="retry-btn">
+          <ion-icon name="refresh" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+        <ion-button expand="block" fill="outline" (click)="navigateToApplications()" class="back-btn">
+          <ion-icon name="arrow-back" slot="start"></ion-icon>
+          Back to Applications
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Application Details -->
+    <div *ngIf="!loading && !error && application" class="application-details">
+      
+      <!-- Header Section -->
+      <div class="header-section">
+        <div class="job-main-info">
+          <h1 class="job-title">{{ getJobTitle() }}</h1>
+          <div class="business-info">
+            <div class="business-name">{{ getBusinessName() }}</div>
+            <div class="verification-badge" [class.verified]="isBusinessVerified()">
+              <ion-icon [name]="isBusinessVerified() ? 'checkmark-circle' : 'time'" color="primary"></ion-icon>
+              {{ getVerificationStatus() }}
+            </div>
+          </div>
+        </div>
+        
+    
+      </div>
+
+      <!-- Status & Info Cards -->
+      <div class="info-cards-grid">
+        
+        <!-- Application Status Card -->
+        <div class="info-card status-card">
+          <div class="card-header">
+            <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Application Status</h3>
+          </div>
+          <div class="card-content">
+         
+            <div class="status-details">
+              <div class="detail-row">
+                <span class="detail-label">Applied On:</span>
+                <span class="detail-value">{{ formatDate(application.applied_at) }}</span>
+              </div>
+              <div class="detail-row" *ngIf="application.reviewed_at">
+                <span class="detail-label">Reviewed On:</span>
+                <span class="detail-value">{{ formatDate(application.reviewed_at) }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Application ID:</span>
+                <span class="detail-value">{{ application.id }}</span>
+              </div>
+                 <div class="status-badge-container">
+              <ion-chip [color]="getStatusColor(application.status)" class="status-badge large">
+                <ion-icon [name]="getStatusIcon(application.status)" slot="start"></ion-icon>
+                {{ getStatusDisplay(application.status) }}
+              </ion-chip>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Details Card -->
+        <div class="info-card job-details-card">
+          <div class="card-header">
+            <ion-icon name="briefcase-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Job Details</h3>
+          </div>
+          <div class="card-content">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Employment Type</span>
+                  <span class="detail-value">{{ getEmploymentType() }}</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <ion-icon name="time-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Job Type</span>
+                  <span class="detail-value">{{ getJobType() }}</span>
+                </div>
+              </div>
+              <div class="detail-item" *ngIf="hasLocation()">
+                <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Location</span>
+                  <span class="detail-value">{{ getLocation() }}</span>
+                </div>
+              </div>
+              <div class="detail-item" *ngIf="hasSalary()">
+                <ion-icon name="cash-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Salary</span>
+                  <span class="detail-value">{{ getSalary() }}</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <ion-icon name="school-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Experience</span>
+                  <span class="detail-value">{{ getExperienceLevel() }}</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <ion-icon name="calendar-outline" class="detail-icon"></ion-icon>
+                <div class="detail-content">
+                  <span class="detail-label">Deadline</span>
+                  <span class="detail-value">{{ formatDate(getApplicationDeadline()) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Information Card -->
+        <div class="info-card business-card">
+          <div class="card-header">
+            <ion-icon name="business-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Business Information</h3>
+          </div>
+          <div class="card-content">
+            <div class="business-details">
+              <div class="business-contact">
+                <div class="contact-item" *ngIf="hasBusinessPhone()">
+                  <ion-icon name="call-outline" class="contact-icon"></ion-icon>
+                  <div class="contact-info">
+                    <span class="contact-label">Phone</span>
+                    <a [href]="'tel:' + getBusinessPhone()" class="contact-value">{{ getBusinessPhone() }}</a>
+                  </div>
+                </div>
+                <div class="contact-item" *ngIf="hasBusinessEmail()">
+                  <ion-icon name="mail-outline" class="contact-icon"></ion-icon>
+                  <div class="contact-info">
+                    <span class="contact-label">Email</span>
+                    <a [href]="'mailto:' + getBusinessEmail()" class="contact-value">{{ getBusinessEmail() }}</a>
+                  </div>
+                </div>
+                <div class="contact-item" *ngIf="hasBusinessWebsite()">
+                  <ion-icon name="globe-outline" class="contact-icon"></ion-icon>
+                  <div class="contact-info">
+                    <span class="contact-label">Website</span>
+                    <a [href]="getBusinessWebsite()" target="_blank" class="contact-value website-link">Visit Website</a>
+                  </div>
+                </div>
+              </div>
+              <div class="business-verification">
+                <div class="verification-status">
+                  <span class="status-label">Verification Status:</span>
+                  <ion-chip [color]="getVerificationColor()" class="verification-badge-chip">
+                    {{ getVerificationStatus() }}
+                  </ion-chip>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Letter Card -->
+        <div class="info-card cover-letter-card" *ngIf="hasCoverLetter()">
+          <div class="card-header">
+            <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Cover Letter</h3>
+          </div>
+          <div class="card-content">
+            <div class="cover-letter-content">
+              <p class="cover-letter-text">{{ application.cover_letter }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Information Card -->
+        <div class="info-card additional-info-card" *ngIf="hasAdditionalInfo()">
+          <div class="card-header">
+            <ion-icon name="information-circle-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Additional Information</h3>
+          </div>
+          <div class="card-content">
+            <div class="additional-info-content">
+              <p class="additional-info-text">{{ application.additional_info }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills & Requirements Card -->
+        <div class="info-card skills-card">
+          <div class="card-header">
+            <ion-icon name="construct-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Skills & Requirements</h3>
+          </div>
+          <div class="card-content">
+            <!-- Skills Section -->
+            <div class="skills-section" *ngIf="hasSkills()">
+              <h4 class="section-title">Required Skills</h4>
+              <div class="skills-tags">
+                <ion-chip *ngFor="let skill of getSkills()" class="skill-tag" outline>
+                  {{ skill }}
+                </ion-chip>
+              </div>
+            </div>
+
+            <!-- Requirements Section -->
+            <div class="requirements-section" *ngIf="hasRequirements()">
+              <h4 class="section-title">Job Requirements</h4>
+              <div class="requirements-content">
+                <p class="requirements-text">{{ getRequirements() }}</p>
+              </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="benefits-section" *ngIf="hasBenefits()">
+              <h4 class="section-title">Benefits & Perks</h4>
+              <div class="benefits-list">
+                <div class="benefit-item" *ngFor="let benefit of getBenefits()">
+                  <ion-icon name="checkmark-circle" class="benefit-icon"></ion-icon>
+                  <span class="benefit-text">{{ benefit }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Description Card -->
+        <div class="info-card description-card" *ngIf="hasJobDescription()">
+          <div class="card-header">
+            <ion-icon name="document-outline" class="card-icon"></ion-icon>
+            <h3 class="card-title">Job Description</h3>
+          </div>
+          <div class="card-content">
+            <div class="description-content">
+              <p class="description-text">{{ getJobDescription() }}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+   
+    </div>
+
+  </div>
+</ion-content>

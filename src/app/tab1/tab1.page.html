@@ -1,0 +1,260 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start" routerLink="/profile">
+      <ion-avatar class="header-avatar">
+        <img src="assets/prof.jpg" alt="Profile">
+      </ion-avatar>
+    </ion-buttons>
+    
+    <ion-title class="header-title">Discover</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="openFilter()">
+        <ion-icon name="options-outline" class="settings-icon"></ion-icon>
+      </ion-button>
+        <ion-button routerLink="/users-chat-list">
+<ion-icon name="chatbubble-outline"  class="settings-icon"></ion-icon>
+      </ion-button>
+       <ion-button routerLink="/connection-requests">
+<ion-icon name="person-add-outline"  class="settings-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="divider-line"></div>
+  
+  <!-- Redirecting State -->
+  <div *ngIf="isRedirecting" class="redirecting-container">
+    <ion-spinner></ion-spinner>
+    <div class="redirecting-message">Redirecting to registration...</div>
+  </div>
+  
+  <!-- Loading State -->
+  <div *ngIf="loading && !profileCheckCompleted" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <div class="loading-message">Checking your profile status...</div>
+  </div>
+  
+  <!-- Access Denied State -->
+  <div *ngIf="profileCheckCompleted && !hasMatrimonyProfile && !isRedirecting" class="access-denied">
+    <div class="denied-icon">🔒</div>
+    <div class="denied-title">Registration Required</div>
+    <div class="denied-message">
+      Please complete your matrimony profile registration to access matches and other features.
+    </div>
+    <ion-button (click)="navigateToMatrimonyRegister()" shape="round">
+      Complete Registration
+    </ion-button>
+  </div>
+  
+  <!-- Main Content -->
+  <div *ngIf="hasMatrimonyProfile && profileCheckCompleted && !isRedirecting">
+    
+<div class="tabs-container">
+  <div class="tabs">
+    <span class="tab"
+      [class.active]="activeTab === 'myProfile'"
+      (click)="selectTab('myProfile')">
+      My Profile
+    </span>
+    <span class="tab" [class.active]="activeTab === 'matches'" (click)="selectTab('matches')">All matches</span>
+    <span class="tab" [class.active]="activeTab === 'newlyJoined'" (click)="selectTab('newlyJoined')">Newly Joined</span>
+  </div>
+</div>
+    
+    <!-- Loading Profiles -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner></ion-spinner>
+      <p>Loading profiles from API...</p>
+    </div>
+    
+    <!-- All Matches Tab Content -->
+    <div *ngIf="activeTab === 'matches' && !loading" class="card-container">
+      <div *ngIf="!getCurrentProfile()" class="no-profiles">
+        <div class="no-profiles-icon">👥</div>
+        <div class="no-profiles-title">No profiles available</div>
+        <div class="no-profiles-message">Check back later for new matches.</div>
+      </div>
+
+      <!-- Show current profile only -->
+      <div *ngIf="getCurrentProfile() as currentProfile" class="profile-card">
+        <!-- Add this inside your profile-card, after profile-details -->
+<!-- Similarity Match Info -->
+<div class="similarity-info" *ngIf="similarityScores.get(currentProfile.id)">
+  <div class="match-badge" [class.high-match]="currentProfile.isHighMatch">
+    {{ getSimilarityBadge(currentProfile) }}
+  </div>
+  <div class="match-percentage">
+    {{ getProfileMatchInfo(currentProfile) }}
+  </div>
+  <div class="match-criteria" *ngIf="matchCriteria.get(currentProfile.id)?.length">
+    Matches: {{ matchCriteria.get(currentProfile.id)?.join(', ') }}
+  </div>
+</div>
+        <!-- Profile Counter
+        <div class="profile-counter">
+          {{ getProfileCounter() }}
+        </div> -->
+        
+        <div class="profile-image-container">
+          <img [src]="getProfileImage(currentProfile)" [alt]="currentProfile.user?.name" class="profile-image">
+          
+          <div class="image-counter">
+            <ion-icon name="images-outline"></ion-icon>
+            <span>16</span>
+          </div>
+          
+          <div class="favorite-icon">
+            <ion-icon name="star"></ion-icon>
+          </div>
+        </div>
+        
+        <div class="profile-info-card">
+          <!-- REAL DATA FROM API -->
+          <div class="name-age">{{ currentProfile.user?.name || 'Unknown User' }}, {{ currentProfile.age || 'N/A' }}</div>
+          
+          <div class="id-status-container">
+            <span class="profile-id">MMT {{ currentProfile.id || '000' }}</span>
+            <span class="online-status">Online</span>
+          </div>
+          
+          <div class="profile-details">
+            {{ currentProfile.education_details?.highest_qualification || 'Education not specified' }} . 
+            {{ currentProfile.professional_details?.occupation || 'Profession not specified' }} . 
+            {{ currentProfile.height || 'Height not specified' }} . 
+            {{ currentProfile.location_details?.city || 'Location not specified' }}
+          </div>
+
+          <!-- Additional Details -->
+          <div class="additional-details">
+            <div class="detail-item" *ngIf="currentProfile.personal_details?.marital_status">
+              <strong>Marital Status:</strong> {{ currentProfile.personal_details.marital_status }}
+            </div>
+            <div class="detail-item" *ngIf="currentProfile.lifestyle_details?.diet">
+              <strong>Diet:</strong> {{ currentProfile.lifestyle_details.diet }}
+            </div>
+            <div class="detail-item" *ngIf="currentProfile.family_details?.family_type">
+              <strong>Family Type:</strong> {{ currentProfile.family_details.family_type }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newly Joined Tab Content -->
+    <div *ngIf="activeTab === 'newlyJoined' && !loading" class="card-container">
+      
+      <div *ngIf="!getCurrentProfile()" class="no-profiles">
+        <div class="no-profiles-icon">👥</div>
+        <div class="no-profiles-title">No newly joined profiles</div>
+        <div class="no-profiles-message">Check back later for new members.</div>
+      </div>
+
+      <!-- Show current newly joined profile only -->
+      <div *ngIf="getCurrentProfile() as currentProfile" class="profile-card">
+        <!-- Profile Counter -->
+        <!-- <div class="profile-counter">
+          {{ getProfileCounter() }}
+        </div>
+         -->
+        <div class="profile-image-container">
+          <img [src]="getProfileImage(currentProfile)" [alt]="currentProfile.user?.name" class="profile-image">
+          
+          <div class="image-counter">
+            <ion-icon name="images-outline"></ion-icon>
+            <span>06</span>
+          </div>
+          
+          <div class="favorite-icon">
+            <ion-icon name="star"></ion-icon>
+          </div>
+        </div>
+        
+        <div class="profile-info-card">
+          <div class="name-age">{{ currentProfile.user?.name || 'Unknown User' }}, {{ currentProfile.age || 'N/A' }}</div>
+          
+          <div class="id-status-container">
+            <span class="profile-id">MMT {{ currentProfile.id || '000' }}</span>
+            <span class="online-status">Online</span>
+          </div>
+          
+          <div class="profile-details">
+            {{ currentProfile.education_details?.highest_qualification || 'Education not specified' }} . 
+            {{ currentProfile.professional_details?.occupation || 'Profession not specified' }} . 
+            {{ currentProfile.height || 'Height not specified' }} . 
+            {{ currentProfile.location_details?.city || 'Location not specified' }}
+          </div>
+
+          <!-- Additional Details -->
+          <div class="additional-details">
+            <div class="detail-item" *ngIf="currentProfile.personal_details?.marital_status">
+              <strong>Marital Status:</strong> {{ currentProfile.personal_details.marital_status }}
+            </div>
+            <div class="detail-item" *ngIf="currentProfile.lifestyle_details?.diet">
+              <strong>Diet:</strong> {{ currentProfile.lifestyle_details.diet }}
+            </div>
+            <div class="detail-item" *ngIf="currentProfile.family_details?.family_type">
+              <strong>Family Type:</strong> {{ currentProfile.family_details.family_type }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons (Only show when there's a current profile) -->
+    <div *ngIf="getCurrentProfile() && !loading" class="action-buttons">
+      <ion-button class="action-btn whatsapp-btn" fill="clear" (click)="shareOnWhatsApp()">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </ion-button>
+      
+      <ion-button class="action-btn reject-btn" fill="clear" (click)="rejectProfile()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+<!-- tab1.page.html -->
+<!-- tab1.page.html - ENHANCED VERSION -->
+<!-- tab1.page.html - ENHANCED VERSION -->
+<!-- Updated connection button section -->
+<ion-button 
+  class="action-btn connection-btn"
+  fill="solid" 
+  [color]="getConnectionButtonColor(getCurrentProfile()!)"
+  (click)="sendConnectionRequest()" 
+  [disabled]="isConnectionButtonDisabled(getCurrentProfile()!)"
+  shape="round">
+  
+  <!-- Left Icon/Spinner -->
+  <div class="button-left-content">
+    <div class="button-icon" *ngIf="!isSendingRequest">
+      <ion-icon [name]="getConnectionButtonIcon(getCurrentProfile()!)"></ion-icon>
+    </div>
+    
+    <div class="button-spinner" *ngIf="isSendingRequest">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  </div>
+  
+  <!-- Text Section -->
+  <span class="button-text">
+    {{ isSendingRequest ? 'Sending...' : getConnectionButtonText(getCurrentProfile()!) }}
+  </span>
+  
+  <!-- Right Status Badge -->
+  <ion-badge *ngIf="isConnectionSent(getCurrentProfile()!) && !isSendingRequest" 
+             class="status-badge"
+             [color]="getConnectionButtonColor(getCurrentProfile()!)">
+    {{ getStatusBadgeContent(getCurrentProfile()!) }}
+  </ion-badge>
+</ion-button>
+    </div>
+    
+    <!-- No Profiles Message -->
+    <div *ngIf="!getCurrentProfile() && !loading && hasMatrimonyProfile" class="no-profiles">
+      <div class="no-profiles-icon">👥</div>
+      <div class="no-profiles-title">No profiles found</div>
+      <div class="no-profiles-message">Please check your search filters or try again later.</div>
+    </div>
+  </div>
+  
+</ion-content>

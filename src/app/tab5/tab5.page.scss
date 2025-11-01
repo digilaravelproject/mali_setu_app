@@ -1,0 +1,533 @@
+:host {
+  --primary-color: #C62D86;
+  --text-color: #333;
+  --text-muted: #666;
+  --border-color: #e0e0e0;
+  --card-bg: #f8bbd0;
+  --header-bg: #fff;
+  --content-bg: #fff;
+  --footer-bg: #fff;
+  --list-bg: #fff;
+  --list-item-bg: #fff;
+  --section-bg: #f8f9fa;
+}
+
+/* Force white background for inner scroll in dark mode */
+.inner-scroll.scroll-y.overscroll {
+  background: var(--content-bg) !important;
+}
+
+.scroll-y {
+  overflow-y: var(--overflow);
+  overscroll-behavior-y: contain;
+  background-color: white;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: var(--header-bg);
+    --border-width: 0;
+    padding: 10px 16px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    margin-left: -15px;
+  }
+}
+
+.header-user {
+  width: 100%;
+  padding: 1px 16px;
+  background: var(--header-bg);
+}
+
+.header-small {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.text-arrow {
+  color: #666;
+  font-size: 23px;
+}
+
+.header-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 2px 0;
+  color: var(--text-color);
+}
+
+.header-email {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Section Styling */
+.section {
+  margin: 16px 0 0 0;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0 16px 8px 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Menu list */
+.menu-list {
+  margin: 0;
+  padding: 0;
+  background: var(--list-bg);
+  
+  ion-item {
+    --background: var(--list-item-bg);
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 48px;
+    font-size: 15px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.menu-icon {
+  color: var(--primary-color);
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.logout-item {
+  --background: #fff5f9;
+}
+
+.logout-icon {
+  color: #ff3b30;
+}
+
+/* Pink business card */
+.business-card {
+  background: var(--card-bg);
+  margin: 20px 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.business-card ion-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
+.business-text {
+  flex: 1;
+  padding-right: 12px;
+}
+
+.business-text h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: #333;
+}
+
+.business-text p {
+  font-size: 14px;
+  margin: 0;
+  color: #666;
+}
+
+.business-icon {
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+/* Footer Styling */
+.app-footer {
+  background: var(--footer-bg);
+  padding: 20px 16px;
+  margin-top: 10px;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 4px 0;
+}
+
+.footer-title {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Dark mode overrides - Force white backgrounds */
+:host-context(body.dark) {
+  --header-bg: #ffffff !important;
+  --content-bg: #ffffff !important;
+  --footer-bg: #ffffff !important;
+  --list-bg: #ffffff !important;
+  --list-item-bg: #ffffff !important;
+  --section-bg: #f8f9fa !important;
+  --text-color: #333333 !important;
+  --text-muted: #666666 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+/* Ensure ion-content background stays white in dark mode */
+:host-context(body.dark) ion-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+/* Ensure all text remains dark in dark mode */
+:host-context(body.dark) .header-small,
+:host-context(body.dark) .header-name,
+:host-context(body.dark) .header-email,
+:host-context(body.dark) .section-title,
+:host-context(body.dark) .menu-list ion-item,
+:host-context(body.dark) .business-text h2,
+:host-context(body.dark) .business-text p,
+:host-context(body.dark) .footer-subtitle {
+  color: var(--text-color) !important;
+}
+
+:host-context(body.dark) .footer-title {
+  color: #C62D86 !important;
+}
+
+:host-context(body.dark) .logout-item {
+  --background: #fff5f9 !important;
+}
+
+/* Responsive design */
+@media (max-width: 360px) {
+  .header-small {
+    font-size: 11px;
+  }
+  
+  .header-name {
+    font-size: 16px;
+  }
+  
+  .header-email {
+    font-size: 13px;
+  }
+  
+  .section-title {
+    font-size: 13px;
+    margin: 0 12px 6px 12px;
+  }
+  
+  .menu-list ion-item {
+    font-size: 14px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+  
+  .business-text h2 {
+    font-size: 14px;
+  }
+  
+  .business-text p {
+    font-size: 12px;
+  }
+  
+  .footer-title {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 400px) {
+  .header-small {
+    font-size: 12px;
+  }
+  
+  .header-name {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 401px) and (max-width: 480px) {
+  ion-header ion-toolbar {
+    padding: 12px 16px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  ion-header ion-toolbar {
+    padding: 16px 24px;
+    min-height: 60px;
+  }
+  
+  .header-small {
+    font-size: 14px;
+  }
+  
+  .header-name {
+    font-size: 22px;
+  }
+  
+  .header-email {
+    font-size: 16px;
+  }
+  
+  .section {
+    margin: 24px 0 0 0;
+  }
+  
+  .section-title {
+    font-size: 16px;
+    margin: 0 24px 12px 24px;
+  }
+  
+  .menu-list {
+    margin: 0 24px;
+    
+    ion-item {
+      --padding-start: 20px;
+      --padding-end: 20px;
+      --min-height: 56px;
+      font-size: 16px;
+    }
+  }
+  
+  .business-card {
+    margin: 24px;
+  }
+  
+  .business-text h2 {
+    font-size: 18px;
+  }
+  
+  .business-text p {
+    font-size: 16px;
+  }
+  
+  .app-footer {
+    padding: 24px;
+  }
+  
+  .footer-subtitle {
+    font-size: 16px;
+  }
+  
+  .footer-title {
+    font-size: 28px;
+  }
+}
+
+/* Large screen styles */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Logout Popup Styles */
+.logout-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.logout-popup-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  max-width: 320px;
+  width: 85%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s ease-out;
+  margin: 20px;
+}
+
+.logout-icon {
+  margin-bottom: 20px;
+}
+
+.logout-icon-svg {
+  font-size: 64px;
+  color: #ff6b6b;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.logout-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #d32f2f;
+  margin: 0 0 10px 0;
+}
+
+.logout-message {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 25px 0;
+  line-height: 1.4;
+}
+
+.logout-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.logout-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+}
+
+.cancel-btn {
+  background: #f5f5f5;
+  color: #666;
+  
+  &:hover {
+    background: #e0e0e0;
+  }
+}
+
+.confirm-btn {
+  background: #d32f2f;
+  color: white;
+  
+  &:hover {
+    background: #b71c1c;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 360px) {
+  .logout-popup-card {
+    padding: 25px 20px;
+    max-width: 280px;
+  }
+  
+  .logout-icon-svg {
+    font-size: 56px;
+  }
+  
+  .logout-title {
+    font-size: 20px;
+  }
+  
+  .logout-message {
+    font-size: 15px;
+  }
+  
+  .logout-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .logout-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .logout-popup-card {
+    max-width: 350px;
+    padding: 35px 30px;
+  }
+  
+  .logout-icon-svg {
+    font-size: 72px;
+  }
+  
+  .logout-title {
+    font-size: 24px;
+  }
+  
+  .logout-message {
+    font-size: 17px;
+  }
+}

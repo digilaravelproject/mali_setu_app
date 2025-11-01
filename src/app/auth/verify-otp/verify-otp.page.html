@@ -1,0 +1,72 @@
+<ion-content class="verify-otp-page">
+  <div class="container">
+    <!-- Back Button -->
+    <div class="back-button">
+      <ion-button fill="clear" (click)="goBack()" class="back-btn">
+        <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1 class="title">Verification</h1>
+      <p class="subtitle">Enter the verification code sent to your email</p>
+      <p class="email-display">{{ email }}</p>
+    </div>
+
+    <!-- OTP Input Section -->
+    <div class="form-section">
+      <div class="otp-container">
+        <div class="otp-inputs">
+          <input 
+            *ngFor="let i of [0,1,2,3,4,5]; let idx = index"
+            type="text" 
+            maxlength="1"
+            class="otp-input"
+            [(ngModel)]="otpCode[idx]"
+            (input)="onOtpInput($event, idx)"
+            (keydown)="onOtpKeyDown($event, idx)"
+            (paste)="onOtpPaste($event)"
+            [class.filled]="otpCode[idx]"
+          />
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-log" *ngIf="apiError">
+        <ion-icon name="warning-outline"></ion-icon>
+        <span>{{ apiError }}</span>
+      </div>
+
+      <!-- Resend Code -->
+      <div class="resend-section">
+        <p>Didn't receive the code? 
+          <a (click)="resendCode()" [class.disabled]="resendTimer > 0">
+            {{ resendTimer > 0 ? 'Resend in ' + resendTimer + 's' : 'Resend Code' }}
+          </a>
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button 
+          class="verify-button" 
+          (click)="verifyOtp()"
+          [disabled]="isLoading || !isOtpComplete()"
+        >
+          <ion-spinner *ngIf="isLoading"></ion-spinner>
+          <span *ngIf="!isLoading">Verify</span>
+        </button>
+
+        <button class="edit-email-button" (click)="goBackToEmail()">
+          Edit Email
+        </button>
+      </div>
+    </div>
+
+    <!-- Sign Up Link -->
+    <div class="signup-section">
+      <p>Don't have an account? <a (click)="goToSignup()">Sign up</a></p>
+    </div>
+  </div>
+</ion-content>

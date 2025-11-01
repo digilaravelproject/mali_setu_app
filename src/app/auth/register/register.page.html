@@ -1,0 +1,227 @@
+<ion-header collapse="fade" class="fixed-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/login">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">Sign Up</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="register-content">
+  <div class="header-spacer"></div>
+  
+  <div class="form-container">
+    <div class="sub-header">
+      <h1>Create an account</h1>
+      <p>Create account to continue</p>
+    </div>
+
+    <form class="responsive-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Full Name -->
+      <div class="form-group">
+        <input type="text" formControlName="name" class="form-control" placeholder="Full Name">
+        <div *ngIf="hasError('name', 'required')" class="error-message">
+          Full name is required
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <input type="email" formControlName="email" class="form-control" placeholder="Email ID">
+        <div *ngIf="hasError('email', 'required')" class="error-message">
+          Email is required
+        </div>
+        <div *ngIf="hasError('email', 'email')" class="error-message">
+          Valid email is required
+        </div>
+      </div>
+
+      <!-- Age + Mobile -->
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <input type="number" formControlName="age" class="form-control" placeholder="Age">
+          <div *ngIf="hasError('age', 'required')" class="error-message">
+            Age is required
+          </div>
+          <div *ngIf="hasError('age', 'min') || hasError('age', 'max')" class="error-message">
+            Age must be between 18 and 100
+          </div>
+        </div>
+        <div class="form-group form-group-half">
+          <input type="tel" formControlName="phone" class="form-control" placeholder="Mobile Number">
+          <div *ngIf="hasError('phone', 'required')" class="error-message">
+            Mobile number is required
+          </div>
+          <div *ngIf="hasError('phone', 'pattern')" class="error-message">
+            Please enter a valid 10-digit mobile number
+          </div>
+        </div>
+      </div>
+
+      <!-- Caste Certificate -->
+      <div class="file-upload" (click)="triggerFileInput()">
+        <span class="file-label">{{ casteFileName || 'Caste Certificate' }}</span>
+        <img src="assets/caste-pdf.png" alt="Upload" class="file-icon">
+        <input #casteInput type="file" hidden accept="application/pdf" (change)="onFileSelected($event)">
+      </div>
+
+      <!-- Occupation + Referral -->
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <input type="text" formControlName="occupation" class="form-control" placeholder="Occupation">
+        </div>
+        <div class="form-group form-group-half">
+          <input type="text" formControlName="reffral_code" class="form-control" placeholder="Referral">
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <input type="text" formControlName="address" class="form-control" placeholder="Address">
+      </div>
+
+      <!-- Locality + Pincode -->
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <input type="text" formControlName="nearby_location" class="form-control" placeholder="Locality">
+        </div>
+        <div class="form-group form-group-half">
+          <input type="text" formControlName="pincode" class="form-control" placeholder="Pincode">
+          <div *ngIf="hasError('pincode', 'required')" class="error-message">
+            Pincode is required
+          </div>
+          <div *ngIf="hasError('pincode', 'pattern')" class="error-message">
+            Please enter a valid 6-digit pincode
+          </div>
+        </div>
+      </div>
+
+      <!-- Road Number -->
+      <div class="form-group">
+        <input type="text" formControlName="road_number" class="form-control" placeholder="Road Number">
+      </div>
+
+      <!-- State + City -->
+      <div class="form-row">
+        <div class="form-group form-group-half">
+
+         <select formControlName="state" class="form-control select-control" (change)="onStateChange()">
+    <option value="">Select State</option>
+    <option *ngFor="let state of states" [value]="state.name">{{ state.name }}</option>
+  </select>
+  <div *ngIf="hasError('state', 'required')" class="error-message">
+    State is required
+  </div>
+
+
+        </div>
+        <div class="form-group form-group-half">
+        <select formControlName="district" class="form-control select-control" (change)="onDistrictChange()" [disabled]="!districts.length">
+    <option class="op1" value="">Select District</option>
+    <option *ngFor="let district of districts" [value]="district">{{district}}</option>
+  </select>
+  <div *ngIf="hasError('district', 'required')" class="error-message">
+    District is required
+  </div>
+
+        </div>
+      </div>
+
+      <!-- Sector + District -->
+      <div class="form-row">
+        <div class="form-group form-group-half">
+          <input type="text" formControlName="sector" class="form-control" placeholder="Sector">
+        </div>
+        <div class="form-group form-group-half">
+     
+
+          <select formControlName="city" class="form-control select-control" [disabled]="!cities.length">
+    <option value="">Select City</option>
+    <option *ngFor="let city of cities" [value]="city">{{city}}</option>
+  </select>
+  <div *ngIf="hasError('city', 'required')" class="error-message">
+    City is required
+  </div>
+        </div>
+      </div>
+
+      <!-- Destination -->
+      <div class="form-group">
+        <input type="text" formControlName="destination" class="form-control" placeholder="Destination">
+      </div>
+
+      <!-- User Type -->
+ <!-- User Type -->
+<div class="form-group">
+  <select formControlName="user_type" class="form-control select-control">
+    <option value="" disabled selected>Select User Type</option>
+    <option *ngFor="let type of userTypes" [value]="type">{{ type }}</option>
+  </select>
+  <div *ngIf="hasError('user_type', 'required')" class="error-message">User Type is required</div>
+</div>
+
+      <!-- Password -->
+      <div class="form-group password-field">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" class="form-control" placeholder="Your New Password">
+        <span class="toggle-password" (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </span>
+        <div *ngIf="hasError('password', 'required')" class="error-message">
+          Password is required
+        </div>
+        <div *ngIf="hasError('password', 'minlength')" class="error-message">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group password-field">
+        <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="password_confirmation" class="form-control" placeholder="Re-Enter Your Password">
+        <span class="toggle-password" (click)="toggleConfirmPasswordVisibility()">
+          <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+        </span>
+        <div *ngIf="hasError('password_confirmation', 'required')" class="error-message">
+          Please confirm your password
+        </div>
+        <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('password_confirmation')?.touched" class="error-message">
+          Passwords do not match
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="terms-container">
+        <label class="checkbox-container">
+          <input type="checkbox" formControlName="term_condition">
+          <span class="checkmark"></span>
+          <span class="terms-text">By continuing you agree with the mail community's <a href="#">Terms & Conditions</a></span>
+        </label>
+        <div *ngIf="hasError('term_condition', 'required')" class="error-message">
+          You must accept the terms and conditions
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-submit" [disabled]="isLoading">
+        {{ isLoading ? 'Processing...' : 'Sign Up' }}
+      </button>
+    </form>
+  </div>
+  
+  <!-- Success Popup Card -->
+<div *ngIf="showSuccessPopup" class="success-popup-overlay">
+  <div class="success-popup-card">
+    <div class="success-icon">
+      <ion-icon name="checkmark-circle" class="success-checkmark"></ion-icon>
+    </div>
+    <h3 class="success-title">Registration Successful!</h3>
+    <p class="success-message">Your account has been created successfully</p>
+    <!-- <div class="success-progress-bar">
+      <div class="progress-fill"></div>
+    </div> -->
+  </div>
+</div>
+  <!-- Add bottom padding spacer -->
+  <div class="bottom-spacer"></div>
+</ion-content>

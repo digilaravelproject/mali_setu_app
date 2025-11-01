@@ -1,0 +1,229 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" icon="arrow-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Business Details</ion-title>
+    
+    <!-- Action Buttons -->
+    <ion-buttons slot="end">
+      <!-- Edit Button -->
+      <ion-button (click)="editBusiness()" fill="clear" color="primary">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      
+      <!-- Delete Button -->
+      <ion-button (click)="deleteBusiness()" fill="clear" color="danger">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Loading business details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="hasError && !isLoading" class="error-container">
+    <p>Failed to load business details. Please try again.</p>
+    <ion-button (click)="loadBusinessData()">Retry</ion-button>
+  </div>
+
+  <!-- Business Content -->
+  <div *ngIf="!isLoading && business" class="business-details-container">
+    <!-- Main Image -->
+    <div class="main-image-container">
+      <img [src]="business.images[0]" [alt]="business.business_name" class="main-image">
+      <ion-badge [color]="getVerificationColor(business.verification_status)" class="verification-badge">
+        {{business.verification_status}}
+      </ion-badge>
+    </div>
+
+    <!-- Business Name -->
+    <div class="section-heading">
+      <h2>{{business.business_name}}</h2>
+    </div>
+
+    <!-- Description -->
+    <div class="starting-text">
+      <p>{{business.description}}</p>
+    </div>
+
+    <!-- Contact Options -->
+    <div class="contact-options">
+      <div class="contact-option" (click)="showToast('WhatsApp chat coming soon', 'primary')">
+        <ion-icon name="logo-whatsapp" class="wp-icon"></ion-icon>
+        <span>Chat with us</span>
+      </div>
+      
+      <div class="contact-option" *ngIf="business.website !== '---'">
+        <ion-icon name="earth" class="earth-icon"></ion-icon>
+        <span>Visit Website</span>
+      </div>
+      
+      <div class="contact-option" (click)="showToast('Enquiry feature coming soon', 'primary')">
+        <ion-icon name="book" class="book-icon"></ion-icon>
+        <span>Send enquiry</span>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="direction-section">
+      <div class="direction-left">
+        <ion-icon name="location" class="location-icon"></ion-icon>
+        <span>Get Directions</span>
+      </div>
+      <div class="direction-right">
+        <ion-icon name="bookmark" class="save-draft-icon"></ion-icon>
+        <button class="call-button" (click)="showToast('Call: ' + business.contact_phone, 'primary')">
+          <ion-icon name="call" class="call-icon"></ion-icon>
+          <span>Call</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="section-container" *ngIf="products.length > 0">
+      <div class="section-header">
+        <h2>Products ({{products.length}})</h2>
+        <ion-button size="small" fill="clear" (click)="addProduct()">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          Add Product
+        </ion-button>
+      </div>
+      
+      <div class="items-grid">
+        <ion-card *ngFor="let product of products" class="item-card" (click)="viewProductDetails(product)">
+          <img [src]="getProductImage(product)" [alt]="product.name" class="item-image">
+          <ion-card-header>
+            <ion-card-title class="item-title">{{product.name}}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="item-description">{{product.description || 'No description'}}</p>
+            <div class="item-price">{{formatPrice(product.price)}}</div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="section-container" *ngIf="services.length > 0">
+      <div class="section-header">
+        <h2>Services ({{services.length}})</h2>
+        <ion-button size="small" fill="clear" (click)="addService()">
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          Add Service
+        </ion-button>
+      </div>
+      
+      <div class="items-grid">
+        <ion-card *ngFor="let service of services" class="item-card" (click)="viewServiceDetails(service)">
+          <img [src]="getServiceImage(service)" [alt]="service.name" class="item-image">
+          <ion-card-header>
+            <ion-card-title class="item-title">{{service.name}}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="item-description">{{service.description || 'No description'}}</p>
+            <div class="item-meta">
+              <span class="item-price">{{formatPrice(service.price)}}</span>
+              <span *ngIf="service.duration" class="item-duration">{{service.duration}}</span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Add Product/Service Buttons (when no items) -->
+    <div class="add-buttons-section" *ngIf="products.length === 0 && services.length === 0">
+      <div class="add-buttons">
+        <a class="add-button" (click)="addProduct()">
+          <ion-icon name="add-outline"></ion-icon>
+          Add Product
+        </a>
+        <a class="add-button" (click)="addService()">
+          <ion-icon name="add-outline"></ion-icon>
+          Add Service
+        </a>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="gallery-section" *ngIf="business.images.length > 1">
+      <h2>Gallery</h2>
+      <div class="gallery-images">
+        <img *ngFor="let image of business.images; let i = index" 
+             [src]="image" 
+             [alt]="'Gallery Image ' + (i + 1)" 
+             class="gallery-img">
+      </div>
+    </div>
+
+    <!-- About Business Section -->
+    <div class="about-section">
+      <h2>About Business</h2>
+      <div class="about-grid">
+        <div class="about-item">
+          <span class="about-label">Category</span>
+          <span class="about-value">{{business.category}}</span>
+        </div>
+        <div class="about-item">
+          <span class="about-label">Subcategory</span>
+          <span class="about-value">{{business.subcategory}}</span>
+        </div>
+        <div class="about-item">
+          <span class="about-label">Type</span>
+          <span class="about-value">{{business.business_type}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="contact-info-section">
+      <h2>Contact Information</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <ion-icon name="call"></ion-icon>
+          <span>{{business.contact_phone}}</span>
+        </div>
+        <div class="contact-item">
+          <ion-icon name="mail"></ion-icon>
+          <span>{{business.contact_email}}</span>
+        </div>
+        <div class="contact-item" *ngIf="business.website !== '---'">
+          <ion-icon name="earth"></ion-icon>
+          <span>{{business.website}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address Section -->
+    <div class="address-section">
+      <h2>Address</h2>
+      <p>{{business.address}}</p>
+    </div>
+
+    <!-- Business Documents -->
+    <div class="documents-section">
+      <div class="document-item" *ngIf="business.gst_number !== '---'">
+        <h3>GST Number</h3>
+        <p>{{business.gst_number}}</p>
+      </div>
+      
+      <div class="document-item" *ngIf="business.fssai_number !== '---'">
+        <h3>FSSAI Registration Number</h3>
+        <p>{{business.fssai_number}}</p>
+      </div>
+    </div>
+
+    <!-- Footer Button -->
+    <div class="footer-button-container">
+      <button class="view-leads-btn" (click)="showToast('Leads feature coming soon', 'primary')">
+        View Leads
+      </button>
+    </div>
+  </div>
+</ion-content>

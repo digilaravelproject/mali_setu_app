@@ -1,0 +1,111 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Edit Service</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid class="edit-service-container">
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="8" size-lg="6">
+        <!-- Photo Upload Section in Card -->
+        <ion-card class="photo-card">
+          <ion-card-content class="photo-section ion-text-center">
+            <div class="photo-preview">
+              <img [src]="serviceImage" alt="Service Image" class="service-image">
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Upload Button -->
+        <div class="upload-btn-c">
+          <ion-button fill="clear" class="upload-btn-1 text-danger" >
+            <ion-icon name="camera" slot="start"></ion-icon>
+            Change Photo
+          </ion-button>
+          <input 
+            type="file" 
+            #fileInput 
+            style="display: none" 
+            accept="image/*" 
+           >
+        </div>
+
+        <!-- Service Form -->
+        <ion-list class="service-form">
+          <!-- Service Name -->
+          <ion-item>
+            <ion-label position="stacked">Service Name</ion-label>
+            <ion-input 
+              type="text" 
+              [(ngModel)]="serviceName" 
+              placeholder="Enter service name">
+            </ion-input>
+          </ion-item>
+
+          <!-- Service Details -->
+          <ion-item>
+            <ion-label position="stacked">Service Details</ion-label>
+            <ion-textarea 
+              [(ngModel)]="serviceDetails" 
+              rows="4" 
+              placeholder="Describe your service">
+            </ion-textarea>
+          </ion-item>
+
+          <!-- Service Price -->
+          <ion-item>
+            <ion-label position="stacked">Service Price (Optional)</ion-label>
+            <ion-input 
+              type="number" 
+              [(ngModel)]="servicePrice" 
+              placeholder="Enter price">
+            </ion-input>
+          </ion-item>
+
+          <!-- Contact Number -->
+          <ion-item *ngIf="showAdvancedFields">
+            <ion-label position="stacked">Contact Number</ion-label>
+            <ion-input 
+              type="tel" 
+              [(ngModel)]="contactNumber" 
+              placeholder="Enter contact number"
+              maxlength="10">
+            </ion-input>
+            <div slot="error" *ngIf="contactNumber && contactNumber.length !== 10" class="error-text">
+              Please enter valid 10 digit number
+            </div>
+          </ion-item>
+
+          <!-- Service Information Inputs -->
+          <div *ngIf="showAdvancedFields" class="service-info-section">
+            <h3>Service Information</h3>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="6" *ngFor="let info of serviceInfoOptions; let i = index">
+                  <ion-item>
+                    <ion-input 
+                      type="text" 
+                      [(ngModel)]="info.value"
+                      placeholder="compUpdatesService">
+                    </ion-input>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </ion-list>
+
+        <!-- Update Button -->
+        <div class="update-btn-container">
+          <ion-button expand="block" fill="clear" class="update-btn bg-danger text-white" (click)="updateService()">
+            Update Service
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

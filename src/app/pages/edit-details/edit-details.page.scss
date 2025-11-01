@@ -1,0 +1,86 @@
+:host {
+  --ion-background-color: #ffffff !important;
+  --ion-text-color: #000000 !important;
+}
+
+ion-toolbar {
+  --background: #ffffff;
+  --color: #000000;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+ion-title,
+ion-back-button {
+  color: #000000 !important;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+ion-item {
+  --background: transparent;
+  --inner-border-width: 0; /* 🔥 remove Ionic underline */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+ion-label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px; /* proper gap */
+  color: #000000;
+}
+
+/* Native select styling */
+.select1 {
+  margin-top: 0.59rem;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 14px;
+  background: #ffffff;
+}
+.select1:focus {
+  border: 1px solid #beb5b5;    /* danger red */
+  box-shadow: 0 0 0 2px rgba(116, 95, 95, 0.2);
+}
+
+/* Input styling */
+input {
+  margin-top: 0.59rem;
+  border: 1px solid #ccc;       /* default border */
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  width: 100%;
+  outline: none;                /* remove default outline */
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 🔥 Full visible border on focus */
+input:focus {
+ border: 1px solid #beb5b5;    /* danger red */
+  box-shadow: 0 0 0 2px rgba(116, 95, 95, 0.2);
+}
+
+.submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.submit-btn {
+  width: 150px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-transform: none;
+}

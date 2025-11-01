@@ -1,0 +1,205 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/business-list" class="custom-back-button" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title text-dark">Edit Business</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="deleteBusiness()" fill="clear" class="delete-header-btn">
+        <ion-icon slot="icon-only" name="trash-outline" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="business-edit-content">
+  <div class="content-container">
+    
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="spinner-container">
+        <ion-spinner class="custom-spinner"></ion-spinner>
+        <p>Loading business details...</p>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error && !loading" class="error-container">
+      <ion-card class="error-card">
+        <ion-card-content class="error-content">
+          <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+          <h3>Unable to Load Data</h3>
+          <p>{{ error }}</p>
+          <ion-button expand="block" (click)="loadBusinessDetails()" class="retry-btn">
+            <ion-icon name="refresh-outline" slot="start"></ion-icon>
+            Try Again
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Business Edit Form -->
+    <div *ngIf="!loading && !error && business" class="business-edit-form">
+      
+      <!-- Business Header -->
+      <div class="business-header">
+        <ion-card class="header-card">
+          <ion-card-content>
+            <div class="business-avatar">
+              <ion-icon name="business-outline" class="avatar-icon"></ion-icon>
+            </div>
+            <h1 class="business-name">{{ business.business_name }}</h1>
+            <div class="business-status">
+              <ion-badge [color]="getVerificationStatusColor(business.verification_status)" class="status-badge">
+                {{ business.verification_status | titlecase }}
+              </ion-badge>
+              <ion-badge [color]="business.status === 'active' ? 'success' : 'warning'" class="status-badge">
+                {{ business.status | titlecase }}
+              </ion-badge>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <!-- Edit Form -->
+      <form [formGroup]="businessForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Business Name -->
+        <div class="form-group">
+          <ion-label class="input-label">Business Name *</ion-label>
+          <ion-input 
+            formControlName="business_name"
+            type="text" 
+            placeholder="Enter Business Name"
+            class="custom-input"
+            [class.invalid]="isFieldInvalid('business_name')">
+          </ion-input>
+          <div class="error-text" *ngIf="isFieldInvalid('business_name')">
+            {{ getFieldError('business_name') }}
+          </div>
+        </div>
+
+        <!-- Business Type -->
+        <div class="form-group">
+          <ion-label class="input-label">Business Type *</ion-label>
+          <ion-select 
+            formControlName="business_type"
+            placeholder="Select Business Type"
+            class="custom-select"
+            [class.invalid]="isFieldInvalid('business_type')">
+            <ion-select-option value="product">Product</ion-select-option>
+            <ion-select-option value="service">Service</ion-select-option>
+            <ion-select-option value="both">Both</ion-select-option>
+          </ion-select>
+          <div class="error-text" *ngIf="isFieldInvalid('business_type')">
+            {{ getFieldError('business_type') }}
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <ion-label class="input-label">Category *</ion-label>
+          <ion-select 
+            formControlName="category_id"
+            placeholder="Select Category"
+            class="custom-select"
+            [class.invalid]="isFieldInvalid('category_id')">
+            <ion-select-option *ngFor="let category of categories" [value]="category.id">
+              {{ category.name }}
+            </ion-select-option>
+          </ion-select>
+          <div class="error-text" *ngIf="isFieldInvalid('category_id')">
+            {{ getFieldError('category_id') }}
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <ion-label class="input-label">Description *</ion-label>
+          <ion-textarea 
+            formControlName="description"
+            placeholder="Enter business description"
+            class="custom-textarea"
+            rows="4"
+            [class.invalid]="isFieldInvalid('description')">
+          </ion-textarea>
+          <div class="error-text" *ngIf="isFieldInvalid('description')">
+            {{ getFieldError('description') }}
+          </div>
+          <div class="note-text">
+            Describe your business in detail
+          </div>
+        </div>
+
+        <!-- Contact Email -->
+        <div class="form-group">
+          <ion-label class="input-label">Contact Email *</ion-label>
+          <ion-input 
+            formControlName="contact_email"
+            type="email" 
+            placeholder="Enter Contact Email"
+            class="custom-input"
+            [class.invalid]="isFieldInvalid('contact_email')">
+          </ion-input>
+          <div class="error-text" *ngIf="isFieldInvalid('contact_email')">
+            {{ getFieldError('contact_email') }}
+          </div>
+        </div>
+
+        <!-- Contact Phone -->
+        <div class="form-group">
+          <ion-label class="input-label">Contact Phone *</ion-label>
+          <ion-input 
+            formControlName="contact_phone"
+            type="tel" 
+            placeholder="Enter Contact Phone"
+            class="custom-input"
+            [class.invalid]="isFieldInvalid('contact_phone')">
+          </ion-input>
+          <div class="error-text" *ngIf="isFieldInvalid('contact_phone')">
+            {{ getFieldError('contact_phone') }}
+          </div>
+        </div>
+
+        <!-- Website -->
+        <div class="form-group">
+          <ion-label class="input-label">Website (Optional)</ion-label>
+          <ion-input 
+            formControlName="website"
+            type="url" 
+            placeholder="Enter Website URL"
+            class="custom-input"
+            [class.invalid]="isFieldInvalid('website')">
+          </ion-input>
+          <div class="error-text" *ngIf="isFieldInvalid('website')">
+            {{ getFieldError('website') }}
+          </div>
+          <div class="note-text">
+            Include http:// or https://
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <ion-button 
+            type="submit" 
+            expand="block" 
+            class="update-btn"
+            [disabled]="!canSubmit() || updateLoading">
+            <ion-spinner *ngIf="updateLoading" class="loading-spinner"></ion-spinner>
+            <span *ngIf="!updateLoading">Update Business</span>
+          </ion-button>
+
+
+          <ion-button 
+            expand="block" 
+            fill="clear" 
+            routerLink="/business-list"
+            class="cancel-btn">
+            Cancel
+          </ion-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,187 @@
+<!-- connection-requests.page.html - WITH REFRESH -->
+<ion-header [translucent]="true" class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button defaultHref="/tabs/matrimony" routerLink="/tabs/matrimony" class="custom-back-button">
+        <ion-icon name="chevron-back-outline" slot="icon-only" class="back-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">Connection Requests</ion-title>
+    
+    <!-- ✅ ADDED: Refresh Button -->
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshData()" [disabled]="isLoading" class="refresh-button">
+        <ion-icon name="refresh-outline" slot="icon-only" class="refresh-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="connection-requests-content">
+  <!-- ✅ ADDED: Pull-to-Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Segment Tabs -->
+  <div class="segment-container">
+    <ion-segment [(ngModel)]="activeTab" (ionChange)="onTabChange($event)" value="sent" class="requests-segment">
+      <ion-segment-button value="sent" class="custom-segment-button">
+        <div class="segment-content">
+          <ion-label class="segment-label">Sent</ion-label>
+          <ion-badge *ngIf="sentRequests.length > 0" color="primary" class="segment-badge">
+            {{ sentRequests.length }}
+          </ion-badge>
+        </div>
+      </ion-segment-button>
+      <ion-segment-button value="received" class="custom-segment-button">
+        <div class="segment-content">
+          <ion-label class="segment-label">Received</ion-label>
+          <ion-badge *ngIf="receivedRequests.length > 0" color="primary" class="segment-badge">
+            {{ receivedRequests.length }}
+          </ion-badge>
+        </div>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <ion-spinner color="primary" class="loading-spinner"></ion-spinner>
+      <p class="loading-text">Loading connection requests...</p>
+    </div>
+  </div>
+
+  <!-- Sent Requests Tab -->
+  <div *ngIf="!isLoading && activeTab === 'sent'" class="requests-container">
+    <div *ngIf="sentRequests.length === 0" class="empty-state">
+      <div class="empty-content">
+        <ion-icon name="person-circle-outline" class="empty-icon"></ion-icon>
+        <h3 class="empty-title">No Sent Requests</h3>
+        <p class="empty-description">You haven't sent any connection requests yet.</p>
+        <!-- ✅ ADDED: Refresh prompt -->
+        <ion-button (click)="refreshData()" fill="clear" size="small" class="refresh-prompt">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-list *ngIf="sentRequests.length > 0" lines="none" class="requests-list">
+      <ion-item *ngFor="let request of sentRequests" class="request-item sent-item">
+        <ion-avatar slot="start" class="user-avatar">
+          <img [src]="getUserAvatar(getOtherUser(request))" [alt]="getDisplayText(request)" class="avatar-img">
+        </ion-avatar>
+
+        <ion-label class="request-content">
+          <div class="user-info">
+            <h2 class="user-name">{{ getDisplayText(request) }}</h2>
+            <ion-chip [color]="getStatusColor(request.status)" class="status-chip">
+              <ion-icon [name]="getStatusIcon(request.status)" class="status-icon"></ion-icon>
+              <ion-label class="status-text">{{ request.status | titlecase }}</ion-label>
+            </ion-chip>
+          </div>
+          
+          <div class="user-details">
+            <div class="detail-item">
+              <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ getOccupation(request) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ getLocation(request) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="time-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">Sent {{ formatDate(request.created_at) }}</span>
+            </div>
+          </div>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Received Requests Tab -->
+  <div *ngIf="!isLoading && activeTab === 'received'" class="requests-container">
+    <div *ngIf="receivedRequests.length === 0" class="empty-state">
+      <div class="empty-content">
+        <ion-icon name="person-circle-outline" class="empty-icon"></ion-icon>
+        <h3 class="empty-title">No Received Requests</h3>
+        <p class="empty-description">You haven't received any connection requests yet.</p>
+        <!-- ✅ ADDED: Refresh prompt -->
+        <ion-button (click)="refreshData()" fill="clear" size="small" class="refresh-prompt">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-list *ngIf="receivedRequests.length > 0" lines="none" class="requests-list">
+      <ion-item *ngFor="let request of receivedRequests" class="request-item received-item">
+        <ion-avatar slot="start" class="user-avatar">
+          <img [src]="getUserAvatar(getOtherUser(request))" [alt]="getDisplayText(request)" class="avatar-img">
+        </ion-avatar>
+
+        <ion-label class="request-content">
+          <div class="user-info">
+            <h2 class="user-name">{{ getDisplayText(request) }}</h2>
+            <div class="status-container" *ngIf="request.status !== 'pending'">
+              <ion-chip [color]="getStatusColor(request.status)" class="status-chip">
+                <ion-icon [name]="getStatusIcon(request.status)" class="status-icon"></ion-icon>
+                <ion-label class="status-text">{{ request.status | titlecase }}</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+          
+          <div class="user-details">
+            <div class="detail-item">
+              <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ getOccupation(request) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ getLocation(request) }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="time-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">Received {{ formatDate(request.created_at) }}</span>
+            </div>
+          </div>
+
+          <div class="request-actions" *ngIf="request.status === 'pending' && !isUpdating">
+            <ion-button 
+              (click)="acceptRequest(request)" 
+              color="success" 
+              size="small"
+              class="action-btn accept-btn">
+              <ion-icon name="checkmark-done-outline" slot="start" class="action-icon"></ion-icon>
+              Accept
+            </ion-button>
+            <ion-button 
+              (click)="rejectRequest(request)" 
+              color="danger" 
+              fill="outline" 
+              size="small"
+              class="action-btn reject-btn">
+              <ion-icon name="close-outline" slot="start" class="action-icon"></ion-icon>
+              Delete
+            </ion-button>
+          </div>
+
+          <div class="request-actions" *ngIf="(request.status !== 'pending' || isUpdating) && request.status === 'accepted'">
+            <div class="contact-actions">
+              <ion-button fill="clear" color="primary" size="small" class="contact-btn">
+                <ion-icon name="chatbubble-outline" class="contact-icon"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" color="primary" size="small" class="contact-btn">
+                <ion-icon name="call-outline" class="contact-icon"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

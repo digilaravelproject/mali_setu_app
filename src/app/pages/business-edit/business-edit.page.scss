@@ -1,0 +1,765 @@
+// Color Variables - White Theme with #C62D86 as accent
+$primary-color: #C62D86;
+$primary-light: #F8E8F1;
+$primary-very-light: #FDF5F9;
+$secondary-color: #2D8BC6;
+$success-color: #2DC674;
+$warning-color: #C6A32D;
+$danger-color: #C6422D;
+$light-color: #ffffff;
+$medium-color: #6c757d;
+$dark-color: #2c3e50;
+$border-color: #e9ecef;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$text-dark: #000000;
+$text-light: #ffffff;
+
+// Force light theme
+.business-edit-content {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #000000;
+  --ion-card-background: #ffffff;
+  
+  background: #ffffff;
+  color: $text-dark;
+}
+
+.content-container {
+  padding: clamp(12px, 3vw, 20px);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// Header Styles
+ion-toolbar {
+  --background: #ffffff;
+  --color: #000000;
+  
+  .page-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: $text-dark;
+  }
+  
+  .custom-back-button {
+    --color: #000000;
+    
+    ion-icon {
+      color: $text-dark;
+    }
+  }
+  
+  .delete-header-btn {
+    --color: #{$danger-color};
+  }
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  
+  .spinner-container {
+    text-align: center;
+    
+    .custom-spinner {
+      width: 52px;
+      height: 52px;
+      color: $primary-color;
+      margin-bottom: 24px;
+    }
+    
+    p {
+      color: $medium-color;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+}
+
+// Error Container
+.error-container {
+  padding: 16px;
+  
+  .error-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(198, 66, 45, 0.08);
+    background: $light-color;
+    border: 1px solid rgba(198, 66, 45, 0.1);
+    
+    .error-content {
+      text-align: center;
+      padding: 40px 24px;
+      
+      .error-icon {
+        font-size: 64px;
+        color: $danger-color;
+        margin-bottom: 20px;
+      }
+      
+      h3 {
+        color: $text-dark;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 1.375rem;
+      }
+      
+      p {
+        color: $medium-color;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+      
+      .retry-btn {
+        --background: #{$danger-color};
+        --color: #{$text-light};
+        --border-radius: 10px;
+        font-weight: 600;
+        max-width: 200px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+// Business Header
+.business-header {
+  margin-bottom: 24px;
+  
+  .header-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    
+    ion-card-content {
+      padding: 24px;
+      text-align: center;
+    }
+    
+    .business-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, $primary-color, lighten($primary-color, 10%));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+      
+      .avatar-icon {
+        font-size: 2rem;
+        color: white;
+      }
+    }
+    
+    .business-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: $text-dark;
+      margin: 0 0 16px 0;
+      line-height: 1.2;
+    }
+    
+    .business-status {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      
+      .status-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+    }
+  }
+}
+
+// Form Styles
+.business-edit-form {
+  .form-group {
+    margin-bottom: clamp(16px, 3vw, 24px);
+  }
+  
+  .input-label {
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    margin-bottom: 8px;
+    display: block;
+    color: #333;
+  }
+  
+  .custom-input, .custom-textarea, .custom-select {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    margin-top: 6px;
+    background: #fff;
+    font-size: clamp(14px, 3vw, 16px);
+    
+    &.invalid {
+      border-color: var(--ion-color-danger);
+    }
+  }
+  
+  .custom-textarea {
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    min-height: 100px;
+  }
+  
+  .custom-select {
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+  }
+  
+  .note-text {
+    font-size: clamp(12px, 2.5vw, 14px);
+    color: #666;
+    margin-top: 6px;
+  }
+  
+  .error-text {
+    font-size: clamp(12px, 2.5vw, 14px);
+    color: var(--ion-color-danger);
+    margin-top: 6px;
+  }
+}
+
+// Action Buttons
+.action-buttons {
+  margin-top: 32px;
+  
+  .update-btn {
+    --background: #{$primary-color};
+    --color: #{$text-light};
+    --border-radius: 12px;
+    --padding-top: 18px;
+    --padding-bottom: 18px;
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    height: 50px;
+    margin-bottom: 12px;
+    position: relative;
+    
+    &:disabled {
+      --background: #cccccc;
+    }
+    
+    .loading-spinner {
+      --spinner-color: #ffffff;
+      margin-right: 8px;
+    }
+  }
+  
+  .delete-btn {
+    --border-radius: 12px;
+    --padding-top: 18px;
+    --padding-bottom: 18px;
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    height: 50px;
+    margin-bottom: 12px;
+    --border-color: #{$danger-color};
+    --color: #{$danger-color};
+  }
+  
+  .cancel-btn {
+    --border-radius: 12px;
+    --padding-top: 18px;
+    --padding-bottom: 18px;
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    height: 50px;
+    --color: #{$medium-color};
+  }
+}
+
+// Responsive Design
+@media (max-width: 575.98px) {
+  .content-container {
+    padding: 12px;
+  }
+  
+  .business-header .header-card ion-card-content {
+    padding: 20px;
+  }
+  
+  .business-avatar {
+    width: 60px !important;
+    height: 60px !important;
+    
+    .avatar-icon {
+      font-size: 1.5rem !important;
+    }
+  }
+  
+  .business-name {
+    font-size: 1.25rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .content-container {
+    padding: 8px;
+  }
+  
+  .action-buttons {
+    .update-btn, .delete-btn, .cancel-btn {
+      height: 44px;
+      --padding-top: 14px;
+      --padding-bottom: 14px;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    padding: 20px 40px;
+  }
+}
+
+// Force light theme for all components
+ion-content, ion-card, ion-item, ion-select, ion-textarea {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+// Ensure all text is black
+h1, h2, h3, h4, h5, h6, p, span, strong, ion-label, ion-title, ion-card-title {
+  color: #000000;
+}
+
+// Ensure all icons are visible
+ion-icon {
+  color: #000000;
+}
+
+.business-edit-content {
+  --background: #f8f9fa;
+}
+
+.content-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Loading Container */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  
+  .spinner-container {
+    text-align: center;
+    
+    .custom-spinner {
+      --color: #C62D86;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+    
+    p {
+      color: #666;
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+}
+
+/* Error Container */
+.error-container {
+  padding: 40px 16px;
+  
+  .error-card {
+    margin: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(240, 65, 65, 0.15);
+    
+    .error-content {
+      text-align: center;
+      padding: 40px 24px;
+      
+      .error-icon {
+        font-size: 64px;
+        color: #f04141;
+        margin-bottom: 20px;
+      }
+      
+      h3 {
+        margin: 0 0 12px 0;
+        color: #2c2c2c;
+        font-weight: 600;
+        font-size: 1.5rem;
+      }
+      
+      p {
+        margin: 0 0 24px 0;
+        color: #666;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      
+      .retry-btn {
+        --background: #C62D86;
+        --background-hover: #8B1E5F;
+        max-width: 200px;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+/* Business Header */
+.business-header {
+  margin-bottom: 24px;
+  
+  .header-card {
+    margin: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    
+    ion-card-content {
+      text-align: center;
+      padding: 32px 24px;
+      
+      .business-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #C62D86, #8B1E5F);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        
+        .avatar-icon {
+          font-size: 32px;
+          color: white;
+        }
+      }
+      
+      .business-name {
+        margin: 0 0 16px 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2c2c2c;
+      }
+      
+      .business-status {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        
+        .status-badge {
+          font-size: 0.8rem;
+          padding: 6px 12px;
+          border-radius: 12px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+/* Form Styles */
+.business-edit-form {
+  .form-group {
+    margin-bottom: 24px;
+    
+    .input-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c2c2c;
+      font-size: 0.95rem;
+    }
+    
+    .custom-input,
+    .custom-select,
+    .custom-textarea {
+      --background: white;
+      --border-radius: 12px;
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      
+      &.invalid {
+        border-color: #f04141;
+      }
+    }
+    
+    .custom-textarea {
+      min-height: 120px;
+    }
+    
+    .error-text {
+      color: #f04141;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    
+    .note-text {
+      color: #666;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      font-style: italic;
+    }
+  }
+}
+
+/* Action Buttons */
+.action-buttons {
+  margin-top: 32px;
+  
+  ion-button {
+    margin-bottom: 12px;
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    font-weight: 600;
+    
+    &.update-btn {
+      --background: #C62D86;
+      --background-hover: #8B1E5F;
+      --background-activated: #8B1E5F;
+      
+      &:disabled {
+        --background: #cccccc;
+        --background-hover: #cccccc;
+        --background-activated: #cccccc;
+      }
+      
+      .loading-spinner {
+        margin-right: 8px;
+      }
+    }
+    
+    &.delete-btn {
+      --border-color: #f04141;
+      --color: #f04141;
+      --background-hover: rgba(240, 65, 65, 0.1);
+    }
+    
+    &.cancel-btn {
+      --color: #666;
+      --background-hover: rgba(102, 102, 102, 0.1);
+    }
+  }
+}
+
+/* Success Alert Styling */
+.success-alert {
+  .alert-wrapper {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(76, 175, 80, 0.2);
+    
+    .alert-head {
+      text-align: center;
+      padding: 20px 24px 0;
+      
+      .alert-title {
+        color: #2E7D32;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+    }
+    
+    .alert-message {
+      text-align: center;
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.5;
+      padding: 16px 24px;
+    }
+    
+    .alert-button-group {
+      padding: 0 24px 20px;
+      
+      .alert-button {
+        --background: #4CAF50;
+        --color: white;
+        --border-radius: 12px;
+        margin: 0;
+        font-weight: 600;
+        
+        &:hover {
+          --background: #45a049;
+        }
+      }
+    }
+  }
+}
+
+/* Success Toast Styling */
+.success-toast {
+  --background: #4CAF50;
+  --color: white;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+}
+
+/* Error Alert Styling */
+.error-alert {
+  .alert-wrapper {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(240, 65, 65, 0.2);
+    
+    .alert-head {
+      text-align: center;
+      padding: 20px 24px 0;
+      
+      .alert-title {
+        color: #C62828;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+    }
+    
+    .alert-message {
+      text-align: center;
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.5;
+      padding: 16px 24px;
+    }
+    
+    .alert-button-group {
+      padding: 0 24px 20px;
+      
+      .alert-button {
+        --background: #f04141;
+        --color: white;
+        --border-radius: 12px;
+        margin: 0;
+        font-weight: 600;
+        
+        &:hover {
+          --background: #d32f2f;
+        }
+      }
+    }
+  }
+}
+
+/* Header Styles */
+.custom-back-button {
+  --color: #2c2c2c;
+}
+
+.page-title {
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.delete-header-btn {
+  --color: #f04141;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content-container {
+    padding: 12px;
+  }
+  
+  .business-header .header-card ion-card-content {
+    padding: 24px 16px;
+    
+    .business-name {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .action-buttons {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loading-container .spinner-container {
+    .custom-spinner {
+      width: 40px;
+      height: 40px;
+    }
+    
+    p {
+      font-size: 14px;
+    }
+  }
+  
+  .error-container .error-content {
+    padding: 30px 16px;
+    
+    .error-icon {
+      font-size: 48px;
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+/* Animation for form elements */
+.form-group {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus states for accessibility */
+.custom-input:focus,
+.custom-select:focus,
+.custom-textarea:focus {
+  border-color: #C62D86 !important;
+  outline: none;
+}
+
+/* Print styles */
+@media print {
+  .business-edit-content {
+    background: white !important;
+  }
+  
+  .header-card,
+  .form-group {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .action-buttons {
+    display: none;
+  }
+}

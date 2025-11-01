@@ -1,0 +1,56 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/business"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Business Enquiries</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="enquiry-content">
+  <!-- Page Title -->
+  <div class="page-title-wrap">
+    <p class="page-title">Business Enquiries</p>
+  </div>
+
+  <!-- Overview Card -->
+  <ion-card class="overview-card">
+    <ion-card-content>
+      <div class="overview-row">
+        <div class="overview-left">
+          <ion-icon name="person-circle-outline" class="overview-icon" aria-hidden="true"></ion-icon>
+        </div>
+        <div class="overview-right">
+          <div class="overview-label">Enquiries</div>
+          <div class="count">0</div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Recent Enquiries header -->
+  <div class="section-header">
+    <h2>Recent Enquiries</h2>
+    <a class="view-all" (click)="onViewAll()">View all</a>
+  </div>
+
+  <!-- Enquiries List -->
+  <div class="enquiries-list">
+    <ion-card class="enquiry-card" *ngFor="let e of enquiries; let i = index">
+      <ion-card-content>
+        <div class="enquiry-row">
+          <div class="enquiry-left">
+            <div class="status-indicator" [ngClass]="e.status"></div>
+          </div>
+          <div class="enquiry-body">
+            <h3 class="visitor-name">{{ e.name }}</h3>
+            <p class="visitor-location">-</p>
+            <p class="visitor-phone">-</p>
+            <p class="description">{{ e.desc }}</p>
+            <p class="date">{{ e.date }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

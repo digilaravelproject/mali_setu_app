@@ -1,0 +1,127 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+        <ion-buttons slot="start">
+      <ion-button  class="back-btn"  routerLink="/tabs/home">
+        <ion-icon slot="icon-only" class="arrow text-dark"name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="page-title text-dark">Business Categories</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadCategories(1)" class="refresh-btn">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="categories-content">
+  <!-- Loading State -->
+  <div *ngIf="isLoading && categories.length === 0" class="loading-container">
+    <div class="spinner-container">
+      <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+      <p class="loading-text">Loading categories...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && categories.length === 0" class="error-container">
+    <div class="error-content">
+      <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+      <h3 class="error-title">Unable to Load Categories</h3>
+      <p class="error-message">{{ errorMessage }}</p>
+      <ion-button (click)="loadCategories(1)" class="retry-btn">
+        <ion-icon slot="start" name="reload"></ion-icon>
+        Try Again
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Categories Grid -->
+  <div *ngIf="!isLoading && categories.length > 0" class="categories-grid">
+    <div 
+      *ngFor="let category of categories" 
+      class="category-card"
+      (click)="viewCategoryDetails(category)"
+    >
+      <div class="card-header">
+        <div class="category-image-container">
+          <img 
+            [src]="getImageUrl(category.photo)" 
+            [alt]="category.name"
+            class="category-image"
+            (error)="handleImageError($event)"
+          />
+          <div class="image-overlay"></div>
+        </div>
+        <div class="status-badge" [class.active]="category.is_active">
+          {{ category.is_active ? 'Active' : 'Inactive' }}
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h3 class="category-name">{{ category.name }}</h3>
+        <p class="category-description">{{ category.description || 'No description available' }}</p>
+        
+        <div class="category-meta">
+          <div class="meta-item">
+            <ion-icon name="calendar-outline" class="meta-icon"></ion-icon>
+            <span class="meta-text">{{ formatDate(category.created_at) }}</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="time-outline" class="meta-icon"></ion-icon>
+            <span class="meta-text">{{ formatTime(category.updated_at) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <ion-button expand="block" class="view-details-btn">
+          <ion-icon slot="start" name="eye-outline"></ion-icon>
+          View Details
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && categories.length === 0 && !errorMessage" class="empty-container">
+    <div class="empty-content">
+      <ion-icon name="grid-outline" class="empty-icon"></ion-icon>
+      <h3 class="empty-title">No Categories Found</h3>
+      <p class="empty-message">There are no business categories available at the moment.</p>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="categories.length > 0" class="pagination-container">
+    <div class="pagination-content">
+      <ion-button 
+        (click)="loadPreviousPage()" 
+        [disabled]="currentPage === 1"
+        class="pagination-btn prev-btn"
+      >
+        <ion-icon slot="start" name="chevron-back"></ion-icon>
+        Previous
+      </ion-button>
+      
+      <div class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+      
+      <ion-button 
+        (click)="loadNextPage()" 
+        [disabled]="currentPage === totalPages"
+        class="pagination-btn next-btn"
+      >
+        Next
+        <ion-icon slot="end" name="chevron-forward"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Pull to Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refreshCategories($event)">
+    <ion-refresher-content pullingIcon="chevron-down" refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+</ion-content>

@@ -1,0 +1,121 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+ <ion-button >
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>    </ion-buttons>
+    
+    <ion-title>Business Registration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="setup-content" [fullscreen]="true">
+  <div class="content-wrapper">
+    <div class="welcome-section">
+      <h2>Let's setup your business</h2>
+      <p>Help customers understand what your store offers</p>
+    </div>
+
+    <!-- Upload Thumbnail -->
+    <div class="upload-section">
+      <div class="upload-header">
+        <span class="upload-label">Upload Business Thumbnail</span>
+      </div>
+      <div class="upload-box square" (click)="onThumbnailClick()">
+        <ng-container *ngIf="thumbnailPreview; else thumbPlaceholder">
+          <img [src]="thumbnailPreview" alt="Thumbnail Preview" />
+        </ng-container>
+        <ng-template #thumbPlaceholder>
+          <ion-icon name="camera-outline"></ion-icon>
+        </ng-template>
+      </div>
+      <div class="upload-text">
+        <p>Image should be <span class="text-red">PNG & JPG</span><br>and ratio <b>1:1</b></p>
+      </div>
+      <input type="file" hidden #thumbnailInput accept="image/png, image/jpeg" (change)="onThumbnailUpload($event)">
+      <p *ngIf="thumbnailError" class="error-text">{{ thumbnailError }}</p>
+    </div>
+
+    <!-- Upload Banner -->
+    <div class="upload-section">
+      <div class="upload-header">
+        <span class="upload-label">Upload Business Banner</span>
+      </div>
+      <div class="upload-box rectangle" (click)="onBannerClick()">
+        <ng-container *ngIf="bannerPreview; else bannerPlaceholder">
+          <img [src]="bannerPreview" alt="Banner Preview" />
+        </ng-container>
+        <ng-template #bannerPlaceholder>
+          <ion-icon name="camera-outline"></ion-icon>
+        </ng-template>
+      </div>
+      <div class="upload-hint">
+        <p>Image should be <span class="text-red">PNG & JPG</span><br>ratio <b>16:9</b></p>
+      </div>
+      <input type="file" hidden #bannerInput accept="image/png, image/jpeg" (change)="onBannerUpload($event)">
+      <p *ngIf="bannerError" class="error-text">{{ bannerError }}</p>
+    </div>
+
+    <!-- Business Details Form -->
+    <div class="form-section">
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Name</ion-label>
+        <ion-input type="text" placeholder="Enter business name" [(ngModel)]="businessName"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Description</ion-label>
+        <ion-textarea placeholder="Enter business description" [(ngModel)]="businessDesc"></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Contact</ion-label>
+        <ion-input type="text" placeholder="Enter contact number" [(ngModel)]="businessContact"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Email</ion-label>
+        <ion-input type="email" placeholder="Enter email address" [(ngModel)]="businessEmail"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Category</ion-label>
+        <ion-select placeholder="Select Category" [(ngModel)]="selectedCategory">
+          <ion-select-option value="retail">Retail</ion-select-option>
+          <ion-select-option value="food">Food & Beverage</ion-select-option>
+          <ion-select-option value="service">Service</ion-select-option>
+          <ion-select-option value="health">Health & Beauty</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Amenities</ion-label>
+        <ion-input type="text" placeholder="Enter amenities" [(ngModel)]="amenities"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Sub Category</ion-label>
+        <ion-input type="text" placeholder="Enter sub category" [(ngModel)]="businessSubCategory"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Business Type</ion-label>
+        <ion-select placeholder="Select Business Type" [(ngModel)]="selectedBusinessType">
+          <ion-select-option value="sole">Sole Proprietorship</ion-select-option>
+          <ion-select-option value="partnership">Partnership</ion-select-option>
+          <ion-select-option value="corporation">Corporation</ion-select-option>
+          <ion-select-option value="llc">LLC</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="input-field">
+        <ion-label position="stacked">Website URL</ion-label>
+        <ion-input type="url" placeholder="Enter website URL" [(ngModel)]="websiteUrl"></ion-input>
+      </ion-item>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border footer-btn">
+  <ion-button expand="block"  (click)="onContinue()">Continue</ion-button>
+</ion-footer>

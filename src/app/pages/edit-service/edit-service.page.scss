@@ -1,0 +1,540 @@
+// Edit Service Page Styles - Responsive & Dark Mode Ignored
+
+// Force light theme on all elements
+:root {
+  --ion-color-primary: #dc3545;
+  --ion-color-primary-rgb: 220, 53, 69;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c22e3e;
+  --ion-color-primary-tint: #e04959;
+}
+
+// Global overrides for dark mode
+ion-content {
+  --background: #f8f9fa !important;
+  background: #f8f9fa !important;
+  color: #333333 !important;
+}
+
+ion-header {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+ion-toolbar {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-title {
+  --color: #333333 !important;
+  color: #333333 !important;
+  font-weight: 600;
+  font-size: clamp(16px, 4vw, 18px);
+}
+
+ion-back-button {
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-item {
+  --background: transparent !important;
+  --color: #333333 !important;
+}
+
+ion-label {
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-input, ion-textarea {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+  --placeholder-color: #666666 !important;
+}
+
+ion-button {
+  --color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+// Main container
+.edit-service-container {
+  padding: clamp(12px, 3vw, 20px);
+  background: #f8f9fa !important;
+  min-height: 100%;
+}
+
+// Photo card section
+.photo-card {
+  border-radius: clamp(12px, 3vw, 16px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: clamp(12px, 3vw, 20px);
+  border: 1px solid #e0e0e0 !important;
+}
+
+.photo-section {
+  padding: clamp(16px, 4vw, 24px) !important;
+  text-align: center;
+  
+  .photo-preview {
+    display: inline-block;
+    position: relative;
+    
+    .service-image {
+      width: clamp(100px, 25vw, 150px);
+      height: clamp(100px, 25vw, 150px);
+      border-radius: clamp(8px, 2vw, 12px);
+      object-fit: cover;
+      border: 2px solid #e0e0e0 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// Upload button container
+.upload-btn-c {
+  text-align: center;
+  margin: clamp(8px, 2vw, 16px) 0 clamp(16px, 4vw, 24px) 0;
+  
+  .upload-btn-1 {
+    --border-radius: clamp(8px, 2vw, 10px);
+    --padding-start: clamp(16px, 3vw, 20px);
+    --padding-end: clamp(16px, 3vw, 20px);
+    --padding-top: clamp(10px, 2vw, 12px);
+    --padding-bottom: clamp(10px, 2vw, 12px);
+    background-color: #d1e0eb !important;
+    color: #dc3545 !important;
+    font-weight: 600;
+    font-size: clamp(13px, 2.8vw, 15px);
+    margin: 0;
+    
+    ion-icon {
+      font-size: clamp(14px, 3vw, 16px);
+      margin-right: clamp(4px, 1vw, 6px);
+    }
+  }
+}
+
+// Service form
+.service-form {
+  background: #ffffff !important;
+  border-radius: clamp(10px, 2.5vw, 12px);
+  padding: clamp(12px, 3vw, 20px);
+  margin-bottom: clamp(16px, 4vw, 24px);
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  
+  ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --background: transparent !important;
+    margin-bottom: clamp(12px, 3vw, 20px);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  ion-label[position="stacked"] {
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    margin-bottom: clamp(6px, 1.5vw, 8px);
+    color: #333333 !important;
+  }
+  
+  ion-input, ion-textarea {
+    --padding-start: clamp(10px, 2.5vw, 12px);
+    --padding-end: clamp(10px, 2.5vw, 12px);
+    --padding-top: clamp(10px, 2.5vw, 12px);
+    --padding-bottom: clamp(10px, 2.5vw, 12px);
+    background: #ffffff !important;
+    border-radius: clamp(6px, 1.5vw, 8px);
+    border: 1px solid #d0d0d0 !important;
+    font-size: clamp(14px, 3vw, 16px);
+    --color: #333333 !important;
+    
+    &:focus {
+      border-color: #dc3545 !important;
+    }
+  }
+  
+  ion-textarea {
+    min-height: clamp(80px, 20vw, 120px);
+  }
+  
+  .error-text {
+    color: #dc3545 !important;
+    font-size: clamp(11px, 2.2vw, 13px);
+    margin-top: clamp(4px, 1vw, 6px);
+    display: block;
+  }
+  
+  .service-info-section {
+    margin-top: clamp(16px, 4vw, 24px);
+    padding-top: clamp(12px, 3vw, 16px);
+    border-top: 1px solid #e0e0e0 !important;
+    
+    h3 {
+      font-size: clamp(15px, 3.2vw, 17px);
+      margin: 0 0 clamp(12px, 3vw, 16px) 0;
+      color: #333333 !important;
+      font-weight: 600;
+    }
+    
+    ion-item {
+      margin-bottom: clamp(8px, 2vw, 12px);
+      
+      ion-input {
+        --padding-start: clamp(8px, 2vw, 10px);
+        --padding-end: clamp(8px, 2vw, 10px);
+        --padding-top: clamp(8px, 2vw, 10px);
+        --padding-bottom: clamp(8px, 2vw, 10px);
+        font-size: clamp(13px, 2.8vw, 15px);
+      }
+    }
+  }
+}
+
+// Update button container
+.update-btn-container {
+  padding: 0 clamp(8px, 2vw, 12px);
+  margin-top: clamp(16px, 4vw, 24px);
+  
+  .update-btn {
+    --border-radius: clamp(10px, 2.5vw, 12px);
+    --padding-top: clamp(14px, 3vw, 18px);
+    --padding-bottom: clamp(14px, 3vw, 18px);
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+    height: clamp(44px, 8vw, 50px);
+    margin: 0;
+    
+    &:hover {
+      background: #c22e3e !important;
+    }
+  }
+}
+
+// Responsive Design for Specific Screen Sizes
+
+// 375px to 667px (iPhone 6/7/8, X, etc.)
+@media (width: 375px) and (height: 667px) {
+  .edit-service-container {
+    padding: 14px;
+  }
+  
+  .photo-section .service-image {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .service-form {
+    padding: 16px;
+  }
+}
+
+// 414px to 896px (iPhone XR, 11, etc.)
+@media (width: 414px) and (height: 896px) {
+  .edit-service-container {
+    padding: 18px;
+  }
+  
+  .photo-section .service-image {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .service-form {
+    padding: 18px;
+  }
+}
+
+// 390px to 844px (iPhone 12/13 Pro)
+@media (width: 390px) and (height: 844px) {
+  .edit-service-container {
+    padding: 16px;
+  }
+  
+  .photo-card {
+    border-radius: 14px;
+  }
+  
+  .service-form {
+    border-radius: 14px;
+  }
+}
+
+// 430px to 932px (iPhone 14 Pro Max)
+@media (width: 430px) and (height: 932px) {
+  .edit-service-container {
+    padding: 20px;
+  }
+  
+  .photo-section .service-image {
+    width: 130px;
+    height: 130px;
+  }
+  
+  .service-form {
+    padding: 20px;
+  }
+}
+
+// 412px to 915px (Samsung Galaxy devices)
+@media (width: 412px) and (height: 915px) {
+  .edit-service-container {
+    padding: 18px;
+  }
+  
+  .service-form {
+    padding: 18px;
+  }
+}
+
+// 360px to 740px (Various Android devices)
+@media (width: 360px) and (height: 740px) {
+  .edit-service-container {
+    padding: 12px;
+  }
+  
+  .photo-section .service-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .service-form {
+    padding: 14px;
+  }
+  
+  .update-btn-container {
+    margin-top: 20px;
+  }
+}
+
+// 768px to 1024px (Tablets)
+@media (min-width: 768px) and (max-width: 1024px) {
+  .edit-service-container {
+    padding: 24px 32px;
+  }
+  
+  .photo-section .service-image {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .service-form {
+    padding: 24px;
+  }
+  
+  ion-col[size-md="8"] {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// 820px to 1180px (Larger Tablets)
+@media (min-width: 820px) and (max-width: 1180px) {
+  .edit-service-container {
+    padding: 28px 40px;
+  }
+  
+  .service-form {
+    padding: 28px;
+  }
+}
+
+// 1024px to 1366px (Desktop)
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .edit-service-container {
+    padding: 32px 48px;
+  }
+  
+  ion-col[size-lg="6"] {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+// 912px to 1368px (Surface Duo etc.)
+@media (min-width: 912px) and (max-width: 1368px) {
+  .edit-service-container {
+    padding: 24px 36px;
+  }
+}
+
+// 540px to 720px (Various tablets)
+@media (min-width: 540px) and (max-width: 720px) {
+  .edit-service-container {
+    padding: 20px;
+  }
+  
+  .service-form .service-info-section {
+    ion-col[size="6"] {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+  }
+}
+
+// 344px to 882px (Smaller devices)
+@media (min-width: 344px) and (max-width: 882px) {
+  .edit-service-container {
+    padding: 14px;
+  }
+}
+
+// 883px to 1283px (Medium tablets)
+@media (min-width: 883px) and (max-width: 1283px) {
+  .edit-service-container {
+    padding: 24px 32px;
+  }
+}
+
+// 412px to 912px (Fold devices)
+@media (min-width: 412px) and (max-width: 912px) {
+  .edit-service-container {
+    padding: 18px 24px;
+  }
+}
+
+// 1024px to 600px (Landscape tablets)
+@media (min-width: 600px) and (max-width: 1024px) and (orientation: landscape) {
+  .edit-service-container {
+    padding: 16px 24px;
+  }
+  
+  .photo-section .service-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .service-form {
+    padding: 16px;
+  }
+}
+
+// Very small devices (below 320px)
+@media (max-width: 319px) {
+  .edit-service-container {
+    padding: 8px;
+  }
+  
+  .photo-section .service-image {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .service-form {
+    padding: 12px;
+  }
+}
+
+// Height adjustments for short screens
+@media (max-height: 600px) {
+  .edit-service-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  .photo-section {
+    padding: 12px !important;
+  }
+  
+  .service-form {
+    padding: 16px;
+  }
+}
+
+// Override any potential dark mode styles
+@media (prefers-color-scheme: dark) {
+  .edit-service-container,
+  ion-content,
+  ion-header,
+  ion-toolbar,
+  ion-card,
+  ion-card-content,
+  .service-form {
+    background: #f8f9fa !important;
+    color: #333333 !important;
+  }
+  
+  .input-label,
+  ion-label[position="stacked"],
+  .service-info-section h3,
+  ion-title,
+  ion-back-button {
+    color: #333333 !important;
+  }
+  
+  ion-input,
+  ion-textarea {
+    background: #ffffff !important;
+    border-color: #d0d0d0 !important;
+    color: #333333 !important;
+  }
+  
+  .photo-card,
+  .service-form {
+    border-color: #e0e0e0 !important;
+  }
+  
+  .service-image {
+    border-color: #e0e0e0 !important;
+  }
+  
+  .upload-btn-1 {
+    background-color: #d1e0eb !important;
+    color: #dc3545 !important;
+  }
+  
+  .update-btn {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+  }
+}
+
+// Ensure all text remains visible and properly spaced
+* {
+  color: #333333 !important;
+}
+
+// Additional spacing utilities for fine-tuning
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mt-5 { margin-top: 20px; }
+
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-5 { margin-bottom: 20px; }
+
+.p-1 { padding: 4px; }
+.p-2 { padding: 8px; }
+.p-3 { padding: 12px; }
+.p-4 { padding: 16px; }
+.p-5 { padding: 20px; }

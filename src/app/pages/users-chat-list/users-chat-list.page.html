@@ -1,0 +1,80 @@
+<ion-header [translucent]="true" class="chat-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-button">
+        <ion-icon name="chevron-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title class="page-title">Chats</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button class="search-button">
+        <ion-icon name="search-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chat-content">
+  <div class="chat-list-container">
+    <!-- Skeleton loader -->
+    <div *ngIf="isLoading" class="skeleton-container">
+      <div *ngFor="let item of [1,2,3,4,5]" class="skeleton-item">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-content">
+          <div class="skeleton-name"></div>
+          <div class="skeleton-message"></div>
+        </div>
+        <div class="skeleton-time"></div>
+      </div>
+    </div>
+
+    <!-- Conversations list -->
+    <div *ngIf="!isLoading" class="conversation-list-wrapper">
+      <ion-list lines="none" class="conversation-list">
+        <ion-item 
+          *ngFor="let conversation of conversations" 
+          (click)="openChat(conversation)"
+          class="chat-item"
+          detail="false"
+          button>
+          
+          <ion-avatar slot="start" class="avatar">
+            <img [src]="getUserAvatar(conversation)" [alt]="getOtherUser(conversation)?.name || 'User'" class="avatar-img">
+            <div *ngIf="isUserOnline(conversation)" class="online-indicator"></div>
+          </ion-avatar>
+
+          <ion-label class="chat-content">
+            <div class="user-info">
+              <h2 class="user-name">{{ getOtherUser(conversation)?.name || 'Unknown User' }}</h2>
+              <span class="time">{{ getMessageTime(conversation) }}</span>
+            </div>
+            <div class="message-info">
+              <p class="last-message">{{ getLastMessage(conversation) }}</p>
+              <div class="message-status">
+                <ion-badge *ngIf="conversation.unread_count && conversation.unread_count > 0" color="primary" class="unread-badge">
+                  {{ conversation.unread_count > 99 ? '99+' : conversation.unread_count }}
+                </ion-badge>
+                <ion-icon *ngIf="isMessageSent(conversation)" name="checkmark-done-outline" class="sent-icon"></ion-icon>
+              </div>
+            </div>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="!isLoading && conversations.length === 0" class="empty-state">
+      <div class="empty-icon-container">
+        <ion-icon name="chatbubbles-outline" class="empty-icon"></ion-icon>
+      </div>
+      <h3 class="empty-title">No conversations yet</h3>
+      <p class="empty-message">Start a new conversation to see it here</p>
+      <ion-button class="start-chat-button" color="primary" fill="solid">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Start Chatting
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

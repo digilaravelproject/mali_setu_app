@@ -1,0 +1,303 @@
+ <ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start" >
+      <ion-back-button defaultHref="/tabs/volunteer"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title">Volunteer Profile</ion-title>
+ 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+
+
+
+
+  <!-- Profile Form -->
+  <div class="profile-form-container">
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+      
+      <!-- Skills Section -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="hammer-outline" class="title-icon"></ion-icon>
+            Skills & Expertise *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Select your skills (select multiple)</label>
+            
+            <!-- Skills Checkboxes -->
+            <div class="checkbox-group">
+              <div class="checkbox-item" *ngFor="let skill of availableSkills">
+                <label class="checkbox-label">
+                  <input 
+                    type="checkbox" 
+                    [value]="skill.value" 
+                    (change)="onSkillChange($event)" 
+                    [checked]="isSkillSelected(skill.value)"
+                    class="checkbox-input"
+                  >
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">{{ skill.label }}</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Custom Skill Input -->
+            <div class="custom-input-group">
+              <label class="custom-input-label">Add custom skill</label>
+              <div class="custom-input-container">
+                <input 
+                  type="text" 
+                  [(ngModel)]="customSkill" 
+                  [ngModelOptions]="{standalone: true}"
+                  placeholder="Enter custom skill"
+                  class="custom-input"
+                  (keyup.enter)="addCustomSkill()"
+                >
+                <button type="button" class="add-custom-btn" (click)="addCustomSkill()">
+                  <ion-icon name="add-outline" slot="start"></ion-icon>
+                  Add Skill
+                </button>
+              </div>
+            </div>
+
+            <!-- Selected Skills Display -->
+            <div class="selected-items-container" *ngIf="selectedSkills.length > 0">
+              <label class="selected-label">Selected Skills:</label>
+              <div class="selected-items">
+                <span class="selected-item-tag" *ngFor="let skill of selectedSkills">
+                  {{ getSkillLabel(skill) }}
+                  <button type="button" class="remove-item-btn" (click)="removeSkill(skill)">
+                    <ion-icon name="close-outline"></ion-icon>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="error-message" *ngIf="profileForm.get('skills')?.invalid && profileForm.get('skills')?.touched">
+              Please select at least one skill
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Experience Section -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="briefcase-outline" class="title-icon"></ion-icon>
+            Experience *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Years of Experience</label>
+            <select class="form-select" formControlName="experience">
+              <option value="">Select experience level</option>
+              <option value="Less than 1 year">Less than 1 year</option>
+              <option value="1-2 years">1-2 years</option>
+              <option value="3-5 years">3-5 years</option>
+              <option value="5 years in marketing and sales">5+ years in marketing and sales</option>
+              <option value="6-10 years">6-10 years</option>
+              <option value="10+ years">10+ years</option>
+            </select>
+            <div class="error-message" *ngIf="profileForm.get('experience')?.invalid && profileForm.get('experience')?.touched">
+              Please select your experience level
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Availability Section -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="calendar-outline" class="title-icon"></ion-icon>
+            Availability *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Availability Status</label>
+            <select class="form-select" formControlName="availability">
+              <option value="">Select availability</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Weekends">Weekends only</option>
+              <option value="Evenings">Evenings only</option>
+              <option value="Flexible">Flexible</option>
+              <option value="On-call">On-call</option>
+            </select>
+            <div class="error-message" *ngIf="profileForm.get('availability')?.invalid && profileForm.get('availability')?.touched">
+              Please select your availability
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Location Section - CHANGED TO ADDRESS INPUT -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="location-outline" class="title-icon"></ion-icon>
+            Location *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Your Address</label>
+            <div class="address-input-container">
+              <input 
+                type="text" 
+                class="address-input" 
+                formControlName="location"
+                placeholder="Enter your complete address (street, city, state, zip code)"
+                maxlength="200"
+              >
+              <div class="address-hint">
+                Please enter your full address including street, city, state, and zip code
+              </div>
+            </div>
+            <div class="error-message" *ngIf="profileForm.get('location')?.invalid && profileForm.get('location')?.touched">
+              Please enter your complete address
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Bio Section -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="document-text-outline" class="title-icon"></ion-icon>
+            About Me *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Bio/Description</label>
+            <textarea 
+              class="form-textarea" 
+              formControlName="bio" 
+              placeholder="Tell us about yourself, your passions, and what drives you to volunteer..."
+              rows="4"
+              maxlength="500"
+            ></textarea>
+            <div class="char-count" [class.char-warning]="bioLength > 450">
+              {{ bioLength }}/500 characters
+            </div>
+            <div class="error-message" *ngIf="profileForm.get('bio')?.invalid && profileForm.get('bio')?.touched">
+              Bio is required and should be between 10-500 characters
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Interests Section -->
+      <ion-card class="form-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="heart-outline" class="title-icon"></ion-icon>
+            Interests *
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-group">
+            <label class="form-label">Select your interests (select multiple)</label>
+            
+            <!-- Interests Checkboxes -->
+            <div class="checkbox-group">
+              <div class="checkbox-item" *ngFor="let interest of availableInterests">
+                <label class="checkbox-label">
+                  <input 
+                    type="checkbox" 
+                    [value]="interest.value" 
+                    (change)="onInterestChange($event)" 
+                    [checked]="isInterestSelected(interest.value)"
+                    class="checkbox-input"
+                  >
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">{{ interest.label }}</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Custom Interest Input -->
+            <div class="custom-input-group">
+              <label class="custom-input-label">Add custom interest</label>
+              <div class="custom-input-container">
+                <input 
+                  type="text" 
+                  [(ngModel)]="customInterest" 
+                  [ngModelOptions]="{standalone: true}"
+                  placeholder="Enter custom interest"
+                  class="custom-input"
+                  (keyup.enter)="addCustomInterest()"
+                >
+                <button type="button" class="add-custom-btn" (click)="addCustomInterest()">
+                  <ion-icon name="add-outline" slot="start"></ion-icon>
+                  Add Interest
+                </button>
+              </div>
+            </div>
+
+            <!-- Selected Interests Display -->
+            <div class="selected-items-container" *ngIf="selectedInterests.length > 0">
+              <label class="selected-label">Selected Interests:</label>
+              <div class="selected-items">
+                <span class="selected-item-tag" *ngFor="let interest of selectedInterests">
+                  {{ getInterestLabel(interest) }}
+                  <button type="button" class="remove-item-btn" (click)="removeInterest(interest)">
+                    <ion-icon name="close-outline"></ion-icon>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="error-message" *ngIf="profileForm.get('interests')?.invalid && profileForm.get('interests')?.touched">
+              Please select at least one interest
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <ion-button 
+          type="submit" 
+          expand="block" 
+          class="submit-btn" 
+        >
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Submit
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          class="cancel-btn"
+          (click)="cancel()"
+          [disabled]="isLoading"
+        >
+          <ion-icon name="close-outline" slot="start"></ion-icon>
+          Cancel
+        </ion-button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Success Toast -->
+  <ion-toast
+    [isOpen]="showSuccessToast"
+    message="Profile saved successfully!"
+    [duration]="2000"
+    (didDismiss)="onToastDismiss()"
+    position="bottom"
+    class="success-toast"
+  ></ion-toast>
+</ion-content>

@@ -1,0 +1,124 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Businesses</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="createNewBusiness()" [disabled]="hasApiError">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="handleRefresh($event)">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="isLoading && !isRefreshing">
+    <ion-spinner></ion-spinner>
+    <p>Loading your businesses...</p>
+  </div>
+
+  <!-- API Error State -->
+  <div class="error-state" *ngIf="hasApiError && !isLoading">
+    <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+    <h3>Connection Issue</h3>
+    <p>Unable to connect to business service. Please try again.</p>
+    <ion-button (click)="loadBusinesses()" fill="outline">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Try Again
+    </ion-button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && !hasApiError && businesses.length === 0">
+    <ion-icon name="storefront-outline" class="empty-icon"></ion-icon>
+    <h3>No Businesses Found</h3>
+    <p>Create your first business to get started</p>
+    <ion-button (click)="createNewBusiness()" fill="solid">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Create Business
+    </ion-button>
+  </div>
+
+  <!-- Business List - REAL DATA -->
+  <ion-list *ngIf="!isLoading && !hasApiError && businesses.length > 0">
+    <ion-card *ngFor="let business of businesses" class="business-card">
+      <ion-card-header>
+        <div class="card-header-content">
+          <ion-card-title>
+            <ion-icon name="business-outline" slot="start"></ion-icon>
+            {{ business.business_name }}
+          </ion-card-title>
+          <ion-badge [color]="getVerificationColor(business.verification_status || 'pending')" class="status-badge">
+            <ion-icon [name]="getVerificationIcon(business.verification_status || 'pending')"></ion-icon>
+            {{ (business.verification_status || 'pending') | titlecase }}
+          </ion-badge>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- REAL BUSINESS DATA WILL SHOW HERE -->
+        <p class="business-description">{{ business.description || 'No description provided' }}</p>
+        
+        <!-- Business Stats -->
+        <ion-grid class="business-stats">
+          <ion-row>
+            <ion-col size="6">
+              <div class="stat-item">
+                <ion-icon name="pricetag-outline" color="primary"></ion-icon>
+                <div class="stat-content">
+                  <div class="stat-number">{{ getProductsCount(business) }}</div>
+                  <div class="stat-label">Products</div>
+                </div>
+              </div>
+            </ion-col>
+            <ion-col size="6">
+              <div class="stat-item">
+                <ion-icon name="list-outline" color="secondary"></ion-icon>
+                <div class="stat-content">
+                  <div class="stat-number">{{ getServicesCount(business) }}</div>
+                  <div class="stat-label">Services</div>
+                </div>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <!-- Rest of your template remains the same -->
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- REMOVED: Mock warning section -->
+
+  <!-- Debug Section -->
+  <div class="debug-section" *ngIf="!isLoading">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Debug Tools</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6">
+              <ion-button expand="block" fill="outline" color="medium" (click)="checkStorage()">
+                <ion-icon name="bug-outline" slot="start"></ion-icon>
+                Check Storage
+              </ion-button>
+            </ion-col>
+            <ion-col size="6">
+              <ion-button expand="block" fill="outline" color="medium" (click)="testApiConnection()">
+                <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+                Test API
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

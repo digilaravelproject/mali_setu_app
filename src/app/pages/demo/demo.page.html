@@ -1,0 +1,110 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="" icon="arrow-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Saved Business</ion-title>
+  </ion-toolbar>
+ 
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+   
+  <!-- Search Bar Section -->
+  <div class="search-section">
+    <div class="search-container">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <input 
+        type="text" 
+        placeholder="Search saved businesses..." 
+        class="search-input"
+        [(ngModel)]="searchQuery"
+        (input)="filterBusinesses()"
+      >
+      <ion-icon 
+        *ngIf="searchQuery" 
+        name="close-circle" 
+        class="clear-icon"
+        (click)="clearSearch()"
+      ></ion-icon>
+    </div>
+  </div>
+  
+  <!-- Results Count -->
+  <div class="results-info" *ngIf="businesses.length > 0">
+    <p class="results-count">{{ filteredBusinesses.length }} business{{ filteredBusinesses.length !== 1 ? 'es' : '' }} saved</p>
+  </div>
+
+  <!-- Business List -->
+  <div class="business-list" *ngIf="filteredBusinesses.length > 0; else noResults">
+    <ion-card 
+      *ngFor="let business of filteredBusinesses; let i = index" 
+      [class.active]="selectedIndex === i"
+      (click)="selectCard(i)"
+      class="business-card"
+    >
+      <div class="card-content">
+        <!-- Left side: Image -->
+        <div class="image-container">
+          <img [src]="business.image" alt="business image" class="card-image" />
+          <div class="category-badge">{{ business.category }}</div>
+        </div>
+
+        <!-- Right side: Details -->
+        <div class="card-details">
+          <div class="header-row">
+            <h2 class="card-title">{{ business.title }}</h2>
+            <ion-icon 
+              name="heart" 
+              [class.favorite]="business.isFavorite"
+              class="favorite-icon"
+              (click)="toggleFavorite($event, i)"
+            ></ion-icon>
+          </div>
+          
+          <p class="card-description">{{ business.description }}</p>
+          
+          <div class="rating-location">
+            <div class="rating">
+              <ion-icon name="star" class="star-icon"></ion-icon>
+              <span class="rating-value">{{ business.rating }}</span>
+              <span class="review-count">({{ business.reviews }})</span>
+            </div>
+            <div class="location">
+              <ion-icon name="location-outline" class="location-icon"></ion-icon>
+              <span class="location-text">{{ business.city }}, {{ business.state }}</span>
+            </div>
+          </div>
+          
+          <div class="amenities-tags">
+            <span *ngFor="let amenity of business.amenities.slice(0, 2)" class="amenity-tag">
+              {{ amenity }}
+            </span>
+            <span *ngIf="business.amenities.length > 2" class="more-tag">
+              +{{ business.amenities.length - 2 }} more
+            </span>
+          </div>
+        </div>
+      </div>
+    </ion-card>
+  </div>
+
+  <!-- No Results State -->
+  <ng-template #noResults>
+    <div class="empty-state">
+      <ion-icon name="business-outline" class="empty-icon"></ion-icon>
+      <h3 class="empty-title">No businesses found</h3>
+      <p class="empty-message" *ngIf="searchQuery">
+        No results for "{{ searchQuery }}". Try different keywords.
+      </p>
+      <p class="empty-message" *ngIf="!searchQuery">
+        You haven't saved any businesses yet.
+      </p>
+      <ion-button *ngIf="!searchQuery" fill="solid" class="explore-button">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Explore Businesses
+      </ion-button>
+    </div>
+  </ng-template>
+
+</ion-content>

@@ -1,0 +1,38 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Subscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="subscription-content">
+  <div class="container">
+    <h2 class="section-title">Pricing plan</h2>
+
+    <ion-card class="plan-card">
+      <ion-card-content>
+        <ion-item lines="none" class="plan-item">
+          <ion-label class="plan-label">
+            <p class="plan-name"> <strong class="plan-price">$99/-</strong>Year $ [1]-<span class="original-price">$120</span></p>
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="terms-container">
+      <p class="terms-text">
+        <input type="checkbox" name="" id=""><a href="">
+        I hereby declare that I belong to Mail community. In case its document does not matches then I shall be solely responsible and no refund would be applicable for the same.
+        </a>
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <ion-button expand="block" fill="clear" class="payment-button bg-danger text-white" (click)="proceedToPayment()">
+      Proceed with Payment
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,46 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title">My Services</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="services-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col 
+          size="12" 
+          size-sm="6" 
+          size-md="4" 
+          size-lg="3" 
+          *ngFor="let service of services"
+        >
+          <ion-card class="service-card">
+            <ion-card-content>
+              <!-- Service Header Row with Icons -->
+              <div class="service-header">
+                <div class="service-name">{{ service.name }}</div>
+                <div class="service-actions">
+                  <ion-icon name="create" class="edit-icon" (click)="editService(service)"></ion-icon>
+                  <ion-icon name="trash" class="delete-icon" (click)="deleteService(service)"></ion-icon>
+                </div>
+              </div>
+              
+              <!-- Product Tag -->
+              <div class="product-tag">{{ service.type }}</div>
+              
+              <!-- Service Details -->
+              <div class="service-details">{{ service.details }}</div>
+              
+              <!-- Created By Footer -->
+              <div class="created-by">Created by {{ service.createdBy }}</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

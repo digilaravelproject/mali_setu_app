@@ -1,0 +1,1143 @@
+// Primary Theme Color
+$primary-color: #C62D86;
+$primary-light: lighten($primary-color, 10%);
+$primary-dark: darken($primary-color, 10%);
+$gradient-primary: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+
+// Light Mode Colors Only
+$white: #ffffff;
+$light-bg: #f8f9fa;
+$border-color: #e9ecef;
+$text-primary: #2c3e50;
+$text-secondary: #6c757d;
+$text-muted: #95a5a6;
+$card-bg: #ffffff;
+
+// Status Colors
+$success-color: #28a745;
+$warning-color: #ffc107;
+$danger-color: #dc3545;
+$info-color: #17a2b8;
+
+// Breakpoints for responsive design
+$breakpoint-mobile-xs: 360px;
+$breakpoint-mobile-sm: 375px;
+$breakpoint-mobile-md: 390px;
+$breakpoint-mobile-lg: 412px;
+$breakpoint-mobile-xl: 414px;
+$breakpoint-mobile-xxl: 430px;
+$breakpoint-tablet-sm: 540px;
+$breakpoint-tablet-md: 768px;
+$breakpoint-tablet-lg: 820px;
+$breakpoint-desktop-sm: 912px;
+$breakpoint-desktop-md: 1024px;
+$breakpoint-desktop-lg: 1366px;
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Nuclear option - completely disable dark mode for this component */
+:host {
+  /* Force light mode CSS variables */
+  --ion-background-color: #ffffff !important;
+  --ion-background-color-rgb: 255, 255, 255 !important;
+  --ion-text-color: #2c3e50 !important;
+  --ion-text-color-rgb: 44, 62, 80 !important;
+  --ion-border-color: #e0e0e0 !important;
+  --ion-color-step-50: #f2f2f2 !important;
+  --ion-color-step-100: #e6e6e6 !important;
+  --ion-color-step-150: #d9d9d9 !important;
+  --ion-color-step-200: #cccccc !important;
+  --ion-color-step-250: #bfbfbf !important;
+  --ion-color-step-300: #b3b3b3 !important;
+  --ion-color-step-350: #a6a6a6 !important;
+  --ion-color-step-400: #999999 !important;
+  --ion-color-step-450: #8c8c8c !important;
+  --ion-color-step-500: #808080 !important;
+  --ion-color-step-550: #737373 !important;
+  --ion-color-step-600: #666666 !important;
+  --ion-color-step-650: #595959 !important;
+  --ion-color-step-700: #4d4d4d !important;
+  --ion-color-step-750: #404040 !important;
+  --ion-color-step-800: #333333 !important;
+  --ion-color-step-850: #262626 !important;
+  --ion-color-step-900: #191919 !important;
+  --ion-color-step-950: #0d0d0d !important;
+}
+
+/* Force header to always be light */
+.custom-header {
+  background: #ffffff !important;
+  
+  ion-toolbar {
+    --background: #ffffff !important;
+    --color: #2c3e50 !important;
+    background: #ffffff !important;
+    color: #2c3e50 !important;
+    
+    /* Target the shadow DOM parts */
+    &::part(background) {
+      background: #ffffff !important;
+    }
+    
+    &::part(content) {
+      color: #2c3e50 !important;
+    }
+  }
+  
+  .page-title {
+    color: #2c3e50 !important;
+  }
+  
+  ion-back-button {
+    --color: #2c3e50 !important;
+    
+    &::part(native) {
+      color: #2c3e50 !important;
+    }
+    
+    &::part(icon) {
+      color: #2c3e50 !important;
+    }
+  }
+  
+  ion-button {
+    --color: #2c3e50 !important;
+    
+    &::part(native) {
+      color: #2c3e50 !important;
+    }
+    
+    ion-icon {
+      color: #2c3e50 !important;
+    }
+  }
+}
+
+/* Completely ignore dark mode */
+@media (prefers-color-scheme: dark) {
+  :host {
+    /* Re-enforce light mode in dark mode */
+    --ion-background-color: #ffffff !important;
+    --ion-text-color: #2c3e50 !important;
+  }
+  
+  .custom-header {
+    background: #ffffff !important;
+    
+    ion-toolbar {
+      --background: #ffffff !important;
+      --color: #2c3e50 !important;
+      background: #ffffff !important;
+      color: #2c3e50 !important;
+    }
+    
+    .page-title {
+      color: #2c3e50 !important;
+    }
+    
+    ion-back-button,
+    ion-button {
+      --color: #2c3e50 !important;
+      color: #2c3e50 !important;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Mixins for responsive design
+@mixin mobile-xs {
+  @media (max-width: #{$breakpoint-mobile-xs}) { @content; }
+}
+
+@mixin mobile-sm {
+  @media (min-width: #{$breakpoint-mobile-xs + 1}) and (max-width: #{$breakpoint-mobile-sm}) { @content; }
+}
+
+@mixin mobile-md {
+  @media (min-width: #{$breakpoint-mobile-sm + 1}) and (max-width: #{$breakpoint-mobile-md}) { @content; }
+}
+
+@mixin mobile-lg {
+  @media (min-width: #{$breakpoint-mobile-md + 1}) and (max-width: #{$breakpoint-mobile-lg}) { @content; }
+}
+
+@mixin mobile-xl {
+  @media (min-width: #{$breakpoint-mobile-lg + 1}) and (max-width: #{$breakpoint-mobile-xl}) { @content; }
+}
+
+@mixin mobile-xxl {
+  @media (min-width: #{$breakpoint-mobile-xl + 1}) and (max-width: #{$breakpoint-mobile-xxl}) { @content; }
+}
+
+@mixin tablet-sm {
+  @media (min-width: #{$breakpoint-mobile-xxl + 1}) and (max-width: #{$breakpoint-tablet-sm}) { @content; }
+}
+
+@mixin tablet-md {
+  @media (min-width: #{$breakpoint-tablet-sm + 1}) and (max-width: #{$breakpoint-tablet-md}) { @content; }
+}
+
+@mixin tablet-lg {
+  @media (min-width: #{$breakpoint-tablet-md + 1}) and (max-width: #{$breakpoint-tablet-lg}) { @content; }
+}
+
+@mixin desktop-sm {
+  @media (min-width: #{$breakpoint-tablet-lg + 1}) and (max-width: #{$breakpoint-desktop-sm}) { @content; }
+}
+
+@mixin desktop-md {
+  @media (min-width: #{$breakpoint-desktop-sm + 1}) and (max-width: #{$breakpoint-desktop-md}) { @content; }
+}
+
+@mixin desktop-lg {
+  @media (min-width: #{$breakpoint-desktop-md + 1}) { @content; }
+}
+
+// Base styles - Light mode only
+.edit-job-content {
+  --background: #{$light-bg};
+  background: $light-bg;
+  color: $text-primary;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Header Styles
+.custom-header {
+  --background: #{$gradient-primary};
+  background: $gradient-primary;
+  
+  .custom-toolbar {
+    --color: #{$white};
+    color: $white;
+    min-height: 56px;
+    
+    .custom-back-button {
+      --color: #{$white};
+      color: $white;
+      
+      &::part(icon) {
+        color: $white;
+        font-size: 1.5rem;
+      }
+    }
+    
+    .page-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: $white;
+      text-align: center;
+      
+      @include mobile-xs {
+        font-size: 1rem;
+      }
+    }
+    
+    .action-icon {
+      --color: #{$white};
+      color: $white;
+      
+      ion-icon {
+        color: $white;
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  padding: 20px;
+  
+  .spinner-container {
+    text-align: center;
+    
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba($primary-color, 0.2);
+      border-left: 4px solid $primary-color;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+      
+      @include mobile-xs {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    
+    p {
+      color: $text-secondary;
+      font-size: 0.9rem;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Error State
+.error-container {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  
+  @include mobile-xs {
+    padding: 16px;
+  }
+  
+  .error-card {
+    max-width: 400px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    background: $white;
+    border: 1px solid $border-color;
+    
+    .error-content {
+      text-align: center;
+      padding: 32px 24px;
+      
+      @include mobile-xs {
+        padding: 24px 16px;
+      }
+      
+      .error-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        background: rgba($warning-color, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        
+        @include mobile-xs {
+          width: 56px;
+          height: 56px;
+        }
+        
+        .error-icon {
+          font-size: 32px;
+          color: $warning-color;
+          
+          @include mobile-xs {
+            font-size: 28px;
+          }
+        }
+      }
+      
+      h3 {
+        color: $text-primary;
+        margin: 0 0 8px 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        
+        @include mobile-xs {
+          font-size: 1.1rem;
+        }
+      }
+      
+      p {
+        color: $text-secondary;
+        margin: 0 0 24px 0;
+        line-height: 1.5;
+        font-size: 0.95rem;
+      }
+      
+      .retry-btn {
+        --background: #{$primary-color};
+        --background-activated: #{$primary-dark};
+        --background-hover: #{$primary-light};
+        --border-radius: 8px;
+        margin: 0 auto;
+        max-width: 200px;
+        font-weight: 600;
+        
+        ion-icon {
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+// Main Form Container
+.edit-job-container {
+  padding: 20px 16px;
+  
+  @include mobile-xs {
+    padding: 16px 12px;
+  }
+  
+  @include tablet-md {
+    padding: 24px 32px;
+  }
+  
+  @include desktop-md {
+    padding: 32px 48px;
+  }
+  
+  @include desktop-lg {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+.job-form {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+// Form Header
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  border: 1px solid $border-color;
+  
+  @include mobile-xs {
+    padding: 20px 16px;
+    margin-bottom: 24px;
+  }
+  
+  @include tablet-md {
+    padding: 32px 24px;
+  }
+  
+  .header-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba($primary-color, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    
+    @include mobile-xs {
+      width: 56px;
+      height: 56px;
+    }
+    
+    ion-icon {
+      font-size: 28px;
+      color: $primary-color;
+      
+      @include mobile-xs {
+        font-size: 24px;
+      }
+    }
+  }
+  
+  .form-title {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $text-primary;
+    line-height: 1.2;
+    
+    @include mobile-xs {
+      font-size: 1.4rem;
+    }
+    
+    @include tablet-md {
+      font-size: 2rem;
+    }
+  }
+  
+  .form-subtitle {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 1rem;
+    line-height: 1.5;
+    
+    @include mobile-xs {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Form Sections
+.form-section {
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  
+  @include mobile-xs {
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .section-header {
+    padding: 24px;
+    border-bottom: 1px solid $border-color;
+    background: rgba($primary-color, 0.02);
+    
+    @include mobile-xs {
+      padding: 20px 16px;
+    }
+    
+    .section-title {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-primary;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+      
+      @include mobile-xs {
+        font-size: 1.1rem;
+        gap: 6px;
+      }
+      
+      .section-icon {
+        font-size: 20px;
+        color: $primary-color;
+        
+        @include mobile-xs {
+          font-size: 18px;
+        }
+      }
+    }
+    
+    .section-description {
+      margin: 0;
+      color: $text-secondary;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      
+      @include mobile-xs {
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+// Form Grid
+.form-grid {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  
+  @include mobile-xs {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  
+  @include tablet-sm {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+// Form Groups
+.form-group {
+  display: flex;
+  flex-direction: column;
+  
+  .form-label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: $text-primary;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.4;
+    
+    @include mobile-xs {
+      font-size: 0.85rem;
+    }
+    
+    .required-indicator {
+      color: $danger-color;
+      font-weight: bold;
+    }
+    
+    .helper-text {
+      font-weight: normal;
+      color: $text-muted;
+      font-size: 0.8rem;
+      
+      @include mobile-xs {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
+// Form Inputs
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 12px 16px;
+  border: 2px solid $border-color;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: $white;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  color: $text-primary;
+  width: 100%;
+  box-sizing: border-box;
+  
+  @include mobile-xs {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+  
+  &:hover {
+    border-color: darken($border-color, 10%);
+  }
+  
+  &.error {
+    border-color: $danger-color;
+    box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+  }
+  
+  &::placeholder {
+    color: $text-muted;
+    opacity: 1;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+  
+  @include mobile-xs {
+    min-height: 100px;
+  }
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+// Error Messages
+.error-message {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: $danger-color;
+  font-weight: 500;
+  line-height: 1.3;
+  
+  @include mobile-xs {
+    font-size: 0.75rem;
+  }
+}
+
+// Character Count
+.character-count {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: $text-muted;
+  text-align: right;
+  line-height: 1.3;
+}
+
+// Skills and Benefits Preview
+.skills-preview,
+.benefits-preview {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  
+  @include mobile-xs {
+    gap: 6px;
+  }
+}
+
+.skill-tag,
+.benefit-tag {
+  background: rgba($primary-color, 0.1);
+  color: $primary-dark;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  
+  @include mobile-xs {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+.benefit-tag {
+  background: rgba($success-color, 0.1);
+  color: darken($success-color, 20%);
+}
+
+// Toggle Switch
+.toggle-group {
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 8px 0;
+    
+    @include mobile-xs {
+      gap: 10px;
+    }
+    
+    .toggle-input {
+      display: none;
+      
+      &:checked + .toggle-slider {
+        background: $primary-color;
+        
+        &::before {
+          transform: translateX(20px);
+        }
+      }
+    }
+    
+    .toggle-slider {
+      width: 44px;
+      height: 24px;
+      background: $border-color;
+      border-radius: 12px;
+      position: relative;
+      transition: all 0.3s ease;
+      
+      @include mobile-xs {
+        width: 40px;
+        height: 22px;
+      }
+      
+      &::before {
+        content: '';
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: $white;
+        border-radius: 50%;
+        top: 3px;
+        left: 3px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        
+        @include mobile-xs {
+          width: 16px;
+          height: 16px;
+          top: 3px;
+          left: 3px;
+        }
+      }
+    }
+    
+    .toggle-text {
+      font-weight: 500;
+      color: $text-primary;
+      font-size: 0.9rem;
+      
+      @include mobile-xs {
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+// Action Section
+.action-section {
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-top: 32px;
+  border: 1px solid $border-color;
+  
+  @include mobile-xs {
+    padding: 20px 16px;
+    margin-top: 24px;
+    border-radius: 12px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  @include mobile-xs {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  @include tablet-sm {
+    flex-direction: row;
+  }
+}
+
+// Buttons
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-height: 48px;
+  text-decoration: none;
+  
+  @include mobile-xs {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  
+  ion-icon {
+    font-size: 18px;
+    
+    @include mobile-xs {
+      font-size: 16px;
+    }
+  }
+  
+  &.btn-primary {
+    background: $primary-color;
+    color: $white;
+    
+    &:hover:not(:disabled) {
+      background: $primary-dark;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  }
+  
+  &.btn-secondary {
+    background: $light-bg;
+    color: $text-primary;
+    border: 2px solid $border-color;
+    
+    &:hover:not(:disabled) {
+      background: darken($light-bg, 5%);
+      border-color: $text-secondary;
+    }
+  }
+  
+  &.btn-danger {
+    background: $danger-color;
+    color: $white;
+    
+    &:hover:not(:disabled) {
+      background: darken($danger-color, 10%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba($danger-color, 0.3);
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Delete Section
+.delete-section {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid $border-color;
+  
+  .delete-warning {
+    margin: 8px 0 0 0;
+    color: $text-muted;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    
+    @include mobile-xs {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// Ionic components styling
+ion-content {
+  --background: #{$light-bg};
+  background: $light-bg;
+}
+
+ion-card {
+  --background: #{$white};
+  background: $white;
+}
+
+// Hide ion-card default styles
+ion-card {
+  box-shadow: none;
+  margin: 0;
+}
+
+// Ensure proper text colors in header
+ion-title, 
+ion-back-button, 
+ion-button[fill="clear"],
+.page-title {
+  color: $white !important;
+  
+  ion-icon {
+    color: $white !important;
+  }
+}
+
+// Focus states for accessibility
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.btn:focus {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
+// Loading state for form
+.form-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+// Custom toast styling
+.custom-toast {
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+// Alert customization
+.alert-cancel {
+  color: $text-secondary !important;
+}
+
+.alert-danger {
+  color: $danger-color !important;
+}
+
+// Specific optimizations for different screen sizes
+@include mobile-xs {
+  // 360px to 740px
+  .form-grid {
+    gap: 14px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+  }
+}
+
+@include mobile-sm {
+  // 375px to 667px
+  .edit-job-container {
+    padding: 18px 14px;
+  }
+}
+
+@include mobile-md {
+  // 390px to 844px
+  .form-section .section-header {
+    padding: 22px 18px;
+  }
+}
+
+@include mobile-xl {
+  // 414px to 896px
+  .job-form {
+    max-width: 95%;
+  }
+}
+
+@include tablet-sm {
+  // 540px to 720px
+  .form-grid {
+    gap: 18px;
+  }
+}
+
+@include tablet-md {
+  // 768px to 1024px
+  .edit-job-container {
+    padding: 28px 24px;
+  }
+  
+  .form-header {
+    margin-bottom: 40px;
+  }
+}
+
+@include tablet-lg {
+  // 820px to 1180px
+  .job-form {
+    max-width: 900px;
+  }
+}
+
+@include desktop-sm {
+  // 912px to 1368px
+  .edit-job-container {
+    padding: 32px 40px;
+  }
+}
+
+@include desktop-md {
+  // 1024px to 1366px
+  .job-form {
+    max-width: 950px;
+  }
+}
+
+@include desktop-lg {
+  // 1366px and above
+  .edit-job-container {
+    padding: 40px 60px;
+  }
+}
+
+// Print styles
+@media print {
+  .custom-header,
+  .action-buttons,
+  .delete-section {
+    display: none !important;
+  }
+  
+  .form-section {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Success Popup Styles */
+.success-popup {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  
+  .alert-wrapper {
+    border-radius: 16px;
+    background: #ffffff;
+  }
+  
+  .alert-head {
+    text-align: center;
+    padding: 20px 20px 10px;
+    
+    .alert-title {
+      color: #27ae60;
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin: 0;
+    }
+  }
+  
+  .alert-message {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 1rem;
+    padding: 0 20px 20px;
+  }
+  
+  .alert-button-group {
+    padding: 0 20px 20px;
+    
+    .alert-button {
+      background: #27ae60;
+      color: white;
+      border-radius: 8px;
+      margin: 0;
+      font-weight: 500;
+      
+      &:hover {
+        background: #219653;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,146 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+  <ion-buttons slot="start">
+ <ion-back-button 
+  [defaultHref]="businessData?.businessId ? '/business-data/' + businessData?.businessId : '/business-list'">
+</ion-back-button>
+</ion-buttons>
+
+
+    <ion-title>Add Service</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="services-content">
+  <div class="content-container">
+    
+    <!-- Authentication Status -->
+    <ion-card class="auth-status-card" *ngIf="authService.isLoggedIn()">
+      <ion-card-content>
+        <div class="auth-status" [class]="authService.isTokenValidForAPI() ? 'valid' : 'invalid'">
+          <ion-icon [name]="authService.isTokenValidForAPI() ? 'checkmark-circle' : 'warning'"></ion-icon>
+          <span>
+            {{ authService.isTokenValidForAPI() ? '✅ Ready to create services' : '⚠️ Valid authentication required' }}
+          </span>
+        </div>
+        <ion-button *ngIf="!authService.isTokenValidForAPI()" 
+                   fill="outline" 
+                   size="small" 
+                   (click)="authService.logout(); router.navigate(['/login'])">
+          Login with Valid Account
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Business Info -->
+    <ion-card class="business-info-card" *ngIf="businessData">
+      <ion-card-content>
+        <div class="business-info">
+          <ion-icon name="business-outline" class="business-icon"></ion-icon>
+          <div class="business-details">
+            <h3>{{ businessData.businessName }}</h3>
+            <p>Business ID: {{ businessData.businessId }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="main-card">
+      <div class="image-section">
+        <div class="image-preview-container" *ngIf="imagePreviews.length > 0">
+          <div class="image-preview" *ngFor="let image of imagePreviews; let i = index">
+            <img [src]="image" alt="Service image preview">
+            <ion-button fill="clear" class="remove-image-btn" (click)="removeImage(i)">
+              <ion-icon name="close-circle" color="danger"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        
+        <div class="upload-btn-container">
+          <ion-button fill="outline" class="upload-btn" (click)="triggerFileInput()">
+            <ion-icon name="camera" slot="start"></ion-icon>
+            Upload Photos ({{ imagePreviews.length }}/5)
+          </ion-button>
+          <input type="file" #fileInput style="display: none" multiple accept="image/*" (change)="onFileSelected($event)">
+        </div>
+        
+        <div class="image-note" *ngIf="imagePreviews.length === 0">
+          Upload at least one service image
+        </div>
+      </div>
+    </ion-card>
+
+    <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()">
+      <!-- Service Name -->
+      <div class="form-group">
+        <ion-label class="input-label">Service Name *</ion-label>
+        <ion-input 
+          formControlName="name"
+          type="text" 
+          placeholder="Enter Service Name"
+          class="custom-input"
+          [class.invalid]="isFieldInvalid('name')">
+        </ion-input>
+        <div class="error-text" *ngIf="isFieldInvalid('name')">
+          {{ getFieldError('name') }}
+        </div>
+      </div>
+
+      <!-- Service Description -->
+      <div class="form-group">
+        <ion-label class="input-label">Service Description *</ion-label>
+        <ion-textarea 
+          formControlName="description"
+          placeholder="Enter service description (minimum 10 characters)"
+          class="custom-textarea"
+          rows="4"
+          [class.invalid]="isFieldInvalid('description')">
+        </ion-textarea>
+        <div class="error-text" *ngIf="isFieldInvalid('description')">
+          {{ getFieldError('description') }}
+        </div>
+        <div class="note-text" *ngIf="!isFieldInvalid('description')">
+          Describe your service in detail
+        </div>
+      </div>
+
+      <!-- Service Price -->
+      <div class="form-group">
+        <ion-label class="input-label">Service Price *</ion-label>
+        <ion-input 
+          formControlName="cost"
+          type="number" 
+          placeholder="Enter Service Price"
+          class="custom-input"
+          [class.invalid]="isFieldInvalid('cost')">
+        </ion-input>
+        <div class="error-text" *ngIf="isFieldInvalid('cost')">
+          {{ getFieldError('cost') }}
+        </div>
+        <div class="note-text" *ngIf="!isFieldInvalid('cost')">
+          Enter price in your local currency
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <ion-button 
+        type="submit" 
+        expand="block" 
+        class="submit-btn"
+        >
+        <ion-spinner *ngIf="loading" class="loading-spinner"></ion-spinner>
+        <span *ngIf="!loading">
+          {{ authService.isTokenValidForAPI() ? 'Create Service' : 'Login Required' }}
+        </span>
+      </ion-button>
+
+      <div class="form-help" *ngIf="!authService.isTokenValidForAPI()">
+        <p>🔐 You need to login with valid credentials to create services.</p>
+        <ion-button fill="clear" size="small" (click)="authService.logout(); router.navigate(['/login'])">
+          Click here to login
+        </ion-button>
+      </div>
+    </form>
+
+  </div>
+</ion-content>

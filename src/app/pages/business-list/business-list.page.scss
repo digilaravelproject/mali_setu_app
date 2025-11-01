@@ -1,0 +1,1709 @@
+// Color Variables - White Theme with #C62D86 as accent
+$primary-color: #C62D86;
+$primary-light: #F8E8F1;
+$primary-very-light: #FDF5F9;
+$secondary-color: #2D8BC6;
+$success-color: #2DC674;
+$warning-color: #C6A32D;
+$danger-color: #C6422D;
+$light-color: #ffffff;
+$medium-color: #6c757d;
+$dark-color: #2c3e50;
+$border-color: #e9ecef;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$text-dark: #000000;
+$text-light: #ffffff;
+
+.business-list-content {
+  --background: #ffffff;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  background: #ffffff;
+  color: $text-dark;
+}
+
+// Header Styles - White Theme with Black Text
+ion-toolbar[color="light"] {
+  --background: #ffffff;
+  --color: #000000;
+  --border-color: #e9ecef;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  
+  .page-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: $text-dark;
+    letter-spacing: -0.02em;
+  }
+  
+  .custom-back-button {
+    --color: #000000;
+    --icon-font-size: 1.4rem;
+    --padding-start: 0;
+    --padding-end: 8px;
+    
+    ion-icon {
+      color: $text-dark;
+    }
+  }
+  
+  .refresh-btn {
+    --color: #000000;
+    --background-hover: rgba(0, 0, 0, 0.05);
+    --border-radius: 8px;
+    
+    ion-icon {
+      color: $text-dark;
+    }
+  }
+}
+
+// Quick Actions Top
+.quick-actions-top {
+  margin-bottom: 24px;
+  
+  .quick-actions-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+      transform: translateY(-1px);
+    }
+    
+    ion-card-content {
+      padding: 20px;
+    }
+    
+    .quick-actions-content {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .register-btn {
+      --background: #{$primary-color};
+      --background-hover: #{darken($primary-color, 8%)};
+      --background-activated: #{darken($primary-color, 12%)};
+      --color: #{$text-light};
+      --border-radius: 12px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      --box-shadow: 0 4px 14px rgba(198, 45, 134, 0.3);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        --box-shadow: 0 6px 20px rgba(198, 45, 134, 0.4);
+      }
+      
+      ion-icon {
+        font-size: 1.1rem;
+        margin-right: 8px;
+        color: $text-light;
+      }
+    }
+  }
+}
+
+// Error Container
+.error-container {
+  padding: 16px;
+  
+  .error-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(198, 66, 45, 0.08);
+    background: $light-color;
+    border: 1px solid rgba(198, 66, 45, 0.1);
+    
+    .error-content {
+      text-align: center;
+      padding: 40px 24px;
+      
+      .error-icon {
+        font-size: 64px;
+        color: $danger-color;
+        margin-bottom: 20px;
+      }
+      
+      h3 {
+        color: $text-dark;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 1.375rem;
+        letter-spacing: -0.02em;
+      }
+      
+      p {
+        color: $medium-color;
+        margin-bottom: 24px;
+        line-height: 1.5;
+        font-size: 0.95rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .retry-btn {
+        --background: #{$danger-color};
+        --color: #{$text-light};
+        --border-radius: 10px;
+        --padding-top: 14px;
+        --padding-bottom: 14px;
+        font-weight: 600;
+        max-width: 200px;
+        margin: 0 auto;
+        font-size: 0.9rem;
+        
+        ion-icon {
+          color: $text-light;
+        }
+      }
+    }
+  }
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  
+  .spinner-container {
+    text-align: center;
+    
+    .custom-spinner {
+      width: 52px;
+      height: 52px;
+      color: $primary-color;
+      margin-bottom: 24px;
+      --ion-color-primary: #{$primary-color};
+    }
+    
+    p {
+      color: $medium-color;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+  }
+}
+
+// Header Stats
+.header-stats {
+  margin-bottom: 28px;
+  
+  .stats-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .stats-grid {
+      padding: 0;
+    }
+    
+    .stat-col {
+      padding: 8px;
+      position: relative;
+      
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 40px;
+        width: 1px;
+        background: $border-color;
+      }
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 20px 8px;
+      
+      .stat-value {
+        font-size: 2.125rem;
+        font-weight: 800;
+        color: $primary-color;
+        margin-bottom: 6px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      
+      .stat-label {
+        font-size: 0.8rem;
+        color: $medium-color;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Section Header
+.section-header {
+  margin-bottom: 28px;
+  padding: 0 4px;
+  
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: $text-dark;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  
+  .section-subtitle {
+    color: $medium-color;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+// Empty State
+.empty-state {
+  padding: 50px 20px;
+  
+  .empty-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    max-width: 480px;
+    margin: 0 auto;
+    
+    .empty-content {
+      text-align: center;
+      padding: 60px 32px;
+      
+      .empty-icon {
+        font-size: 80px;
+        color: $primary-light;
+        margin-bottom: 24px;
+      }
+      
+      h3 {
+        color: $text-dark;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      
+      p {
+        color: $medium-color;
+        margin-bottom: 28px;
+        line-height: 1.5;
+        font-size: 1rem;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      .empty-btn {
+        --background: #{$primary-color};
+        --color: #{$text-light};
+        --border-radius: 12px;
+        --padding-top: 16px;
+        --padding-bottom: 16px;
+        font-weight: 600;
+        max-width: 280px;
+        margin: 0 auto;
+        font-size: 0.95rem;
+        
+        ion-icon {
+          color: $text-light;
+        }
+      }
+    }
+  }
+}
+
+// Business Cards
+.business-cards {
+  padding: 0 4px;
+}
+
+.business-grid {
+  padding: 0;
+}
+
+.business-col {
+  padding: 8px;
+}
+
+.business-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 20px $shadow-color;
+  margin: 0;
+  transition: all 0.3s ease;
+  background: $light-color;
+  border: 1px solid $border-color;
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .business-card-content {
+    padding: 0;
+  }
+}
+
+// Card Header with Actions - Fixed to show in one row
+.card-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 20px 16px 20px;
+  border-bottom: 1px solid $border-color;
+  background: $primary-very-light;
+  gap: 12px;
+}
+
+.business-basic-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.business-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, $primary-color, lighten($primary-color, 10%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  
+  .avatar-icon {
+    font-size: 1.25rem;
+    color: white;
+  }
+}
+
+.business-title-wrapper {
+  flex: 1;
+  min-width: 0;
+  
+  .business-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .business-category {
+    font-size: 0.8rem;
+    color: $medium-color;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  align-items: flex-start;
+  
+  .action-btn {
+    --padding-start: 6px;
+    --padding-end: 6px;
+    --background-hover: rgba(0, 0, 0, 0.05);
+    --border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 1.2rem;
+    }
+    
+    &.edit-btn {
+      --color: #{$secondary-color};
+    }
+    
+    &.delete-btn {
+      --color: #{$danger-color};
+    }
+  }
+}
+
+// Card Content Sections
+.business-card-content {
+  > * {
+    padding: 0 20px;
+  }
+  
+  > *:not(:last-child) {
+    padding-bottom: 16px;
+  }
+}
+
+.description-section {
+  padding-top: 20px !important;
+  
+  .business-description {
+    color: $medium-color;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+  }
+}
+
+// Business Stats - Responsive for mobile
+.business-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 16px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid $border-color;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: $primary-very-light;
+  transition: all 0.3s ease;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  &:hover {
+    background: $primary-light;
+    transform: translateY(-1px);
+  }
+  
+  .stat-icon-wrapper {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px auto;
+    
+    &.products {
+      background: rgba(45, 139, 198, 0.1);
+    }
+    
+    &.services {
+      background: rgba(45, 198, 116, 0.1);
+    }
+    
+    &.revenue {
+      background: rgba(198, 163, 45, 0.1);
+    }
+    
+    .stat-icon {
+      font-size: 1rem;
+      
+      &.products { color: $secondary-color; }
+      &.services { color: $success-color; }
+      &.revenue { color: $warning-color; }
+    }
+  }
+  
+  .stat-info {
+    .stat-number {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 2px;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .stat-label {
+      font-size: 0.7rem;
+      color: $medium-color;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.contact-section {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid $border-color;
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: $medium-color;
+    margin-bottom: 10px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    .contact-icon {
+      font-size: 1rem;
+      color: $primary-color;
+      flex-shrink: 0;
+      width: 16px;
+    }
+    
+    .contact-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: $text-dark;
+    }
+  }
+}
+
+.status-section {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  
+  .status-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .status-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .status-badge, .verification-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: -0.01em;
+    
+    .badge-dot, .badge-icon {
+      font-size: 10px;
+    }
+  }
+  
+  .date-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: $medium-color;
+    
+    .date-icon {
+      font-size: 0.9rem;
+      color: $primary-color;
+    }
+    
+    .date-text {
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: $text-dark;
+    }
+  }
+}
+
+.action-section {
+  padding-top: 16px !important;
+  padding-bottom: 20px !important;
+  border-top: 1px solid $border-color;
+  background: $primary-very-light;
+  margin-top: 4px;
+  
+  .details-btn {
+    --background: #{$primary-color};
+    --color: #{$text-light};
+    --border-radius: 12px;
+    --padding-top: 14px;
+    --padding-bottom: 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    --box-shadow: 0 2px 8px rgba(198, 45, 134, 0.2);
+    
+    &:hover {
+      --box-shadow: 0 4px 12px rgba(198, 45, 134, 0.3);
+    }
+    
+    ion-icon {
+      font-size: 1rem;
+      color: $text-light;
+    }
+  }
+}
+
+// Quick Actions Bottom
+.quick-actions-bottom {
+  margin-top: 40px;
+  
+  .quick-actions-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 2px dashed $border-color;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: $primary-color;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    ion-card-content {
+      padding: 32px 24px;
+      text-align: center;
+    }
+    
+    .quick-actions-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0 0 8px 0;
+      letter-spacing: -0.02em;
+    }
+    
+    .quick-actions-subtitle {
+      color: $medium-color;
+      margin: 0 0 24px 0;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+  }
+  
+  .actions-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 300px;
+    margin: 0 auto;
+    
+    .register-btn {
+      --background: #{$primary-color};
+      --color: #{$text-light};
+      --border-radius: 12px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      --box-shadow: 0 4px 14px rgba(198, 45, 134, 0.3);
+      
+      &:hover {
+        --box-shadow: 0 6px 20px rgba(198, 45, 134, 0.4);
+      }
+      
+      ion-icon {
+        font-size: 1.1rem;
+        color: $text-light;
+      }
+    }
+  }
+}
+
+// Enhanced Responsive Design
+@media (max-width: 575.98px) {
+  .business-list-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+  }
+  
+  .business-cards {
+    padding: 0 2px;
+  }
+  
+  .business-col {
+    padding: 6px;
+  }
+  
+  // Fixed header row for mobile
+  .card-header-section {
+    padding: 16px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .business-basic-info {
+    gap: 10px;
+  }
+  
+  .business-avatar {
+    width: 40px;
+    height: 40px;
+    
+    .avatar-icon {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .business-title-wrapper {
+    .business-name {
+      font-size: 1rem;
+      -webkit-line-clamp: 2;
+    }
+    
+    .business-category {
+      font-size: 0.75rem;
+    }
+  }
+  
+  .card-actions {
+    gap: 2px;
+    
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      
+      ion-icon {
+        font-size: 1.1rem;
+      }
+    }
+  }
+  
+  // Business stats in one row for mobile
+  .business-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  
+  .stat-item {
+    padding: 8px 4px;
+    min-height: 60px;
+    
+    .stat-icon-wrapper {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+      
+      .stat-icon {
+        font-size: 0.9rem;
+      }
+    }
+    
+    .stat-info {
+      .stat-number {
+        font-size: 0.8rem;
+      }
+      
+      .stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2px;
+      }
+    }
+  }
+  
+  .status-info {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  
+  .section-header {
+    text-align: center;
+    
+    .section-title {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .header-stats .stat-item .stat-value {
+    font-size: 1.75rem;
+  }
+  
+  .business-card-content > * {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .business-col {
+    padding: 8px;
+  }
+  
+  .business-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  
+  .stat-item {
+    padding: 10px 6px;
+    
+    .stat-number {
+      font-size: 0.85rem;
+    }
+    
+    .stat-label {
+      font-size: 0.68rem;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .business-list-content {
+    --padding-start: 20px;
+    --padding-end: 20px;
+  }
+  
+  .business-col {
+    padding: 10px;
+  }
+}
+
+@media (min-width: 992px) {
+  .business-list-content {
+    --padding-start: 24px;
+    --padding-end: 24px;
+    --padding-top: 20px;
+    --padding-bottom: 20px;
+  }
+  
+  .business-col {
+    padding: 12px;
+  }
+}
+
+// Specific screen size optimizations
+@media (max-width: 360px) {
+  .business-list-content {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+  
+  .card-header-section,
+  .business-card-content > * {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  
+  .business-name {
+    font-size: 0.95rem !important;
+  }
+  
+  .business-stats {
+    gap: 4px;
+  }
+  
+  .stat-item {
+    padding: 6px 3px;
+    
+    .stat-number {
+      font-size: 0.75rem;
+    }
+    
+    .stat-label {
+      font-size: 0.6rem;
+    }
+  }
+}
+
+@media (min-width: 412px) and (max-width: 415px) {
+  .business-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 820px) and (max-width: 825px) {
+  .business-grid {
+    padding: 0 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .business-list-content {
+    --padding-start: 32px;
+    --padding-end: 32px;
+  }
+  
+  .business-grid {
+    padding: 0 40px;
+  }
+}
+
+// Text Responsiveness
+@media (max-width: 380px) {
+  .section-title {
+    font-size: 1.375rem !important;
+  }
+  
+  .business-name {
+    font-size: 1.063rem !important;
+  }
+  
+  .stat-value {
+    font-size: 1.875rem !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .section-title {
+    font-size: 1.875rem !important;
+  }
+  
+  .business-name {
+    font-size: 1.25rem !important;
+  }
+}
+
+// Touch optimization
+@media (hover: none) and (pointer: coarse) {
+  .business-card:hover {
+    transform: none;
+    box-shadow: 0 4px 20px $shadow-color;
+  }
+  
+  .stat-item:hover {
+    transform: none;
+    background: $primary-very-light;
+  }
+  
+  .action-btn, .details-btn, .register-btn {
+    --background-activated: var(--background);
+  }
+}
+
+// High DPI screens
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .business-card {
+    border-width: 0.5px;
+  }
+}
+
+// Ensure all text is visible in white mode
+ion-content {
+  color: $text-dark;
+}
+
+ion-card {
+  color: $text-dark;
+}
+
+ion-card-title, ion-card-subtitle {
+  color: $text-dark;
+}
+
+p, span, div {
+  color: $text-dark;
+}
+// Color Variables - White Theme with #C62D86 as accent
+$primary-color: #C62D86;
+$primary-light: #F8E8F1;
+$primary-very-light: #FDF5F9;
+$secondary-color: #2D8BC6;
+$success-color: #2DC674;
+$warning-color: #C6A32D;
+$danger-color: #C6422D;
+$light-color: #ffffff;
+$medium-color: #6c757d;
+$dark-color: #2c3e50;
+$border-color: #e9ecef;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$text-dark: #000000;
+$text-light: #ffffff;
+
+.business-list-content {
+  --background: #ffffff;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  background: #ffffff;
+  color: $text-dark;
+}
+
+// Header Styles - Works in both light and dark modes
+ion-toolbar {
+  --background: #ffffff;
+  --color: #000000;
+  --border-color: #e9ecef;
+  
+  .page-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: $text-dark;
+    letter-spacing: -0.02em;
+  }
+  
+  .custom-back-button {
+    --color: #000000;
+    --icon-font-size: 1.4rem;
+    
+    ion-icon {
+      color: $text-dark;
+    }
+  }
+  
+  .refresh-btn {
+    --color: #000000;
+    --background-hover: rgba(0, 0, 0, 0.05);
+    
+    ion-icon {
+      color: $text-dark;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .business-list-content {
+    --background: #121212;
+    background: #121212;
+    color: #ffffff;
+  }
+  
+  ion-toolbar {
+    --background: #1e1e1e;
+    --color: #ffffff;
+    
+    .page-title {
+      color: #ffffff;
+    }
+    
+    .custom-back-button {
+      --color: #ffffff;
+      
+      ion-icon {
+        color: #ffffff;
+      }
+    }
+    
+    .refresh-btn {
+      --color: #ffffff;
+      
+      ion-icon {
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// Quick Actions Top
+.quick-actions-top {
+  margin-bottom: 24px;
+  
+  .quick-actions-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    
+    ion-card-content {
+      padding: 20px;
+    }
+    
+    .quick-actions-content {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .register-btn {
+      --background: #{$primary-color};
+      --color: #{$text-light};
+      --border-radius: 12px;
+      --padding-top: 16px;
+      --padding-bottom: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      
+      ion-icon {
+        color: $text-light;
+      }
+    }
+  }
+}
+
+// Header Stats - Fixed Responsive Design
+.header-stats {
+  margin-bottom: 28px;
+  
+  .stats-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 1px solid $border-color;
+    
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+  
+  .stats-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .stat-item {
+    text-align: center;
+    flex: 1;
+    padding: 8px 4px;
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: $primary-color;
+      margin-bottom: 4px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    
+    .stat-label {
+      font-size: 0.75rem;
+      color: $medium-color;
+      font-weight: 600;
+      line-height: 1.2;
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+  }
+  
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: $border-color;
+    margin: 0 8px;
+  }
+}
+
+// Enhanced Responsive Design for Header Stats
+@media (max-width: 575.98px) {
+  .header-stats {
+    .stats-container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    
+    .stat-item {
+      padding: 6px 2px;
+      
+      .stat-value {
+        font-size: 1.5rem;
+      }
+      
+      .stat-label {
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+    }
+    
+    .stat-divider {
+      height: 30px;
+      margin: 0 4px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .header-stats {
+    .stat-item {
+      .stat-value {
+        font-size: 1.375rem;
+      }
+      
+      .stat-label {
+        font-size: 0.65rem;
+      }
+    }
+    
+    .stat-divider {
+      height: 25px;
+      margin: 0 2px;
+    }
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .header-stats {
+    .stat-item {
+      .stat-value {
+        font-size: 1.75rem;
+      }
+      
+      .stat-label {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .header-stats {
+    .stat-item {
+      .stat-value {
+        font-size: 2.125rem;
+      }
+      
+      .stat-label {
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+// Section Header
+.section-header {
+  margin-bottom: 28px;
+  padding: 0 4px;
+  
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: $text-dark;
+    margin: 0 0 8px 0;
+  }
+  
+  .section-subtitle {
+    color: $medium-color;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+// Empty State
+.empty-state {
+  padding: 50px 20px;
+  
+  .empty-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    
+    .empty-content {
+      text-align: center;
+      padding: 60px 32px;
+      
+      .empty-icon {
+        font-size: 80px;
+        color: $primary-light;
+      }
+      
+      h3 {
+        color: $text-dark;
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+      
+      p {
+        color: $medium-color;
+        margin-bottom: 28px;
+      }
+      
+      .empty-btn {
+        --background: #{$primary-color};
+        --color: #{$text-light};
+        --border-radius: 12px;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Business Cards
+.business-cards {
+  padding: 0 4px;
+}
+
+.business-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 20px $shadow-color;
+  background: $light-color;
+  border: 1px solid $border-color;
+}
+
+// Card Header with Actions
+.card-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 20px 16px 20px;
+  border-bottom: 1px solid $border-color;
+  background: $primary-very-light;
+}
+
+.business-basic-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.business-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, $primary-color, lighten($primary-color, 10%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  
+  .avatar-icon {
+    font-size: 1.25rem;
+    color: white;
+  }
+}
+
+.business-title-wrapper {
+  flex: 1;
+  
+  .business-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+  }
+  
+  .business-category {
+    font-size: 0.8rem;
+    color: $medium-color;
+    margin: 0;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  
+  .action-btn {
+    --padding-start: 6px;
+    --padding-end: 6px;
+    width: 36px;
+    height: 36px;
+    
+    ion-icon {
+      font-size: 1.2rem;
+    }
+    
+    &.edit-btn {
+      --color: #{$secondary-color};
+    }
+    
+    &.delete-btn {
+      --color: #{$danger-color};
+    }
+  }
+}
+
+// Business Stats - Responsive for mobile
+.business-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 16px 20px 20px 20px;
+  border-bottom: 1px solid $border-color;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: $primary-very-light;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  .stat-icon-wrapper {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px auto;
+    
+    &.products {
+      background: rgba(45, 139, 198, 0.1);
+    }
+    
+    &.services {
+      background: rgba(45, 198, 116, 0.1);
+    }
+    
+    &.revenue {
+      background: rgba(198, 163, 45, 0.1);
+    }
+    
+    .stat-icon {
+      font-size: 1rem;
+      
+      &.products { color: $secondary-color; }
+      &.services { color: $success-color; }
+      &.revenue { color: $warning-color; }
+    }
+  }
+  
+  .stat-info {
+    .stat-number {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 2px;
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 0.7rem;
+      color: $medium-color;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+  }
+}
+
+.action-section {
+  .details-btn {
+    --background: #{$primary-color};
+    --color: #{$text-light};
+    --border-radius: 12px;
+    font-weight: 600;
+    
+    ion-icon {
+      color: $text-light;
+    }
+  }
+}
+
+// Quick Actions Bottom
+.quick-actions-bottom {
+  margin-top: 40px;
+  
+  .quick-actions-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 20px $shadow-color;
+    background: $light-color;
+    border: 2px dashed $border-color;
+    
+    .register-btn {
+      --background: #{$primary-color};
+      --color: #{$text-light};
+      --border-radius: 12px;
+      font-weight: 600;
+      
+      ion-icon {
+        color: $text-light;
+      }
+    }
+  }
+}
+
+// Enhanced Mobile Responsiveness
+@media (max-width: 575.98px) {
+  .business-list-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+  
+  .card-header-section {
+    padding: 16px;
+  }
+  
+  .business-avatar {
+    width: 40px;
+    height: 40px;
+    
+    .avatar-icon {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .business-name {
+    font-size: 1rem;
+  }
+  
+  .business-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 12px 16px 16px 16px;
+  }
+  
+  .stat-item {
+    padding: 8px 4px;
+    min-height: 60px;
+    
+    .stat-icon-wrapper {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+      
+      .stat-icon {
+        font-size: 0.9rem;
+      }
+    }
+    
+    .stat-info {
+      .stat-number {
+        font-size: 0.8rem;
+      }
+      
+      .stat-label {
+        font-size: 0.65rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .business-list-content {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+  
+  .business-stats {
+    gap: 4px;
+  }
+  
+  .stat-item {
+    padding: 6px 3px;
+    
+    .stat-number {
+      font-size: 0.75rem;
+    }
+    
+    .stat-label {
+      font-size: 0.6rem;
+    }
+  }
+}
+
+// Dark mode support for content
+@media (prefers-color-scheme: dark) {
+  .business-list-content {
+    --background: #efe7e7;
+    background: #ded9d9;
+    color: #363232;
+  }
+
+  .custom-back-button{
+
+    color: #363232;
+  }
+  
+  ion-card,ion-toolbar {
+    --background: #f1e7e7;
+    background: #e0dada;
+    color: #302f2f;
+  }
+
+
+  
+  
+  .section-title, 
+  .business-name,
+  .contact-text,
+  .date-text {
+    color: #111010;
+  }
+  
+  .section-subtitle,
+  .business-category,
+  .business-description,
+  .stat-label {
+    color: #a0a0a0;
+  }
+}
+
+.delete-confirm-alert {
+  .alert-wrapper {
+    border-radius: 12px;
+  }
+  
+  .cancel-button {
+    color: var(--ion-color-medium);
+  }
+  
+  .delete-button {
+    color: var(--ion-color-danger);
+    font-weight: 600;
+  }
+}
+
+.delete-loading {
+  .loading-wrapper {
+    border-radius: 12px;
+  }
+}
+
+.text-muted {
+  color: var(--ion-color-medium);
+  opacity: 0.8;
+}
+
+.delete-confirm-alert {
+  
+  .alert-message {
+    color: #444;
+    font-size: 14px;
+  }
+
+  .cancel-button {
+    color: var(--ion-color-medium);
+    font-weight: 500;
+  }
+
+  .delete-button {
+    color: #fff;
+    background: var(--ion-color-danger);
+    border-radius: 8px;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,418 @@
+/* Light mode (default) */
+:host {
+  ion-tab-bar {
+    --background: #ffffff;
+    --border: 1px solid #e0e0e0;
+    --color: #666666;
+    --color-selected: #C62D86;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  ion-tab-button {
+    --ripple-color: #C62D86;
+    --color-hover: #C62D86;
+    
+    ion-icon {
+      color: #666666;
+    }
+    
+    ion-label {
+      color: #666666;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    &.tab-selected {
+      ion-icon {
+        color: #C62D86;
+      }
+      
+      ion-label {
+        color: #C62D86;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* Dark mode */
+:host(.dark) {
+  ion-tab-bar {
+    --background: #1a1a1a;
+    --border: 1px solid #333333;
+    --color: #cccccc;
+    --color-selected: #C62D86;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  ion-tab-button {
+    --ripple-color: #C62D86;
+    --color-hover: #C62D86;
+    
+    ion-icon {
+      color: #cccccc;
+    }
+    
+    ion-label {
+      color: #cccccc;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    &.tab-selected {
+      ion-icon {
+        color: #C62D86;
+      }
+      
+      ion-label {
+        color: #C62D86;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* Global styles for both modes */
+ion-tab-bar {
+  padding: 8px 0;
+  min-height: 60px;
+  border-top: var(--border);
+  background: var(--background);
+}
+
+ion-tab-button {
+  background: transparent;
+  transition: all 0.3s ease;
+  
+  ion-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+  }
+  
+  &:hover {
+    ion-icon, ion-label {
+      color: var(--color-hover);
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 360px) {
+  ion-tab-button {
+    ion-label {
+      font-size: 11px;
+    }
+    
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  ion-tab-bar {
+    min-height: 70px;
+  }
+  
+  ion-tab-button {
+    ion-icon {
+      font-size: 26px;
+    }
+    
+    ion-label {
+      font-size: 13px;
+    }
+  }
+}
+
+/* Safe area insets for notched devices */
+ion-tab-bar {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Animation for active tab */
+@keyframes tabActivePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+ion-tab-button.tab-selected {
+  ion-icon {
+    animation: tabActivePulse 0.3s ease;
+  }
+}
+
+/* Focus states for accessibility */
+ion-tab-button:focus-visible {
+  outline: 2px solid #C62D86;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :host {
+    ion-tab-bar {
+      --border: 2px solid #000000;
+    }
+    
+    ion-tab-button.tab-selected {
+      ion-icon, ion-label {
+        font-weight: 700;
+      }
+    }
+  }
+  
+  :host(.dark) {
+    ion-tab-bar {
+      --border: 2px solid #ffffff;
+    }
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  ion-tab-button.tab-selected ion-icon {
+    animation: none;
+  }
+  
+  ion-tab-button {
+    transition: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+.tab-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(100%);
+}
+
+.tab-disabled ion-icon,
+.tab-disabled ion-label {
+  color: var(--ion-color-medium) !important;
+}
+
+.access-restricted-alert {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+}
+
+.access-restricted-alert .alert-message {
+  color: var(--ion-color-dark);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tab-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(80%);
+  position: relative;
+}
+
+.tab-disabled::after {
+  content: "🚫";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 10px;
+  background: rgba(255, 0, 0, 0.8);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-disabled ion-icon,
+.tab-disabled ion-label {
+  color: var(--ion-color-medium) !important;
+}
+
+.access-restricted-alert {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+}
+
+.access-restricted-alert .alert-message {
+  color: var(--ion-color-dark);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.access-restricted-alert .alert-button[role="cancel"] {
+  color: var(--ion-color-medium);
+}
+
+.access-restricted-alert .alert-button:not([role="cancel"]) {
+  color: var(--ion-color-primary);
+  font-weight: bold;
+}
+
+/* Animation for disabled tabs */
+.tab-disabled {
+  transition: all 0.3s ease;
+}
+
+.tab-disabled:active {
+  transform: scale(0.95);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tab-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+// Alert styles for different types of access messages
+.access-notice-alert {
+  --background: #fff3cd;
+  --color: #856404;
+  
+  .alert-title {
+    color: #856404;
+    font-weight: bold;
+  }
+}
+
+.access-restricted-alert {
+  --background: #f8d7da;
+  --color: #721c24;
+  
+  .alert-title {
+    color: #721c24;
+    font-weight: bold;
+  }
+}
+
+.upgrade-alert {
+  --background: #d1ecf1;
+  --color: #0c5460;
+  
+  .alert-title {
+    color: #0c5460;
+    font-weight: bold;
+  }
+}
+
+.access-info-alert {
+  --background: #e2e3e5;
+  --color: #383d41;
+  
+  .alert-title {
+    color: #383d41;
+    font-weight: bold;
+  }
+  
+  .access-info {
+    p {
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+    
+    strong {
+      color: #000;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .access-notice-alert {
+    --background: #332701;
+    --color: #ffd54f;
+  }
+  
+  .access-restricted-alert {
+    --background: #3c0b0e;
+    --color: #f8a5a5;
+  }
+  
+  .upgrade-alert {
+    --background: #06252a;
+    --color: #4fd1e5;
+  }
+  
+  .access-info-alert {
+    --background: #2a2c2e;
+    --color: #a1a5a9;
+  }
+}
+
+// Disabled tab styles
+ion-tab-button[disabled] {
+  opacity: 0.4;
+  filter: grayscale(0.7);
+  
+  ion-icon, ion-label {
+    opacity: 0.7;
+  }
+}
+
+// Hover effect for disabled tabs
+ion-tab-button.tab-disabled {
+  position: relative;
+  
+  &::after {
+    content: "🔒";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 10px;
+    opacity: 0.8;
+  }
+  
+  &:hover {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Remove all .tab-disabled styles and lock icon styles
+
+// Only keep alert styles
+.upgrade-alert {
+  --background: #d1ecf1;
+  --color: #0c5460;
+  
+  .alert-title {
+    color: #0c5460;
+    font-weight: bold;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .upgrade-alert {
+    --background: #06252a;
+    --color: #4fd1e5;
+  }
+}

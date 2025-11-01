@@ -1,0 +1,7 @@
+{
+  "name": "malisetu",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

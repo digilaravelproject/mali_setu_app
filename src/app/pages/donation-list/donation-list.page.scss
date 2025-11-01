@@ -1,0 +1,542 @@
+.donation-content {
+  --background: #f8f9fa;
+}
+
+.container-safe {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Filter Section */
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.search-box {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(198, 45, 134, 0.1);
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  color: #333;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  flex: 1;
+  min-width: 140px;
+}
+
+.filter-select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  font-size: 14px;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(198, 45, 134, 0.1);
+  cursor: pointer;
+  
+  &:focus {
+    outline: none;
+    border-color: #C62D86;
+    box-shadow: 0 0 0 2px rgba(198, 45, 134, 0.2);
+  }
+}
+
+/* Loading & Error States */
+.loading-state, .error-state, .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  
+  ion-spinner, ion-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #C62D86;
+  }
+  
+  div {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+}
+
+.error-state {
+  ion-icon {
+    color: #ff4444;
+  }
+  
+  div {
+    color: #ff4444;
+  }
+}
+
+.empty-state {
+  ion-icon {
+    color: #C62D86;
+  }
+
+  h3 {
+    margin: 8px 0 4px 0;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+/* Donation Cards Grid */
+.cards-grid {
+  padding: 0;
+}
+
+.donation-card {
+  margin: 8px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: #ffffff;
+  height: 100%;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(198, 45, 134, 0.15);
+  }
+  
+  ion-card-content {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Card Header */
+.card-header {
+  margin-bottom: 12px;
+}
+
+.cause-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.cause-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.urgency-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.organization {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #666;
+  
+  ion-icon {
+    margin-right: 6px;
+    font-size: 14px;
+    color: #C62D86;
+  }
+}
+
+/* Description */
+.cause-description {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* Progress Section */
+.progress-section {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.raised-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #C62D86;
+}
+
+.target-amount {
+  font-size: 14px;
+  color: #666;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-percentage {
+  font-size: 12px;
+  font-weight: 600;
+  color: #C62D86;
+  text-align: right;
+}
+
+/* Details Section */
+.details-section {
+  margin-bottom: 16px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #666;
+  
+  ion-icon {
+    margin-right: 8px;
+    font-size: 14px;
+    color: #C62D86;
+    min-width: 16px;
+  }
+}
+
+.category-chip {
+  font-size: 11px;
+  height: 24px;
+  --background: rgba(198, 45, 134, 0.1);
+  --color: #C62D86;
+  font-weight: 500;
+}
+
+/* Status Section */
+.status-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  margin-top: auto;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.donate-btn {
+  background: linear-gradient(135deg, #C62D86, #E91E63);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 45, 134, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Header Styles */
+ion-toolbar {
+  --background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  font-weight: 700;
+  color: #333;
+  font-size: 18px;
+}
+
+.back-button, .refresh-btn {
+  --color: #C62D86;
+}
+
+/* Responsive Design */
+@media (max-width: 360px) {
+  .container-safe {
+    padding: 12px 8px;
+  }
+  
+  .donation-card {
+    margin: 4px 0;
+  }
+  
+  .cause-title {
+    font-size: 16px;
+  }
+  
+  .filter-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .filter-item {
+    min-width: 100%;
+  }
+  
+  .progress-section {
+    padding: 12px;
+  }
+  
+  .raised-amount {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 410px) {
+  .container-safe {
+    padding: 12px;
+  }
+  
+  .cause-title {
+    font-size: 17px;
+  }
+}
+
+@media (width: 375px) and (height: 667px) {
+  .donation-card ion-card-content {
+    padding: 16px;
+  }
+  
+  .cause-title {
+    font-size: 16px;
+  }
+}
+
+@media (width: 414px) and (height: 896px) {
+  .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (width: 390px) and (height: 844px) {
+  .cause-title {
+    font-size: 17px;
+  }
+}
+
+@media (width: 412px) and (height: 915px) {
+  .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (width: 360px) and (height: 740px) {
+  .container-safe {
+    padding: 12px 8px;
+  }
+  
+  .donation-card {
+    margin: 4px 0;
+  }
+}
+
+@media (width: 430px) and (height: 932px) {
+  .container-safe {
+    padding: 18px;
+  }
+}
+
+@media (width: 540px) and (height: 720px) {
+  .container-safe {
+    padding: 20px;
+  }
+}
+
+@media (width: 344px) and (height: 882px) {
+  .container-safe {
+    padding: 12px 8px;
+  }
+}
+
+@media (width: 412px) and (height: 912px) {
+  .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container-safe {
+    padding: 20px;
+  }
+  
+  .cards-grid {
+    padding: 0 8px;
+  }
+}
+
+@media (width: 768px) and (height: 1024px) {
+  .cards-grid {
+    padding: 0 16px;
+  }
+}
+
+@media (width: 820px) and (height: 1180px) {
+  .container-safe {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-safe {
+    padding: 24px;
+  }
+  
+  .cards-grid {
+    padding: 0 8px;
+  }
+}
+
+@media (width: 1024px) and (height: 1366px) {
+  .container-safe {
+    max-width: 900px;
+  }
+}
+
+@media (width: 912px) and (height: 1368px) {
+  .container-safe {
+    max-width: 800px;
+  }
+}
+
+@media (width: 883px) and (height: 1283px) {
+  .container-safe {
+    max-width: 800px;
+  }
+}
+
+/* Ensure dark mode doesn't affect colors */
+@media (prefers-color-scheme: dark) {
+  .donation-content {
+    --background: #f8f9fa !important;
+  }
+  
+  .search-input {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+    color: #333 !important;
+  }
+  
+  .filter-select {
+    background: #ffffff !important;
+    color: #333 !important;
+  }
+  
+  .donation-card {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+  }
+  
+  .cause-title,
+  .raised-amount {
+    color: #333 !important;
+  }
+  
+  .organization,
+  .cause-description,
+  .target-amount {
+    color: #666 !important;
+  }
+  
+  ion-toolbar {
+    --background: #ffffff !important;
+    background: #ffffff !important;
+  }
+  
+  .page-title {
+    color: #333 !important;
+  }
+}
+
+/* Fix for very small screens */
+@media (max-width: 320px) {
+  .container-safe {
+    padding: 8px 4px;
+  }
+  
+  .cause-title {
+    font-size: 15px;
+  }
+  
+  .donation-card ion-card-content {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,153 @@
+/* Import Urbanist font */
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap');
+
+ion-content.business-page {
+  --background: #f8f9fa;
+  font-family: 'Urbanist', sans-serif;
+  padding: 16px;
+}
+
+/* Top Toolbar */
+.top-toolbar {
+  background: #ffffff;
+  padding: 8px 16px;
+
+  .header-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    width: 100%;
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .enquiries-btn {
+      --background: #e53e3e; /* Red */
+      --color: #fff;
+      --border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Overview Section */
+.overview-section {
+  margin-top: 16px;
+
+  h2 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #000;
+    margin-bottom: 12px;
+  }
+
+  .lead-square {
+    height: 30px;
+    width: 120px;
+    background: #ffc0cb; /* Baby pink */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .lead-icon {
+      color: red;
+      font-size: 1rem;
+    }
+
+    .lead-text {
+      color: #718096;
+      font-size: 0.875rem;
+    }
+
+    .lead-count {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* Recent Leads Section */
+.recent-leads-section {
+  margin-top: 24px;
+
+  .recent-leads-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .view-all-btn {
+      --color: #e53e3e;
+      --border: none;
+      --background: transparent;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+
+  .visitor-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+
+    .visitor-box {
+      background: #ffc0cb;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #000;
+
+      h4 {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .location, .date {
+        font-size: 0.75rem;
+        color: #718096;
+        margin: 0;
+      }
+
+      .see-details {
+        margin-top: 6px;
+        font-size: 0.8rem;
+        color: #e53e3e;
+        font-weight: 600;
+      }
+
+      &.active {
+        border: 2px solid #e53e3e;
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 414px) {
+  .visitor-boxes {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-square {
+    width: 100px;
+  }
+}
+
+@media (min-width: 768px) {
+  ion-content.business-page {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}

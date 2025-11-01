@@ -1,0 +1,201 @@
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button 
+          text="Back" 
+          defaultHref="/business-data"
+          icon="arrow-back-outline">
+        </ion-back-button>
+      </ion-buttons>
+      <ion-title>Job Listings</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Loading jobs...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card color="danger">
+      <ion-card-content>
+        <h2>Failed to Load Jobs</h2>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()">
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Jobs List -->
+  <div *ngIf="!loading && !error">
+    <!-- Header Stats -->
+    <ion-card *ngIf="jobs.length > 0">
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="6" class="text-center">
+              <h3>{{ jobs.length }}</h3>
+              <p>Total Jobs</p>
+            </ion-col>
+            <ion-col size="6" class="text-center">
+              <h3>{{ getActiveJobsCount() }}</h3>
+              <p>Active Jobs</p>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- No Jobs Message -->
+    <div *ngIf="jobs.length === 0" class="empty-state">
+      <ion-card>
+        <ion-card-content class="text-center">
+          <ion-icon name="briefcase-outline" size="large"></ion-icon>
+          <h3>No Jobs Found</h3>
+          <p>There are no job listings available at the moment.</p>
+          <ion-button fill="clear" (click)="retryLoad()">
+            Refresh
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Jobs List -->
+    <div *ngIf="jobs.length > 0">
+      <ion-card *ngFor="let job of jobs" (click)="viewJobDetails(job.id)" class="job-card">
+        <ion-card-header>
+          <ion-card-title>{{ job.title }}</ion-card-title>
+          <ion-card-subtitle>
+            <ion-chip [color]="getStatusColor(job.status)" outline>
+              {{ getStatusText(job.status) }}
+            </ion-chip>
+            <ion-chip [color]="job.is_active ? 'success' : 'medium'" outline>
+              {{ job.is_active ? 'Active' : 'Inactive' }}
+            </ion-chip>
+          </ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <!-- Job Details -->
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <p class="job-description">{{ job.description }}</p>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="business-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Business ID</small>
+                    <p>{{ job.business_id }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+              
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="location-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Location</small>
+                    <p>{{ job.location || 'Not specified' }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="cash-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Salary</small>
+                    <p>{{ job.salary_range || 'Not specified' }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+              
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Type</small>
+                    <p>{{ job.employment_type || 'Not specified' }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="calendar-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Deadline</small>
+                    <p>{{ formatDate(job.application_deadline) }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+              
+              <ion-col size="6">
+                <ion-item lines="none">
+                  <ion-icon name="time-outline" slot="start"></ion-icon>
+                  <ion-label>
+                    <small>Experience</small>
+                    <p>{{ job.experience_level || 'Not specified' }}</p>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            <!-- Skills -->
+            <ion-row *ngIf="job.skills_required && job.skills_required.length > 0">
+              <ion-col size="12">
+                <ion-label>
+                  <small>Skills Required</small>
+                  <div class="skills-container">
+                    <ion-chip *ngFor="let skill of job.skills_required" color="primary" outline size="small">
+                      {{ skill }}
+                    </ion-chip>
+                  </div>
+                </ion-label>
+              </ion-col>
+            </ion-row>
+
+            <!-- Benefits -->
+            <ion-row *ngIf="job.benefits && job.benefits.length > 0">
+              <ion-col size="12">
+                <ion-label>
+                  <small>Benefits</small>
+                  <div class="skills-container">
+                    <ion-chip *ngFor="let benefit of job.benefits" color="success" outline size="small">
+                      {{ benefit }}
+                    </ion-chip>
+                  </div>
+                </ion-label>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <!-- View Details Button -->
+          <ion-button expand="block" fill="outline" (click)="viewJobDetails(job.id); $event.stopPropagation()">
+            <ion-icon name="eye-outline" slot="start"></ion-icon>
+            View Details
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Pull to Refresh -->
+    <ion-refresher slot="fixed" (ionRefresh)="refreshJobs($event)">
+      <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+  </div>
+</ion-content>

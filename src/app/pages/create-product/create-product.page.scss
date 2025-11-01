@@ -1,0 +1,599 @@
+// Add Product Page Styles - Responsive & Dark Mode Ignored
+
+// Force light theme on all elements
+:root {
+  --ion-color-primary: #C62D86;
+  --ion-color-primary-rgb: 198, 45, 134;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ae2876;
+  --ion-color-primary-tint: #cc4292;
+}
+
+// Global overrides for dark mode
+ion-content {
+  --background: #f8f9fa !important;
+  background: #f8f9fa !important;
+  color: #333333 !important;
+}
+
+ion-header {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+ion-toolbar {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-title {
+  --color: #333333 !important;
+  color: #333333 !important;
+  font-weight: 600;
+}
+
+ion-back-button {
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-input, ion-textarea {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+  --placeholder-color: #666666 !important;
+}
+
+ion-button {
+  --color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+// Main container
+.content-container {
+  padding: clamp(12px, 3vw, 20px);
+  max-width: 800px;
+  margin: 0 auto;
+  background: #f8f9fa !important;
+  min-height: 100%;
+}
+
+// Authentication Status Card
+.auth-status-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: clamp(12px, 3vw, 20px);
+  border: 1px solid #e0e0e0 !important;
+
+  .auth-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: clamp(13px, 2.5vw, 14px);
+    
+    &.valid {
+      color: #28a745 !important;
+    }
+    
+    &.invalid {
+      color: #dc3545 !important;
+    }
+    
+    ion-icon {
+      font-size: clamp(16px, 3vw, 18px);
+    }
+  }
+}
+
+// Main card styling
+.main-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin: clamp(10px, 2vw, 20px) 0;
+  border: 1px solid #e0e0e0 !important;
+  overflow: visible;
+}
+
+// Image section
+.image-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 24px);
+  min-height: clamp(180px, 40vw, 240px);
+  
+  .image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 12px);
+    margin-bottom: clamp(12px, 2.5vw, 16px);
+    width: 100%;
+    
+    .image-preview {
+      position: relative;
+      width: clamp(80px, 20vw, 100px);
+      height: clamp(80px, 20vw, 100px);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e0e0e0 !important;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .remove-image-btn {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        --padding-start: 0;
+        --padding-end: 0;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        width: clamp(20px, 4vw, 24px);
+        height: clamp(20px, 4vw, 24px);
+        margin: 0;
+        
+        ion-icon {
+          font-size: clamp(16px, 3vw, 18px);
+          background: #ffffff !important;
+          border-radius: 50%;
+          color: #dc3545 !important;
+        }
+      }
+    }
+  }
+  
+  .upload-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: clamp(6px, 1.5vw, 8px);
+    
+    .upload-btn {
+      --border-radius: 8px;
+      --border-width: 1px;
+      --border-style: dashed;
+      --border-color: #666666 !important;
+      --color: #666666 !important;
+      --padding-start: clamp(16px, 3vw, 20px);
+      --padding-end: clamp(16px, 3vw, 20px);
+      --padding-top: clamp(10px, 2vw, 12px);
+      --padding-bottom: clamp(10px, 2vw, 12px);
+      font-size: clamp(12px, 2.5vw, 14px);
+      margin: 0;
+      
+      ion-icon {
+        margin-right: 6px;
+        font-size: clamp(14px, 3vw, 16px);
+      }
+    }
+  }
+  
+  .image-note {
+    font-size: clamp(11px, 2.2vw, 13px);
+    color: #666666 !important;
+    text-align: center;
+  }
+}
+
+// Form styling
+.form-group {
+  margin-bottom: clamp(14px, 3vw, 24px);
+}
+
+.input-label {
+  font-weight: 600;
+  font-size: clamp(13px, 2.8vw, 15px);
+  margin-bottom: clamp(6px, 1.5vw, 8px);
+  display: block;
+  color: #333333 !important;
+}
+
+.custom-input, .custom-textarea {
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 10px;
+  --padding-start: clamp(10px, 2.5vw, 12px);
+  --padding-end: clamp(10px, 2.5vw, 12px);
+  margin-top: 4px;
+  background: #ffffff !important;
+  font-size: clamp(13px, 2.8vw, 15px);
+  --color: #333333 !important;
+  --placeholder-color: #999999 !important;
+  
+  &.invalid {
+    border-color: #dc3545 !important;
+  }
+}
+
+.custom-textarea {
+  --padding-top: clamp(10px, 2.5vw, 12px);
+  --padding-bottom: clamp(10px, 2.5vw, 12px);
+  min-height: clamp(90px, 25vw, 120px);
+}
+
+.note-text {
+  font-size: clamp(11px, 2.2vw, 13px);
+  color: #666666 !important;
+  margin-top: 4px;
+}
+
+.error-text {
+  font-size: clamp(11px, 2.2vw, 13px);
+  color: #dc3545 !important;
+  margin-top: 4px;
+}
+
+// Submit button
+.submit-btn {
+  --background: #C62D86 !important;
+  --background-activated: #A82471 !important;
+  --background-focused: #A82471 !important;
+  --background-hover: #A82471 !important;
+  border-radius: 10px;
+  --padding-top: clamp(14px, 3vw, 18px);
+  --padding-bottom: clamp(14px, 3vw, 18px);
+  margin: clamp(16px, 3vw, 24px) 0 clamp(8px, 2vw, 12px);
+  font-weight: 600;
+  font-size: clamp(13px, 2.8vw, 15px);
+  height: clamp(44px, 8vw, 50px);
+  
+  &:disabled {
+    --background: #cccccc !important;
+    --background-activated: #cccccc !important;
+    --background-focused: #cccccc !important;
+    --background-hover: #cccccc !important;
+  }
+}
+
+// Form help section
+.form-help {
+  text-align: center;
+  padding: clamp(12px, 2.5vw, 16px);
+  background: #f8f9fa !important;
+  border-radius: 8px;
+  margin-top: clamp(12px, 2.5vw, 16px);
+  border: 1px solid #e0e0e0 !important;
+  
+  p {
+    font-size: clamp(12px, 2.5vw, 14px);
+    color: #666666 !important;
+    margin-bottom: clamp(8px, 2vw, 12px);
+  }
+}
+
+// Responsive Design for Specific Screen Sizes
+
+// 375px to 667px (iPhone 6/7/8, X, etc.)
+@media (width: 375px) and (height: 667px) {
+  .content-container {
+    padding: 14px;
+  }
+  
+  .image-section {
+    padding: 18px;
+    min-height: 200px;
+  }
+  
+  .image-preview {
+    width: 85px !important;
+    height: 85px !important;
+  }
+}
+
+// 414px to 896px (iPhone XR, 11, etc.)
+@media (width: 414px) and (height: 896px) {
+  .content-container {
+    padding: 18px;
+  }
+  
+  .image-section {
+    padding: 22px;
+    min-height: 220px;
+  }
+  
+  .image-preview {
+    width: 95px !important;
+    height: 95px !important;
+  }
+}
+
+// 390px to 844px (iPhone 12/13 Pro)
+@media (width: 390px) and (height: 844px) {
+  .content-container {
+    padding: 16px;
+  }
+  
+  .main-card {
+    border-radius: 14px;
+  }
+  
+  .image-section {
+    padding: 20px;
+  }
+}
+
+// 430px to 932px (iPhone 14 Pro Max)
+@media (width: 430px) and (height: 932px) {
+  .content-container {
+    padding: 20px;
+  }
+  
+  .image-section {
+    padding: 24px;
+    min-height: 240px;
+  }
+  
+  .image-preview {
+    width: 100px !important;
+    height: 100px !important;
+  }
+}
+
+// 412px to 915px (Samsung Galaxy devices)
+@media (width: 412px) and (height: 915px) {
+  .content-container {
+    padding: 18px;
+  }
+  
+  .image-section {
+    padding: 22px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+}
+
+// 360px to 740px (Various Android devices)
+@media (width: 360px) and (height: 740px) {
+  .content-container {
+    padding: 12px;
+  }
+  
+  .image-section {
+    padding: 16px;
+    min-height: 180px;
+  }
+  
+  .image-preview {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  
+  .submit-btn {
+    margin: 18px 0 10px;
+  }
+}
+
+// 768px to 1024px (Tablets)
+@media (min-width: 768px) and (max-width: 1024px) {
+  .content-container {
+    padding: 24px 32px;
+  }
+  
+  .image-section {
+    padding: 28px;
+    min-height: 280px;
+    
+    .image-preview {
+      width: 120px !important;
+      height: 120px !important;
+    }
+  }
+  
+  .form-group {
+    margin-bottom: 24px;
+  }
+  
+  .input-label {
+    font-size: 16px;
+  }
+  
+  .custom-input, .custom-textarea {
+    font-size: 16px;
+  }
+}
+
+// 820px to 1180px (Larger Tablets)
+@media (min-width: 820px) and (max-width: 1180px) {
+  .content-container {
+    padding: 28px 40px;
+  }
+  
+  .image-section {
+    .image-preview-container {
+      justify-content: flex-start;
+    }
+  }
+}
+
+// 1024px to 1366px (Desktop)
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .content-container {
+    padding: 32px 48px;
+  }
+}
+
+// 912px to 1368px (Surface Duo etc.)
+@media (min-width: 912px) and (max-width: 1368px) {
+  .content-container {
+    padding: 24px 36px;
+  }
+}
+
+// 540px to 720px (Various tablets)
+@media (min-width: 540px) and (max-width: 720px) {
+  .content-container {
+    padding: 20px;
+  }
+  
+  .image-section {
+    .image-preview-container {
+      justify-content: flex-start;
+    }
+  }
+}
+
+// 344px to 882px (Smaller devices)
+@media (min-width: 344px) and (max-width: 882px) {
+  .content-container {
+    padding: 14px;
+  }
+}
+
+// 883px to 1283px (Medium tablets)
+@media (min-width: 883px) and (max-width: 1283px) {
+  .content-container {
+    padding: 24px 32px;
+  }
+}
+
+// 412px to 912px (Fold devices)
+@media (min-width: 412px) and (max-width: 912px) {
+  .content-container {
+    padding: 18px 24px;
+  }
+}
+
+// 1024px to 600px (Landscape tablets)
+@media (min-width: 600px) and (max-width: 1024px) and (orientation: landscape) {
+  .content-container {
+    padding: 16px 24px;
+  }
+  
+  .image-section {
+    min-height: 200px;
+    padding: 20px;
+    
+    .image-preview {
+      width: 90px !important;
+      height: 90px !important;
+    }
+  }
+}
+
+// Very small devices (below 320px)
+@media (max-width: 319px) {
+  .content-container {
+    padding: 8px;
+  }
+  
+  .image-section {
+    padding: 12px;
+    min-height: 160px;
+    
+    .image-preview {
+      width: 70px !important;
+      height: 70px !important;
+    }
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+}
+
+// Height adjustments for short screens
+@media (max-height: 600px) {
+  .content-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  .image-section {
+    min-height: 160px;
+    padding: 16px;
+  }
+}
+
+// Override any potential dark mode styles
+@media (prefers-color-scheme: dark) {
+  
+  .content-container,
+  ion-content,
+  ion-header,
+  ion-toolbar,
+  ion-card,
+  ion-card-content,
+  ion-back-button,
+  .main-card,
+  .auth-status-card,
+  .form-help {
+    background: #f8f9fa !important;
+    color: #333333 !important;
+  }
+  
+  .input-label,
+  .note-text,
+  .image-note,
+  .form-help p,
+  ion-title,
+  ion-back-button {
+    color: #333333 !important;
+  }
+  
+  .custom-input,
+  .custom-textarea {
+    background: #ffffff !important;
+    border-color: #e0e0e0 !important;
+    color: #333333 !important;
+  }
+  
+  .image-preview {
+    border-color: #e0e0e0 !important;
+  }
+  
+  .auth-status.valid {
+    color: #28a745 !important;
+  }
+  
+  .auth-status.invalid {
+    color: #dc3545 !important;
+  }
+}
+
+// Ensure all text remains visible and properly spaced
+* {
+  color: #333333 !important;
+}
+
+// Additional spacing utilities
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mt-5 { margin-top: 20px; }
+
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-5 { margin-bottom: 20px; }
+
+.p-1 { padding: 4px; }
+.p-2 { padding: 8px; }
+.p-3 { padding: 12px; }
+.p-4 { padding: 16px; }
+.p-5 { padding: 20px; }

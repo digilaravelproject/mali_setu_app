@@ -1,0 +1,177 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+  --primary-color: #8B2B7C;
+  --secondary-color: #C62D86;
+  --light-gray: #f5f5f5;
+  --medium-gray: #e0e0e0;
+  --dark-gray: #666;
+  --white: #ffffff;
+  --text-color: #333333;
+  --border-radius: 8px;
+}
+:root{
+$primary-color: #C62D86;
+$primary-rgb: 198, 45, 134;
+$success-color: #2dd36f;
+$warning-color: #ffc409;
+$danger-color: #eb445a;
+$medium-color: #92949c;
+$light-color: #f4f5f8;
+$dark-color: #222428;
+}
+:root {
+  --background-color: #ffffff;
+  --text-color: #111111;
+  --card-background: #f8f8f8;
+  --border-color: #9e9e9e;
+  --placeholder-color: #9e9e9e;
+  --primary-color: #C62D86;
+  --button-text: #111111;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #ffffff;
+  --button-inactive-text: #111111;
+  --header-bg: #ffffff;
+  --header-border: #e0e0e0;
+}
+
+// 🌙 Dark mode overrides
+:root.dark {
+  --background-color: #121212;
+  --text-color: #f5f5f5;
+  --card-background: #1e1e1e;
+  --border-color: #333333;
+  --placeholder-color: #888888;
+  --primary-color: #C62D86;
+  --button-text: #ffffff;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #2a2a2a;
+  --button-inactive-text: #cccccc;
+  --header-bg: #1e1e1e;
+  --header-border: #333333;
+}
+// Remove all duplicate :root definitions and keep only these:
+
+:root {
+  --primary-color: #C62D86;
+  --background-color: #ffffff;
+  --text-color: #111111;
+  --card-background: #f8f8f8;
+  --border-color: #9e9e9e;
+  --placeholder-color: #9e9e9e;
+  --button-text: #111111;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #ffffff;
+  --button-inactive-text: #111111;
+  --header-bg: #ffffff;
+  --header-border: #e0e0e0;
+  --text-muted: #666666;
+  --soft-pink: #f8bbd0;
+}
+
+:root.dark {
+  --primary-color: #C62D86;
+  --background-color: #121212;
+  --text-color: #f5f5f5;
+  --card-background: #1e1e1e;
+  --border-color: #333333;
+  --placeholder-color: #888888;
+  --button-text: #ffffff;
+  --button-active-bg: #C62D86;
+  --button-active-text: #ffffff;
+  --button-inactive-bg: #2a2a2a;
+  --button-inactive-text: #cccccc;
+  --header-bg: #1e1e1e;
+  --header-border: #333333;
+  --text-muted: #b0b0b0;
+  --soft-pink: #1a1a1a;
+}
+
+/* Apply vars globally */
+ion-app, ion-content, html, body {
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+// Remove or comment out this line:
+// @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+
+/* CSS variables for consistent colors - Same for both light and dark modes */
+:root {
+  --primary-color: #C62D86;
+  --primary-light: #fdeeee;
+  --leads-bg: #fff5f5;
+  --text-color: #000;
+  --text-secondary: #888;
+  --text-tertiary: #aaa;
+  --bg-color: #fff;
+  --card-bg: #fff;
+  --border-color: #eee;
+  --toolbar-bg: #f7f4f4;
+  --toolbar-color: #1d1c1c;
+  --status-new: #ffebee;
+  --status-contacted: #e8f5e8;
+  --status-converted: #e3f2fd;
+  --status-new-text: #d32f2f;
+  --status-contacted-text: #388e3c;
+  --status-converted-text: #1976d2;
+}
+
+
+:host {
+  --page-padding: clamp(12px, 2.5vw, 20px);
+  --card-radius: 18px;
+  --soft-shadow: 0 6px 24px rgba(0,0,0,.06);
+  --text-1: #111827;
+  --text-2: #6b7280;
+  --primary: #C62D86;
+  --skyblue-color: #12b9e2;
+  --skyblue-hover: #0fa0c4;
+  --white-color: #fff;
+  --gray-300: #e0e0e0;
+  --gray-600: #6c757d;
+  --safe-area-top: 0px;
+  --safe-area-bottom: 0px;
+  
+  /* Consistent white colors - ignoring dark mode */
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --border-color: rgba(0,0,0,0.08);
+  --header-bg: #ffffff;
+  --search-bg: #ffffff;
+  --search-border: #e0e0e0;
+  --search-placeholder: #8b8b8b;
+  --icon-color: #000000;
+  --banner-filter: none;
+}
+
+
+/* Safe area insets for notches */
+:root {
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+}
+
+/* Apply safe areas to your app */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ensure content doesn't go under notch */
+.app-container {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}

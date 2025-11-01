@@ -1,0 +1,237 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/business" class="custom-back-button" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title text-dark">My Businesses</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshBusinesses()" [disabled]="loading" class="refresh-btn">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="business-list-content">
+  <!-- Toast Notification -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+
+  <!-- Quick Actions at Top -->
+  <!-- Quick Actions at Bottom -->
+  <div class="quick-actions-bottom">
+    <ion-card class="quick-actions-card">
+      <ion-card-content>
+        <h3 class="quick-actions-title">Grow Your Portfolio</h3>
+        <p class="quick-actions-subtitle">Add another business to expand your reach</p>
+        <div class="actions-grid">
+          <ion-button expand="block" routerLink="/business-register" class="register-btn">
+            <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+            Register New Business
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card class="error-card">
+      <ion-card-content class="error-content">
+        <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+        <h3>Unable to Load Data</h3>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()" class="retry-btn ion-margin-top">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-container">
+      <ion-spinner class="custom-spinner"></ion-spinner>
+      <p>Loading your businesses...</p>
+    </div>
+  </div>
+
+  <!-- Businesses List -->
+  <div *ngIf="!loading && !error" class="businesses-container">
+    
+    <!-- Header Stats - Fixed Responsive Design -->
+    <div class="header-stats">
+      <ion-card class="stats-card">
+        <ion-card-content>
+          <div class="stats-container">
+            <div class="stat-item">
+              <div class="stat-value">{{ businesses.length }}</div>
+              <div class="stat-label">Total Businesses</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-value">{{ getTotalProductsCount() }}</div>
+              <div class="stat-label">Total Products</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-value">{{ getTotalServicesCount() }}</div>
+              <div class="stat-label">Total Services</div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Businesses List -->
+    <div class="businesses-list">
+      <div class="section-header">
+        <h2 class="section-title">Your Business Portfolio</h2>
+        <p class="section-subtitle">Manage and monitor your business accounts</p>
+      </div>
+
+      <div *ngIf="businesses.length === 0" class="empty-state">
+        <ion-card class="empty-card">
+          <ion-card-content class="empty-content">
+            <ion-icon name="business-outline" class="empty-icon"></ion-icon>
+            <h3>No Businesses Found</h3>
+            <p>Start your entrepreneurial journey by registering your first business</p>
+            <ion-button expand="block" fill="solid" routerLink="/business-register" class="empty-btn">
+              Register Your First Business
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <div *ngIf="businesses.length > 0" class="business-cards">
+        <ion-grid class="business-grid">
+          <ion-row>
+            <ion-col 
+              size="12" 
+              size-md="6" 
+              size-lg="4"
+              *ngFor="let business of businesses"
+              class="business-col"
+            >
+              <ion-card class="business-card" (click)="viewBusinessDetails(business)">
+                <!-- Card Header with Actions -->
+                <div class="card-header-section">
+                  <div class="business-basic-info">
+                    <div class="business-avatar">
+                      <ion-icon name="business-outline" class="avatar-icon"></ion-icon>
+                    </div>
+                    <div class="business-title-wrapper">
+                      <h3 class="business-name">{{ business.business_name }}</h3>
+                      <p class="business-category">{{ business.business_type | titlecase }} • {{ business.category?.name }}</p>
+                    </div>
+                  </div>
+                  <div class="card-actions">
+                    <ion-button fill="clear" size="small" class="action-btn edit-btn" (click)="editBusiness($event, business)">
+                      <ion-icon name="create-outline"></ion-icon>
+                    </ion-button>
+               <ion-button fill="clear" size="small" class="action-btn delete-btn" (click)="deleteBusiness($event, business)">
+  <ion-icon name="trash-outline"></ion-icon>
+</ion-button>
+
+                  </div>
+                </div>
+
+                <ion-card-content class="business-card-content">
+                  <!-- Description -->
+                  <div class="description-section">
+                    <p class="business-description">
+                      {{ business.description || 'No description available' }}
+                    </p>
+                  </div>
+                  
+                  <!-- Business Stats -->
+                  <div class="business-stats">
+                    <div class="stat-item">
+                      <div class="stat-icon-wrapper products">
+                        <ion-icon name="bag-outline" class="stat-icon"></ion-icon>
+                      </div>
+                      <div class="stat-info">
+                        <div class="stat-number">{{ getTotalProducts(business) }}</div>
+                        <div class="stat-label">Products</div>
+                      </div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-icon-wrapper services">
+                        <ion-icon name="construct-outline" class="stat-icon"></ion-icon>
+                      </div>
+                      <div class="stat-info">
+                        <div class="stat-number">{{ getTotalServices(business) }}</div>
+                        <div class="stat-label">Services</div>
+                      </div>
+                    </div>
+                    <div class="stat-item">
+                      <div class="stat-icon-wrapper revenue">
+                        <ion-icon name="cash-outline" class="stat-icon"></ion-icon>
+                      </div>
+                      <div class="stat-info">
+                        <div class="stat-number">{{ formatPrice(getTotalRevenue(business).toString()) }}</div>
+                        <div class="stat-label">Revenue</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contact Info -->
+                  <div class="contact-section">
+                    <div class="contact-item">
+                      <ion-icon name="mail-outline" class="contact-icon"></ion-icon>
+                      <span class="contact-text">{{ business.contact_email }}</span>
+                    </div>
+                    <div class="contact-item">
+                      <ion-icon name="call-outline" class="contact-icon"></ion-icon>
+                      <span class="contact-text">{{ business.contact_phone }}</span>
+                    </div>
+                    <div *ngIf="business.website" class="contact-item">
+                      <ion-icon name="globe-outline" class="contact-icon"></ion-icon>
+                      <span class="contact-text">{{ business.website }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Status Section -->
+                  <div class="status-section">
+                    <div class="status-info">
+                     
+                      <div class="date-info">
+                        <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+                        <span class="date-text">Created {{ formatDate(business.created_at) }}</span>
+                      </div>
+
+                       <div class="status-badges">
+                        <ion-badge [color]="business.status === 'active' ? 'success' : 'warning'" class="status-badge">
+                          <ion-icon name="circle" class="badge-dot"></ion-icon>
+                          {{ business.status | titlecase }}
+                        </ion-badge>
+                        <ion-badge [color]="getVerificationStatusColor(business.verification_status)" class="verification-badge">
+                          <ion-icon [name]="getVerificationStatusIcon(business.verification_status)" class="badge-icon"></ion-icon>
+                          {{ business.verification_status | titlecase }}
+                        </ion-badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- View Details Button -->
+                  <div class="action-section">
+                    <ion-button expand="block" fill="solid" size="small" class="details-btn" (click)="viewBusinessDetails(business)">
+                      View Full Details
+                      <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+                    </ion-button>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+  </div>
+</ion-content>

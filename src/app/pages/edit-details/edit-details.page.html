@@ -1,0 +1,48 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Edit details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <form class="form-container">
+    <!-- Business Type -->
+    <ion-item lines="none">
+      <ion-label position="stacked">Business Type</ion-label>
+      <select class="select1">
+        <option value="1">Option 1</option>
+        <option value="2">Option 2</option>
+        <option value="3">Option 3</option>
+        <option value="4">Option 4</option>
+      </select>
+    </ion-item>
+
+    <!-- Amount -->
+    <ion-item lines="none">
+      <ion-label position="stacked">Amount (Final Price)</ion-label>
+      <input type="number" placeholder="Enter amount">
+    </ion-item>
+
+    <!-- Duration -->
+    <ion-item lines="none">
+      <ion-label position="stacked">Duration</ion-label>
+      <input type="text" placeholder="Enter duration">
+    </ion-item>
+
+    <!-- MRP -->
+    <ion-item lines="none">
+      <ion-label position="stacked">MRP</ion-label>
+      <input type="number" placeholder="Enter MRP">
+    </ion-item>
+
+    <!-- Submit Button -->
+    <div class="submit-container">
+      <ion-button fill="clear" class="submit-btn text-white bg-danger">Submit</ion-button>
+    </div>
+  </form>
+
+</ion-content>

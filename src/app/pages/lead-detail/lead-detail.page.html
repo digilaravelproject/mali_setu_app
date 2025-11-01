@@ -1,0 +1,103 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lead Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lead-detail-content">
+  <div class="container-safe">
+
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner></ion-spinner>
+      <p>Loading lead details...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error && !loading" class="error-container">
+      <ion-card color="danger">
+        <ion-card-content>
+          <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+          <p>{{ error }}</p>
+          <ion-button expand="block" (click)="loadLeadData()">
+            <ion-icon name="refresh-outline" slot="start"></ion-icon>
+            Try Again
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Lead Content -->
+    <div *ngIf="!loading && !error && lead" class="lead-content">
+
+      <!-- Leads Count + Share -->
+      <div class="leads-header">
+        <h6 class="all-leads">All Leads : {{ allLeadsCount }}</h6>
+        <a class="share-lead" (click)="shareLead()">
+          <ion-icon name="share-outline"></ion-icon>
+          Share Lead
+        </a>
+      </div>
+
+      <!-- Lead Info Card -->
+      <div class="lead-card">
+        <div class="lead-row">
+          <div class="lead-col">
+            <label class="label">Name</label>
+            <p class="value">{{ lead.visitor_name }}</p>
+          </div>
+          <div class="lead-col align-end">
+            <label class="label">Time</label>
+            <p class="value">{{ formatDate(lead.created_at) }}</p>
+          </div>
+        </div>
+
+        <div class="lead-row">
+          <div class="lead-col">
+            <label class="label">Contact Number</label>
+            <p class="value">{{ lead.visitor_phone || 'Not provided' }}</p>
+          </div>
+          <div class="lead-col align-end">
+            <label class="label">Email ID</label>
+            <p class="value">{{ lead.visitor_email || 'Not provided' }}</p>
+          </div>
+        </div>
+
+        <div class="lead-row">
+          <div class="lead-col">
+            <label class="label">Location</label>
+            <p class="value">{{ lead.visitor_location }}</p>
+          </div>
+          <div class="lead-col align-end">
+            <label class="label">Status</label>
+            <p class="value">{{ lead.status | titlecase }}</p>
+          </div>
+        </div>
+
+        <div class="lead-row full-width">
+          <div class="lead-col">
+            <label class="label">Message</label>
+            <p class="value message-text">{{ lead.message }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <ion-button expand="block" fill="outline" class="action-btn email-btn" (click)="emailLead()" [disabled]="!lead.visitor_email">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          Email this lead
+        </ion-button>
+        <ion-button expand="block" class="action-btn call-btn" (click)="callLead()" [disabled]="!lead.visitor_phone">
+          <ion-icon name="call-outline" slot="start"></ion-icon>
+          Call this lead
+        </ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/business"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Leads</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="leads-content">
+  <div class="container-safe">
+    <!-- Search -->
+    <div class="search-container">
+      <ion-input 
+        type="search" 
+        placeholder="Search by Name/Phone Number" 
+        class="searchbar"
+        [clearInput]="true">
+      </ion-input>
+    </div>
+
+    <!-- Leads list -->
+    <div class="leads-list">
+      <div *ngFor="let lead of leads; let i = index" class="lead-card d-flex justify-content-between align-items-start">
+        <div class="lead-left">
+          <h6 class="lead-name">{{ lead.name }}</h6>
+          <p class="lead-location">{{ lead.location }}</p>
+          <small class="lead-date">{{ lead.date }}</small>
+        </div>
+
+        <!-- Action Tag -->
+        <div class="lead-right">
+          <ion-chip class="see-tag" (click)="onSeeDetail(lead)">
+            <ion-label>See detail</ion-label>
+          </ion-chip>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

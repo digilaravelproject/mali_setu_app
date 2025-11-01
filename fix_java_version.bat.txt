@@ -1,0 +1,28 @@
+@echo off
+echo Fixing Java Home and Building APK...
+
+REM Set correct Java Home
+set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.16.8-hotspot
+set PATH=%JAVA_HOME%\bin;%PATH%
+
+REM Verify Java
+echo Checking Java installation...
+java -version
+javac -version
+
+REM Remove invalid Java home from gradle.properties
+echo Fixing gradle.properties...
+powershell -Command "(Get-Content 'gradle.properties') -replace 'org.gradle.java.home=.*', '' | Set-Content 'gradle.properties'"
+
+REM Fix capacitor-app plugin circular dependency
+echo Fixing capacitor-app plugin...
+powershell -Command "(Get-Content '../node_modules/@capacitor/app/android/build.gradle') -replace 'implementation \"com.google.android.material:material:\\$materialVersion\"', '// implementation \"com.google.android.material:material:\\$materialVersion\"' | Set-Content '../node_modules/@capacitor/app/android/build.gradle'"
+powershell -Command "(Get-Content '../node_modules/@capacitor/app/android/build.gradle') -replace 'implementation \"androidx.constraintlayout:constraintlayout:2.1.4\"', '// implementation \"androidx.constraintlayout:constraintlayout:2.1.4\"' | Set-Content '../node_modules/@capacitor/app/android/build.gradle'"
+
+REM Build APK
+echo Building APK...
+gradlew clean
+gradlew assembleDebug
+
+echo If build successful, APK location: app\build\outputs\apk\debug\app-debug.apk
+pause

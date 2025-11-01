@@ -1,0 +1,283 @@
+/* Global styles */
+* {
+  font-family: 'Urbanist', sans-serif;
+  box-sizing: border-box;
+}
+
+:host {
+  ion-header.custom-header {
+    ion-toolbar {
+      --border-width: 0 !important;
+      --background: #fff;
+      
+      ion-title {
+        font-weight: 600;
+        font-size: clamp(18px, 4vw, 20px);
+        text-align: center;
+        margin-right: 70px;
+        color: #000;
+      }
+      
+      ion-back-button {
+        --color: #000;
+      }
+    }
+  }
+  
+  ion-content.leads-content {
+    --padding-top: env(safe-area-inset-top);
+    --padding-bottom: env(safe-area-inset-bottom);
+    --padding-start: max(env(safe-area-inset-left), 16px);
+    --padding-end: max(env(safe-area-inset-right), 16px);
+    --background: #ffffff;
+    
+    .container-safe {
+      padding: clamp(12px, 4vw, 18px);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .search-container {
+      margin-bottom: clamp(12px, 3vw, 16px);
+      
+      .searchbar {
+        border: 1px solid #95A1ACCC;
+        background: #f8f8f8;
+        border-radius: 20px;
+        padding: 0 16px;
+        min-height: 50px;
+        font-size: clamp(14px, 4vw, 16px);
+        --color: #333;
+        
+        &::part(native) {
+          --background: transparent;
+        }
+      }
+    }
+
+    /* Leads list container */
+    .leads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Each lead 'card' */
+    .lead-card {
+      background: #fdeeee;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 12px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    /* Left block (text) */
+    .lead-left {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .lead-name {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .lead-location {
+      margin: 0;
+      font-size: 13px;
+      color: #888;
+      line-height: 1.2;
+    }
+
+    .lead-date {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    /* Right block (tag) */
+    .lead-right {
+      margin-left: 12px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    /* Style the chip to look like a tag */
+    .see-tag {
+      --background: transparent;
+      --border-radius: 8px;
+      --padding-start: 8px;
+      --padding-end: 8px;
+      border: none;
+      cursor: pointer;
+      height: auto;
+      
+      ion-label {
+        color: #e53935;
+        font-weight: 600;
+        font-size: 13px;
+      }
+    }
+
+    /* small hover / active */
+    .lead-card:active { 
+      transform: translateY(0.5px); 
+    }
+  }
+}
+
+/* Dark mode styles */
+body.dark {
+  :host {
+    ion-header.custom-header {
+      ion-toolbar {
+        --background: #fff;
+        
+        ion-title {
+          color: #000;
+        }
+        
+        ion-back-button {
+          --color: #000;
+        }
+      }
+    }
+    
+    ion-content.leads-content {
+      --background: #fff;
+      
+      .search-container .searchbar {
+        background: #f8f8f8;
+        border: 1px solid #95A1ACCC;
+        --color: #333;
+        
+        &::part(native) {
+          --background: transparent;
+        }
+      }
+      
+      .lead-card {
+        background: #fdeeee;
+        border: 1px solid #eee;
+      }
+      
+      .lead-name {
+        color: #000;
+      }
+      
+      .lead-location {
+        color: #888;
+      }
+      
+      .lead-date {
+        color: #aaa;
+      }
+      
+      .see-tag ion-label {
+        color: #e53935;
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 360px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 10px; 
+  }
+  
+  .lead-name { 
+    font-size: 14px; 
+  }
+  
+  .see-tag ion-label { 
+    font-size: 12px; 
+  }
+}
+
+@media (min-width: 361px) and (max-width: 400px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 12px; 
+  }
+}
+
+@media (min-width: 401px) and (max-width: 450px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 14px; 
+  }
+}
+
+/* mid-size phones */
+@media (min-width: 451px) and (max-width: 600px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 16px; 
+  }
+}
+
+/* tablets */
+@media (min-width: 768px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 20px; 
+    max-width: 720px; 
+  }
+}
+
+/* larger screens */
+@media (min-width: 1024px) {
+  :host ion-content.leads-content .container-safe { 
+    padding: 24px; 
+    max-width: 900px; 
+  }
+}
+
+/* device-specific tweaks */
+@media (width: 375px) and (height: 667px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 14px; 
+  } 
+}
+
+@media (width: 414px) and (height: 896px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 16px; 
+  } 
+}
+
+@media (width: 390px) and (height: 844px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 15px; 
+  } 
+}
+
+@media (width: 430px) and (height: 932px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 16px; 
+  } 
+}
+
+@media (width: 412px) and (height: 915px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 16px; 
+  } 
+}
+
+@media (width: 360px) and (height: 740px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 12px; 
+  } 
+}
+
+@media (width: 540px) and (height: 720px) { 
+  :host ion-content.leads-content .container-safe { 
+    padding: 16px; 
+  } 
+}
+
+/* helper classes */
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.align-items-start { align-items: flex-start; }

@@ -1,0 +1,447 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-btn">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="!isEditMode" (click)="enableEditMode()" class="edit-header-btn">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="isEditMode" (click)="onSubmit()" [disabled]="isLoading || !isFormValid()" class="save-header-btn">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-screen">
+  <!-- Loading State -->
+  <div *ngIf="isLoading && !profileData" class="loading-container">
+    <div class="loading-spinner">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    <p>Loading your profile...</p>
+  </div>
+
+  <!-- Profile Content -->
+  <div *ngIf="!isLoading && profileData" class="container">
+    <!-- Profile Header - Centered -->
+    <div class="profile-header">
+      <div class="avatar-section-centered">
+        <div class="avatar-container-centered">
+          <div class="avatar-wrapper-centered">
+            <img *ngIf="imagePreview || profileData.profile_image" 
+                 [src]="imagePreview || profileData.profile_image" 
+                 alt="Profile" 
+                 class="profile-avatar-centered">
+            <div *ngIf="!imagePreview && !profileData.profile_image" 
+                 class="profile-avatar-placeholder-centered">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+            <ion-button *ngIf="isEditMode" fill="clear" class="edit-avatar-btn-centered" (click)="triggerFileInput()">
+              <ion-icon name="camera-outline"></ion-icon>
+            </ion-button>
+            <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none">
+          </div>
+        </div>
+        <div class="profile-info-centered">
+          <h2 class="profile-name-centered">{{ profileData.name || 'User Name' }}</h2>
+          <p class="profile-email-centered">{{ profileData.email || 'user@example.com' }}</p>
+          <p class="profile-phone-centered" *ngIf="profileData.phone">{{ profileData.phone }}</p>
+        </div>
+      </div>
+      
+      <!-- Edit Profile Button -->
+      <div *ngIf="!isEditMode" class="edit-profile-section-centered">
+        <ion-button expand="block" class="edit-profile-btn" (click)="enableEditMode()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Edit Profile
+        </ion-button>
+      </div>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <div class="form-container">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3 class="section-title">Personal Information</h3>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <ion-input 
+              type="text" 
+              formControlName="name"
+              placeholder="Enter your full name"
+              class="form-input"
+              [readonly]="!isEditMode"
+              [class.readonly]="!isEditMode"
+              [class.error]="profileForm.get('name')?.touched && profileForm.get('name')?.invalid">
+            </ion-input>
+            <div class="error-message" *ngIf="profileForm.get('name')?.touched && profileForm.get('name')?.errors?.['required']">
+              Name is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <ion-input 
+              type="email" 
+              formControlName="email"
+              placeholder="Enter your email address"
+              class="form-input"
+              [readonly]="!isEditMode"
+              [class.readonly]="!isEditMode"
+              [class.error]="profileForm.get('email')?.touched && profileForm.get('email')?.invalid">
+            </ion-input>
+            <div class="error-message" *ngIf="profileForm.get('email')?.touched && profileForm.get('email')?.errors?.['required']">
+              Email is required
+            </div>
+            <div class="error-message" *ngIf="profileForm.get('email')?.touched && profileForm.get('email')?.errors?.['email']">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group half-width">
+              <label class="form-label">Age</label>
+              <ion-input 
+                type="number" 
+                formControlName="age"
+                placeholder="Your age"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+
+            <div class="form-group half-width">
+              <label class="form-label">Phone Number</label>
+              <ion-input 
+                type="tel" 
+                formControlName="phone"
+                placeholder="Your phone number"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Occupation</label>
+            <ion-input 
+              type="text" 
+              formControlName="occupation"
+              placeholder="Your occupation"
+              class="form-input"
+              [readonly]="!isEditMode"
+              [class.readonly]="!isEditMode">
+            </ion-input>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Referral Code</label>
+            <ion-input 
+              type="text" 
+              formControlName="referral_code" 
+              placeholder="Your referral code"
+              class="form-input"
+              [readonly]="!isEditMode"
+              [class.readonly]="!isEditMode">
+            </ion-input>
+          </div>
+        </div>
+
+        <!-- Address Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <h3 class="section-title">Address Information</h3>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Street Address</label>
+            <ion-input 
+              type="text" 
+              formControlName="address"
+              placeholder="Enter your street address"
+              class="form-input"
+              [readonly]="!isEditMode"
+              [class.readonly]="!isEditMode">
+            </ion-input>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group half-width">
+              <label class="form-label">Nearby Location</label>
+              <ion-input 
+                type="text" 
+                formControlName="nearby_location"
+                placeholder="Nearby location"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+
+            <div class="form-group half-width">
+              <label class="form-label">Road Number</label>
+              <ion-input 
+                type="text" 
+                formControlName="road_number"
+                placeholder="Road number"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group half-width">
+              <label class="form-label">City</label>
+              <ion-input 
+                type="text" 
+                formControlName="city"
+                placeholder="Your city"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+
+            <div class="form-group half-width">
+              <label class="form-label">State</label>
+              <ion-input 
+                type="text" 
+                formControlName="state"
+                placeholder="Your state"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group half-width">
+              <label class="form-label">District</label>
+              <ion-input 
+                type="text" 
+                formControlName="district"
+                placeholder="Your district"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+
+            <div class="form-group half-width">
+              <label class="form-label">Pincode</label>
+              <ion-input 
+                type="text" 
+                formControlName="pincode"
+                placeholder="Pincode"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group half-width">
+              <label class="form-label">Sector</label>
+              <ion-input 
+                type="text" 
+                formControlName="sector"
+                placeholder="Your sector"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+
+            <div class="form-group half-width">
+              <label class="form-label">Destination</label>
+              <ion-input 
+                type="text" 
+                formControlName="destination"
+                placeholder="Your destination"
+                class="form-input"
+                [readonly]="!isEditMode"
+                [class.readonly]="!isEditMode">
+              </ion-input>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password Change Section -->
+      <!-- Password Change Section -->
+<!-- Password Change Section --><!-- Password Change Section --><!-- Password Change Section -->
+<div class="form-section">
+  <div class="section-header">
+    <div class="password-header" (click)="togglePasswordSection()">
+      <h3 class="section-title">
+        <ion-icon name="lock-closed-outline" class="section-icon"></ion-icon>
+        Change Password
+      </h3>
+      <ion-icon 
+        [name]="showPasswordSection ? 'chevron-up-outline' : 'chevron-down-outline'" 
+        class="password-toggle-icon">
+      </ion-icon>
+    </div>
+  </div>
+
+  <div *ngIf="showPasswordSection" class="password-content">
+    <div class="password-info">
+      <p class="password-description">
+        Update your password to keep your account secure. Your new password must be at least <strong>8 characters</strong> long.
+      </p>
+    </div>
+
+    <!-- Current Password Field -->
+    <div class="form-group">
+      <label class="form-label">Current Password <span class="required">*</span></label>
+      <div class="password-input-container">
+        <ion-input 
+          [type]="getCurrentPasswordType()"
+          formControlName="current_password"
+          placeholder="Enter your current password"
+          class="form-input"
+          [class.error]="profileForm.get('current_password')?.touched && profileForm.get('current_password')?.invalid"
+          [class.incorrect]="profileForm.get('current_password')?.errors?.['incorrect']"
+          [clearInput]="true"
+          (ionInput)="resetPasswordErrors()">
+        </ion-input>
+        <ion-icon 
+          [name]="getCurrentPasswordIcon()"
+          class="password-toggle-eye"
+          (click)="toggleCurrentPasswordVisibility()">
+        </ion-icon>
+      </div>
+      <div class="error-message" *ngIf="profileForm.get('current_password')?.touched && profileForm.get('current_password')?.errors?.['required']">
+        • Current password is required
+      </div>
+      <div class="error-message incorrect" *ngIf="profileForm.get('current_password')?.errors?.['incorrect']">
+        • The current password is incorrect
+      </div>
+    </div>
+
+    <!-- New Password Field -->
+    <div class="form-group">
+      <label class="form-label">New Password <span class="required">*</span></label>
+      <div class="password-input-container">
+        <ion-input 
+          [type]="getNewPasswordType()"
+          formControlName="password"
+          placeholder="Enter new password (min. 8 characters)"
+          class="form-input"
+          [class.error]="profileForm.get('password')?.touched && profileForm.get('password')?.invalid"
+          [clearInput]="true"
+          (ionInput)="resetPasswordErrors()">
+        </ion-input>
+        <ion-icon 
+          [name]="getNewPasswordIcon()"
+          class="password-toggle-eye"
+          (click)="toggleNewPasswordVisibility()">
+        </ion-icon>
+      </div>
+      <div class="error-message" *ngIf="profileForm.get('password')?.touched && profileForm.get('password')?.errors?.['required']">
+        • New password is required
+      </div>
+      <div class="error-message" *ngIf="profileForm.get('password')?.touched && profileForm.get('password')?.errors?.['minlength']">
+        • Password must be at least 8 characters
+      </div>
+    </div>
+
+    <!-- Confirm Password Field -->
+    <div class="form-group">
+      <label class="form-label">Confirm New Password <span class="required">*</span></label>
+      <div class="password-input-container">
+        <ion-input 
+          [type]="getConfirmPasswordType()"
+          formControlName="password_confirmation"
+          placeholder="Confirm your new password"
+          class="form-input"
+          [class.error]="profileForm.get('password_confirmation')?.touched && profileForm.get('password_confirmation')?.invalid"
+          [clearInput]="true"
+          (ionInput)="resetPasswordErrors()">
+        </ion-input>
+        <ion-icon 
+          [name]="getConfirmPasswordIcon()"
+          class="password-toggle-eye"
+          (click)="toggleConfirmPasswordVisibility()">
+        </ion-icon>
+      </div>
+      <div class="error-message" *ngIf="profileForm.get('password_confirmation')?.touched && profileForm.get('password_confirmation')?.errors?.['required']">
+        • Please confirm your new password
+      </div>
+      <div class="error-message" *ngIf="profileForm.hasError('passwordMismatch') && profileForm.get('password_confirmation')?.touched">
+        • Passwords do not match
+      </div>
+    </div>
+
+    <!-- Password Change Button - Always visible when password section is open -->
+    <div class="password-actions">
+      <ion-button 
+        expand="block" 
+        class="change-password-btn" 
+        (click)="onPasswordChange()" 
+        [disabled]="isChangingPassword || !isPasswordFormValid()">
+        <ion-spinner *ngIf="isChangingPassword" name="crescent" class="btn-spinner"></ion-spinner>
+        <span *ngIf="!isChangingPassword">Change Password</span>
+      </ion-button>
+    </div>
+  </div>
+</div>
+
+
+
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div *ngIf="isEditMode" class="button-container">
+        <ion-button expand="block" class="cancel-btn" fill="outline" (click)="cancelEditMode()" [disabled]="isLoading">
+          Cancel
+        </ion-button>
+        <ion-button expand="block" class="save-btn" type="submit" [disabled]="isLoading || !isFormValid()">
+          <ion-spinner *ngIf="isLoading" name="crescent" class="btn-spinner"></ion-spinner>
+          <span *ngIf="!isLoading">Update Profile</span>
+        </ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Error States -->
+  <div *ngIf="!isLoading && !profileData && !networkError" class="error-container">
+    <div class="error-icon">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+    </div>
+    <h3>Unable to Load Profile</h3>
+    <p>We couldn't load your profile data at this time.</p>
+    <div class="error-actions">
+      <ion-button (click)="loadProfileData()" class="retry-btn">
+        Try Again
+      </ion-button>
+    </div>
+  </div>
+
+  <div *ngIf="networkError" class="error-container">
+    <div class="error-icon">
+      <ion-icon name="wifi-outline"></ion-icon>
+    </div>
+    <h3>Connection Issue</h3>
+    <p>Please check your internet connection</p>
+    <div class="error-actions">
+      <ion-button (click)="loadProfileData()" class="retry-btn">
+        Retry
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

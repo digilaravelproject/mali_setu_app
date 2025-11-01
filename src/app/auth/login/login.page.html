@@ -1,0 +1,697 @@
+<!-- Clean CSS for logo and social buttons without dark mode -->
+<style>
+/* Logo Styles */
+.login-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto clamp(15px, 4vw, 25px);
+  padding: 0 16px;
+}
+
+.logo-image {
+  width: clamp(100px, 32vw, 150px);
+  height:  clamp(100px, 32vw, 150px);
+  object-fit: contain;
+  border-radius: 50%;
+
+}
+
+/* Social Login Buttons Row */
+.social-login-section {
+  margin: clamp(20px, 5vw, 30px) 0;
+}
+
+.social-buttons-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 4vw, 20px);
+  padding: 0 16px;
+}
+
+.social-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: #ffffff;
+  --background-hover: #f8f9fa;
+  --background-activated: #e9ecef;
+  width: clamp(80px, 22vw, 120px);
+  height: clamp(80px, 22vw, 120px);
+  object-fit: contain;
+  border-radius: 50%;
+  margin: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.social-button:active {
+  transform: translateY(0);
+}
+
+/* Social Icons as Images */
+.social-icon-img {
+  width: clamp(30px, 7vw, 30px);
+  height:clamp(30px, 7vw, 30px);
+  object-fit: contain;
+}
+
+
+/* Enhanced Input Fields */
+.input-field {
+  border: 1.5px solid #2c2c2e !important;
+  background: #ffffff !important;
+  border-radius: 20px;
+  padding: 0 16px;
+  margin-bottom: clamp(12px, 3vw, 16px);
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus-within {
+  border-color: #C62D86 !important;
+  box-shadow: 0 0 0 2px rgba(198, 45, 134, 0.1) !important;
+}
+
+.input-field ion-input {
+  --padding-start: 0;
+  --padding-end: 0;
+  --color: #333;
+  font-size: clamp(14px, 4vw, 16px);
+  width: 100%;
+}
+
+.input-field ion-input::part(native) {
+  --background: transparent;
+}
+
+/* Responsive Adjustments for All Screen Sizes */
+
+/* iPhone SE (375x667) */
+@media (max-width: 380px) and (max-height: 670px) {
+  .login-logo {
+    margin: 0 auto 12px;
+  }
+  
+  .logo-image {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .social-buttons-row {
+    gap: 10px;
+  }
+  
+  .social-button {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .social-icon-img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .facebook-icon {
+    font-size: 20px;
+  }
+  
+  .input-field {
+    min-height: 45px;
+    margin-bottom: 10px;
+  }
+}
+
+/* iPhone 12/13/14 (390x844) */
+@media (min-width: 381px) and (max-width: 400px) and (max-height: 850px) {
+  .login-logo {
+    margin: 0 auto 18px;
+  }
+  
+  .logo-image {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .social-button {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .social-icon-img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* iPhone 12/13/14 Pro Max (430x932) */
+@media (min-width: 429px) and (max-width: 440px) and (min-height: 930px) {
+  .login-logo {
+    margin: 0 auto 22px;
+  }
+  
+  .logo-image {
+    width: 95px;
+    height: 95px;
+  }
+  
+  .social-button {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .social-icon-img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Samsung Galaxy S8+ (360x740) */
+@media (max-width: 370px) and (max-height: 750px) {
+  .login-logo {
+    margin: 0 auto 10px;
+  }
+  
+  .logo-image {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .social-buttons-row {
+    gap: 8px;
+  }
+  
+  .social-button {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .social-icon-img {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .facebook-icon {
+    font-size: 18px;
+  }
+}
+
+/* Google Pixel (412x915) */
+@media (min-width: 410px) and (max-width: 420px) and (min-height: 910px) {
+  .login-logo {
+    margin: 0 auto 20px;
+  }
+  
+  .logo-image {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .social-button {
+    width: 58px;
+    height: 58px;
+  }
+  
+  .social-icon-img {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* Tablets (768x1024) */
+@media (min-width: 768px) and (max-height: 1024px) {
+  .login-logo {
+    margin: 0 auto 30px;
+  }
+  
+  .logo-image {
+    width: 130px;
+    height: 130px;
+  }
+  
+  .social-buttons-row {
+    gap: 25px;
+  }
+  
+  .social-button {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .social-icon-img {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .facebook-icon {
+    font-size: 28px;
+  }
+  
+  .input-field {
+    min-height: 60px;
+    margin-bottom: 20px;
+    border-radius: 25px;
+  }
+}
+
+/* Larger Tablets (820x1180) */
+@media (min-width: 820px) and (max-height: 1180px) {
+  .login-logo {
+    margin: 0 auto 35px;
+  }
+  
+  .logo-image {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .social-button {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .social-icon-img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* iPad Pro (1024x1366) */
+@media (min-width: 1024px) and (max-height: 1366px) {
+  .login-logo {
+    margin: 0 auto 40px;
+  }
+  
+  .logo-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .social-buttons-row {
+    gap: 30px;
+  }
+  
+  .social-button {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .social-icon-img {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .facebook-icon {
+    font-size: 32px;
+  }
+}
+
+/* Additional Screen Sizes */
+
+/* 412x912 */
+@media (width: 412px) and (height: 912px) {
+  .login-logo {
+    margin: 0 auto 25px;
+  }
+  
+  .logo-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .social-button {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .social-icon-img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* 1024x600 */
+@media (width: 1024px) and (height: 600px) {
+  .login-logo {
+    margin: 0 auto 20px;
+  }
+  
+  .logo-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .social-button {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .social-icon-img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* 912x1368 */
+@media (width: 912px) and (height: 1368px) {
+  .login-logo {
+    margin: 0 auto 45px;
+  }
+  
+  .logo-image {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .social-button {
+    width: 95px;
+    height: 95px;
+  }
+  
+  .social-icon-img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* 540x720 */
+@media (width: 540px) and (height: 720px) {
+  .login-logo {
+    margin: 0 auto 20px;
+  }
+  
+  .logo-image {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .social-button {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .social-icon-img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* 344x882 */
+@media (width: 344px) and (height: 882px) {
+  .login-logo {
+    margin: 0 auto 15px;
+  }
+  
+  .logo-image {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .social-buttons-row {
+    gap: 10px;
+  }
+  
+  .social-button {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .social-icon-img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* 883x1283 */
+@media (width: 883px) and (height: 1283px) {
+  .login-logo {
+    margin: 0 auto 35px;
+  }
+  
+  .logo-image {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .social-button {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .social-icon-img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Landscape Orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-logo {
+    margin: 0 auto 10px;
+  }
+  
+  .logo-image {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .social-buttons-row {
+    gap: 8px;
+  }
+  
+  .social-button {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .social-icon-img {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .facebook-icon {
+    font-size: 16px;
+  }
+}
+
+/* Ultra-wide phones */
+@media (max-width: 767px) and (min-aspect-ratio: 2/1) {
+  .social-buttons-row {
+    gap: 15px;
+  }
+  
+  .social-button {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .social-icon-img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Enhanced focus states for accessibility */
+.social-button:focus {
+  outline: 2px solid #C62D86;
+  outline-offset: 2px;
+}
+
+.input-field:focus-within {
+  outline: none;
+}
+
+/* Smooth animations */
+.logo-image,
+.social-button,
+.social-icon-img,
+.input-field {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure proper touch targets */
+.social-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Enhanced hover effects for desktop */
+@media (hover: hover) and (pointer: fine) {
+  .social-button:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+/* Image fallback styling */
+.social-icon-img {
+  filter: brightness(1);
+  transition: filter 0.3s ease;
+}
+
+.social-button:hover .social-icon-img {
+  filter: brightness(1.1);
+}
+</style>
+
+<!-- Updated HTML with logo and social buttons -->
+<ion-loading
+  [isOpen]="isLoading"
+  message="Logging in..."
+  spinner="crescent"
+  cssClass="login-loader">
+</ion-loading>
+
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-screen" fullscreen>
+  <!-- Logo Section -->
+  <div class="login-logo">
+    <img src="assets/flash-screen.png" alt="App Logo" class="logo-image" 
+         onerror="this.src='assets/icon/flash-screen.png'; this.onerror='';">
+  </div>
+
+  <div class="welcome-section">
+    <h2>Welcome Back</h2>
+    <p>Sign in to continue</p>
+  </div>
+
+  <div class="container">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="input-field">
+        <ion-input 
+          type="email" 
+          placeholder="Email" 
+          formControlName="email"
+          [class.invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+        </ion-input>
+      </div>
+      
+      <div class="validation-error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']">
+        Email is required
+      </div>
+      <div class="validation-error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']">
+        Please enter a valid email address
+      </div>
+<div class="input-field password-container">
+  <ion-input 
+    type="{{ showPassword ? 'text' : 'password' }}" 
+    placeholder="Password" 
+    formControlName="password"
+    [class.invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+  </ion-input>
+  <ion-button 
+    fill="clear" 
+    class="password-toggle" 
+    (click)="togglePasswordVisibility()"
+    type="button">
+    <ion-icon 
+      [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" 
+      class="password-toggle-icon">
+    </ion-icon>
+  </ion-button>
+</div>
+      
+      <div class="validation-error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']">
+        Password is required
+      </div>
+      <div class="validation-error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']">
+        Password must be at least 6 characters
+      </div>
+
+      <div class="forgot-password">
+        <a (click)="forgotPassword()">Forgot your password?</a>
+      </div>
+
+      <ion-button expand="block" class="login-btn" type="submit" [disabled]="isLoading">
+        <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+        <span *ngIf="!isLoading">LOG IN</span>
+      </ion-button>
+    </form>
+
+    <div class="divider">
+      <span></span><p>or</p><span></span>
+    </div>
+
+    <!-- Social Login Buttons Row with Image Icons -->
+    <div class="social-login-section">
+      <div class="social-buttons-row">
+        <!-- Google Login with Image -->
+        <ion-button fill="clear" class="social-button" (click)="loginWithGoogle()">
+          <img src="assets/icon/google.png" alt="Google" class="social-icon-img"
+               onerror="this.src='assets/icon/google.png'; this.onerror='';">
+        </ion-button>
+
+        <!-- Email Login with Image -->
+        <ion-button fill="clear" class="social-button" >
+          <img src="assets/icon/gmail.png" alt="Email" class="social-icon-img"
+               onerror="this.src='assets/icon/email.png'; this.onerror='';">
+        </ion-button>
+
+        <!-- Facebook Login with Icon (keeping as icon) -->
+    
+               <ion-button fill="clear" class="social-button" (click)="loginWithFacebook()">
+          <img src="assets/icon/fb.png" alt="Email" class="social-icon-img"
+               onerror="this.src='assets/icon/email.png'; this.onerror='';">
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="footer-text">
+      <p>Don't have an account? <a (click)="register()">Register</a></p>
+    </div>
+  </div>
+
+  
+
+<!-- <h1 routerLink="/donation-list" class="text-dark">donation list </h1> -->
+</ion-content>
+
+
+
+
+<!-- Success Popup Card -->
+<!-- Your existing login form content here -->
+
+<!-- Success Popup Card -->
+<div *ngIf="showSuccessPopup" class="success-popup-overlay">
+  <div class="success-popup-card">
+    <div class="success-icon">
+      <ion-icon name="checkmark-circle" class="success-checkmark"></ion-icon>
+    </div>
+    <h3 class="success-title">Login Successful!</h3>
+    <p class="success-message">Welcome back to your account</p>
+    <!-- <div class="success-progress-bar">
+      <div class="progress-fill"></div>
+    </div> -->
+  </div>
+</div>
+
+<!-- Alert -->
+<ion-alert
+  [isOpen]="showErrorAlert"
+  header="Login Failed"
+  [message]="errorMessage"
+  [buttons]="alertButtons"
+  (didDismiss)="onAlertDismiss()">
+</ion-alert>

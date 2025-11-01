@@ -1,0 +1,460 @@
+<ion-header class="custom-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleEditMode()" [disabled]="isLoading || !hasProfile">
+        <ion-icon [name]="isEditMode ? 'close' : 'create-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner></ion-spinner>
+    <p>Loading your profile...</p>
+  </div>
+
+  <!-- No Profile State -->
+  <div *ngIf="!isLoading && !hasProfile" class="no-profile-container">
+    <div class="no-profile-card">
+      <div class="profile-icon-container">
+        <ion-icon name="person-circle-outline" class="no-profile-icon"></ion-icon>
+      </div>
+      <h3>Create Your Matrimony Profile</h3>
+      <p>Start your journey to find your perfect match by creating a detailed profile</p>
+      
+      <div class="action-buttons">
+        <ion-button expand="block" fill="solid" (click)="toggleEditMode()" class="create-profile-btn">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          Create Profile
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div *ngIf="!isLoading && hasProfile && profileData" class="profile-container">
+    
+    <!-- Profile Header Section -->
+    <div class="profile-header-section">
+      <div class="profile-image-section">
+        <div class="profile-image-container">
+          <img [src]="profileImage" alt="Profile" class="profile-image" (error)="onImageError($event)">
+          <div class="profile-badge">
+            <ion-icon name="checkmark-circle" class="verified-icon"></ion-icon>
+            <!-- <span>Verified</span> -->
+          </div>
+        </div>
+        
+        <div class="profile-basic-info">
+          <div class="name-section">
+            <h1 class="profile-name">{{ profileData.user?.name || 'No Name' }}</h1>
+            <div class="profile-id">
+              <ion-icon name="finger-print-outline"></ion-icon>
+              ID: {{ profileData.id }}
+            </div>
+          </div>
+          
+          <div class="profile-details-grid">
+            <div class="detail-item">
+              <ion-icon name="calendar-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ profileData.age }} Years</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="briefcase-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ profileData.professional_details?.occupation || 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ profileData.location_details?.city || 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="school-outline" class="detail-icon"></ion-icon>
+              <span class="detail-text">{{ profileData.education_details?.highest_qualification || 'Not specified' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions" *ngIf="!isEditMode">
+      <ion-button fill="clear" class="action-btn" (click)="toggleEditMode()">
+        <ion-icon name="create-outline" class="action-icon"></ion-icon>
+        <span>Edit Profile</span>
+      </ion-button>
+  
+    </div>
+
+    <!-- Profile Details Form -->
+    <form [formGroup]="profileForm" *ngIf="isEditMode" class="edit-form">
+      
+      <!-- Personal Information -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="person-circle-outline" class="card-icon"></ion-icon>
+            Personal Information
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-grid">
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Full Name *</ion-label>
+              <ion-input formControlName="name" placeholder="Enter your full name" class="form-input"></ion-input>
+              <div *ngIf="profileForm.get('name')?.invalid && profileForm.get('name')?.touched" class="error-message">
+                Name is required
+              </div>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Age *</ion-label>
+              <ion-input type="number" formControlName="age" placeholder="Enter your age" class="form-input"></ion-input>
+              <div *ngIf="profileForm.get('age')?.invalid && profileForm.get('age')?.touched" class="error-message">
+                Valid age (18-100) is required
+              </div>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Height</ion-label>
+              <ion-input formControlName="height" placeholder="e.g., 5.8 ft" class="form-input"></ion-input>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Weight</ion-label>
+              <ion-input formControlName="weight" placeholder="e.g., 70 kg" class="form-input"></ion-input>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Complexion</ion-label>
+              <ion-select formControlName="complexion" placeholder="Select complexion" class="form-select">
+                <ion-select-option value="Fair">Fair</ion-select-option>
+                <ion-select-option value="Wheatish">Wheatish</ion-select-option>
+                <ion-select-option value="Dark">Dark</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Marital Status</ion-label>
+              <ion-select formControlName="marital_status" placeholder="Select marital status" class="form-select">
+                <ion-select-option value="Single">Single</ion-select-option>
+                <ion-select-option value="Divorced">Divorced</ion-select-option>
+                <ion-select-option value="Widowed">Widowed</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Professional Information -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="business-outline" class="card-icon"></ion-icon>
+            Professional Information
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-grid">
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Occupation</ion-label>
+              <ion-input formControlName="occupation" placeholder="e.g., Software Engineer" class="form-input"></ion-input>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Company Name</ion-label>
+              <ion-input formControlName="company_name" placeholder="e.g., TechNova Pvt Ltd" class="form-input"></ion-input>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Annual Income</ion-label>
+              <ion-input formControlName="annual_income" placeholder="e.g., 10 LPA" class="form-input"></ion-input>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Highest Qualification</ion-label>
+              <ion-input formControlName="highest_qualification" placeholder="e.g., B.Tech in Computer Science" class="form-input"></ion-input>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Location Information -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="location-outline" class="card-icon"></ion-icon>
+            Location Information
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-grid">
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">City</ion-label>
+              <ion-input formControlName="city" placeholder="e.g., Pune" class="form-input"></ion-input>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">State</ion-label>
+              <ion-input formControlName="state" placeholder="e.g., Maharashtra" class="form-input"></ion-input>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Country</ion-label>
+              <ion-input formControlName="country" placeholder="e.g., India" class="form-input"></ion-input>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Lifestyle Information -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="wine-outline" class="card-icon"></ion-icon>
+            Lifestyle
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-grid">
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Diet</ion-label>
+              <ion-select formControlName="diet" placeholder="Select diet" class="form-select">
+                <ion-select-option value="Vegetarian">Vegetarian</ion-select-option>
+                <ion-select-option value="Non-Vegetarian">Non-Vegetarian</ion-select-option>
+                <ion-select-option value="Eggetarian">Eggetarian</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Smoking</ion-label>
+              <ion-select formControlName="smoking" placeholder="Select smoking habit" class="form-select">
+                <ion-select-option value="No">No</ion-select-option>
+                <ion-select-option value="Yes">Yes</ion-select-option>
+                <ion-select-option value="Occasionally">Occasionally</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Drinking</ion-label>
+              <ion-select formControlName="drinking" placeholder="Select drinking habit" class="form-select">
+                <ion-select-option value="No">No</ion-select-option>
+                <ion-select-option value="Yes">Yes</ion-select-option>
+                <ion-select-option value="Occasionally">Occasionally</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Family Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="people-outline" class="card-icon"></ion-icon>
+            Family Details
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="form-grid">
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Father's Name</ion-label>
+              <ion-input formControlName="father_name" placeholder="Enter father's name" class="form-input"></ion-input>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Mother's Name</ion-label>
+              <ion-input formControlName="mother_name" placeholder="Enter mother's name" class="form-input"></ion-input>
+            </ion-item>
+
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Siblings</ion-label>
+              <ion-input type="number" formControlName="siblings" placeholder="Number of siblings" class="form-input"></ion-input>
+            </ion-item>
+            
+            <ion-item class="form-item">
+              <ion-label position="stacked" class="form-label">Family Type</ion-label>
+              <ion-select formControlName="family_type" placeholder="Select family type" class="form-select">
+                <ion-select-option value="Nuclear">Nuclear</ion-select-option>
+                <ion-select-option value="Joint">Joint</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <ion-button expand="block" fill="outline" (click)="toggleEditMode()" class="cancel-btn">
+          Cancel
+        </ion-button>
+        <ion-button 
+          expand="block" 
+          fill="solid" 
+          (click)="hasProfile ? updateProfile() : createProfile()" 
+          [disabled]="isUpdating || !profileForm.valid"
+          class="save-btn">
+          <ion-spinner *ngIf="isUpdating" class="button-spinner"></ion-spinner>
+          {{ isUpdating ? 'Saving...' : (hasProfile ? 'Update Profile' : 'Create Profile') }}
+        </ion-button>
+      </div>
+    </form>
+
+    <!-- View Mode - Profile Details -->
+    <div *ngIf="!isEditMode" class="view-mode">
+      
+      <!-- Personal Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="person-circle-outline" class="card-icon"></ion-icon>
+            Personal Details
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">Age</span>
+              <span class="detail-value">{{ profileData.age }} years</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Height</span>
+              <span class="detail-value">{{ profileData.height || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Weight</span>
+              <span class="detail-value">{{ profileData.weight || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Complexion</span>
+              <span class="detail-value">{{ profileData.complexion || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Marital Status</span>
+              <span class="detail-value">{{ profileData.personal_details?.marital_status || 'Not specified' }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Professional Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="business-outline" class="card-icon"></ion-icon>
+            Professional Details
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">Occupation</span>
+              <span class="detail-value">{{ profileData.professional_details?.occupation || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Company</span>
+              <span class="detail-value">{{ profileData.professional_details?.company_name || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Annual Income</span>
+              <span class="detail-value">{{ profileData.professional_details?.annual_income || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Education</span>
+              <span class="detail-value">{{ profileData.education_details?.highest_qualification || 'Not specified' }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Location Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="location-outline" class="card-icon"></ion-icon>
+            Location Details
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">City</span>
+              <span class="detail-value">{{ profileData.location_details?.city || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">State</span>
+              <span class="detail-value">{{ profileData.location_details?.state || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Country</span>
+              <span class="detail-value">{{ profileData.location_details?.country || 'Not specified' }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Lifestyle Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="wine-outline" class="card-icon"></ion-icon>
+            Lifestyle
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">Diet</span>
+              <span class="detail-value">{{ profileData.lifestyle_details?.diet || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Smoking</span>
+              <span class="detail-value">{{ profileData.lifestyle_details?.smoking || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Drinking</span>
+              <span class="detail-value">{{ profileData.lifestyle_details?.drinking || 'Not specified' }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Family Details -->
+      <ion-card class="info-card">
+        <ion-card-header class="card-header">
+          <ion-card-title class="card-title">
+            <ion-icon name="people-outline" class="card-icon"></ion-icon>
+            Family Details
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="card-content">
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">Father's Name</span>
+              <span class="detail-value">{{ profileData.family_details?.father_name || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Mother's Name</span>
+              <span class="detail-value">{{ profileData.family_details?.mother_name || 'Not specified' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Siblings</span>
+              <span class="detail-value">{{ profileData.family_details?.siblings || '0' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Family Type</span>
+              <span class="detail-value">{{ profileData.family_details?.family_type || 'Not specified' }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

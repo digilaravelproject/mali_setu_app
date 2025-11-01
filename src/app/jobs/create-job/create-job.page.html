@@ -1,0 +1,417 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+     <ion-buttons slot="start">
+      <ion-back-button
+          [defaultHref]="
+            businessData?.businessId
+              ? '/business-data/' + businessData?.businessId
+              : '/business-data'
+          "
+          text=""
+          icon="chevron-back"
+        ></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="page-title">Create Job Posting</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="resetForm()" class="reset-btn">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="create-job-content">
+  <!-- Success Popup -->
+  <div *ngIf="showSuccessPopup" class="success-popup-overlay">
+    <div class="success-popup-card">
+      <div class="success-icon">
+        <ion-icon name="checkmark-circle" class="success-checkmark"></ion-icon>
+      </div>
+      <h3 class="success-title">Job Created Successfully!</h3>
+      <p class="success-message">Your job posting is now live and visible to candidates</p>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <!-- Job Card -->
+    <div class="job-card">
+      <div class="card-header">
+        <div class="header-content">
+          <div class="title-section">
+            <ion-icon name="briefcase-outline" class="title-icon"></ion-icon>
+            <h2 class="card-title">Job Details</h2>
+          </div>
+          <p class="card-subtitle">Fill in the details to create your job posting</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <form [formGroup]="jobForm" novalidate class="job-form">
+          
+          <!-- Basic Information Section -->
+          <div class="form-section">
+            <h4 class="section-title">
+              <ion-icon name="information-circle-outline" class="section-icon"></ion-icon>
+              Basic Information
+            </h4>
+            
+            <!-- Title -->
+            <div class="form-field">
+              <label class="form-label required">Job Title</label>
+              <input 
+                type="text" 
+                formControlName="title" 
+                placeholder="e.g., Senior Laravel Developer" 
+                class="form-input" 
+                [class.invalid]="isFieldInvalid('title')"
+              />
+              <div class="error-message" *ngIf="isFieldInvalid('title')">
+                {{ getFieldError('title') }}
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-field">
+              <label class="form-label required">Job Description</label>
+              <textarea 
+                rows="6" 
+                formControlName="description" 
+                placeholder="Describe the role, responsibilities, and what makes this position exciting..." 
+                class="form-textarea"
+                [class.invalid]="isFieldInvalid('description')"
+              ></textarea>
+              <div class="error-message" *ngIf="isFieldInvalid('description')">
+                {{ getFieldError('description') }}
+              </div>
+            </div>
+
+            <!-- Requirements -->
+            <div class="form-field">
+              <label class="form-label required">Requirements</label>
+              <textarea 
+                rows="5" 
+                formControlName="requirements" 
+                placeholder="List the required skills, qualifications, and experience..." 
+                class="form-textarea"
+                [class.invalid]="isFieldInvalid('requirements')"
+              ></textarea>
+              <div class="error-message" *ngIf="isFieldInvalid('requirements')">
+                {{ getFieldError('requirements') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Job Details Section -->
+          <div class="form-section">
+            <h4 class="section-title">
+              <ion-icon name="settings-outline" class="section-icon"></ion-icon>
+              Job Details
+            </h4>
+            
+            <div class="form-row">
+              <!-- Salary Range -->
+              <div class="form-field">
+                <label class="form-label required">Salary Range</label>
+                <input 
+                  type="text" 
+                  formControlName="salary_range" 
+                  placeholder="₹50,000 - ₹80,000 per month" 
+                  class="form-input"
+                  [class.invalid]="isFieldInvalid('salary_range')"
+                />
+                <div class="error-message" *ngIf="isFieldInvalid('salary_range')">
+                  {{ getFieldError('salary_range') }}
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="form-field">
+                <label class="form-label required">Location</label>
+                <input 
+                  type="text" 
+                  formControlName="location" 
+                  placeholder="e.g., Pune, Maharashtra, India" 
+                  class="form-input"
+                  [class.invalid]="isFieldInvalid('location')"
+                />
+                <div class="error-message" *ngIf="isFieldInvalid('location')">
+                  {{ getFieldError('location') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- Job Type -->
+              <div class="form-field">
+                <label class="form-label required">Job Type</label>
+                <select 
+                  formControlName="job_type" 
+                  class="form-select"
+                  [class.invalid]="isFieldInvalid('job_type')"
+                >
+                  <option value="">Select Job Type</option>
+                  <option value="On-site">On-site</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+                <div class="error-message" *ngIf="isFieldInvalid('job_type')">
+                  {{ getFieldError('job_type') }}
+                </div>
+              </div>
+
+              <!-- Experience Level -->
+              <div class="form-field">
+                <label class="form-label required">Experience Level</label>
+                <select 
+                  formControlName="experience_level" 
+                  class="form-select"
+                  [class.invalid]="isFieldInvalid('experience_level')"
+                >
+                  <option value="">Select Experience</option>
+                  <option value="entry">Entry Level (0-2 years)</option>
+                  <option value="mid">Mid Level (2-5 years)</option>
+                  <option value="senior">Senior Level (5-8 years)</option>
+                  <option value="executive">Executive (8+ years)</option>
+                </select>
+                <div class="error-message" *ngIf="isFieldInvalid('experience_level')">
+                  {{ getFieldError('experience_level') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <!-- Employment Type -->
+              <div class="form-field">
+                <label class="form-label required">Employment Type</label>
+                <select 
+                  formControlName="employment_type" 
+                  class="form-select"
+                  [class.invalid]="isFieldInvalid('employment_type')"
+                >
+                  <option value="">Select Type</option>
+                  <option value="full-time">Full Time</option>
+                  <option value="part-time">Part Time</option>
+                  <option value="contract">Contract</option>
+                  <option value="internship">Internship</option>
+                  <option value="freelance">Freelance</option>
+                </select>
+                <div class="error-message" *ngIf="isFieldInvalid('employment_type')">
+                  {{ getFieldError('employment_type') }}
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="form-field">
+                <label class="form-label required">Category</label>
+                <select 
+                  formControlName="category" 
+                  class="form-select"
+                  [class.invalid]="isFieldInvalid('category')"
+                >
+                  <option value="">Select Category</option>
+                  <option value="Software Development">Software Development</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Mobile Development">Mobile Development</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Design & UX">Design & UX</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Finance & Accounting">Finance & Accounting</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Customer Service">Customer Service</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="error-message" *ngIf="isFieldInvalid('category')">
+                  {{ getFieldError('category') }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Section -->
+          <div class="form-section">
+            <h4 class="section-title">
+              <ion-icon name="build-outline" class="section-icon"></ion-icon>
+              Skills Required
+              <span class="skills-count">{{ skillsArray.length }}</span>
+            </h4>
+            
+            <div class="form-field">
+              <label class="form-label required">Add Skills</label>
+              <div class="input-with-button">
+                <input 
+                  type="text" 
+                  #skillInput
+                  placeholder="Enter a skill (e.g., PHP, Laravel)" 
+                  class="form-input"
+                  (keyup.enter)="addSkillFromInput(skillInput)"
+                />
+                <button 
+                  class="add-button" 
+                  type="button"
+                  (click)="addSkillFromInput(skillInput)"
+                >
+                  <ion-icon name="add-outline"></ion-icon>
+                  Add
+                </button>
+              </div>
+              
+              <!-- Skills Chips -->
+              <div class="chips-container" *ngIf="skillsArray.length > 0">
+                <div class="chips-list">
+                  <div *ngFor="let skill of skillsArray.controls; let i = index" class="skill-chip">
+                    <span class="chip-text">{{ skill.value }}</span>
+                    <button 
+                      type="button" 
+                      class="chip-remove"
+                      (click)="removeSkill(i)"
+                    >
+                      <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="error-message" *ngIf="isFieldInvalid('skills_required')">
+                {{ getFieldError('skills_required') }}
+              </div>
+            </div>
+
+            <!-- Quick Skills -->
+            <div class="quick-suggestions">
+              <label class="suggestion-label">Quick Add Skills:</label>
+              <div class="suggestion-buttons">
+                <button 
+                  *ngFor="let skill of commonSkills" 
+                  type="button"
+                  class="suggestion-btn"
+                  (click)="quickAddSkill(skill)"
+                >
+                  {{ skill }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits Section -->
+          <div class="form-section">
+            <h4 class="section-title">
+              <ion-icon name="gift-outline" class="section-icon"></ion-icon>
+              Benefits & Perks
+              <span class="skills-count">{{ benefitsArray.length }}</span>
+            </h4>
+            
+            <div class="form-field">
+              <label class="form-label required">Add Benefits</label>
+              <div class="input-with-button">
+                <input 
+                  type="text" 
+                  #benefitInput
+                  placeholder="Enter a benefit (e.g., Health insurance)" 
+                  class="form-input"
+                  (keyup.enter)="addBenefitFromInput(benefitInput)"
+                />
+                <button 
+                  class="add-button" 
+                  type="button"
+                  (click)="addBenefitFromInput(benefitInput)"
+                >
+                  <ion-icon name="add-outline"></ion-icon>
+                  Add
+                </button>
+              </div>
+              
+              <!-- Benefits Chips -->
+              <div class="chips-container" *ngIf="benefitsArray.length > 0">
+                <div class="chips-list">
+                  <div *ngFor="let benefit of benefitsArray.controls; let i = index" class="skill-chip">
+                    <span class="chip-text">{{ benefit.value }}</span>
+                    <button 
+                      type="button" 
+                      class="chip-remove"
+                      (click)="removeBenefit(i)"
+                    >
+                      <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="error-message" *ngIf="isFieldInvalid('benefits')">
+                {{ getFieldError('benefits') }}
+              </div>
+            </div>
+
+            <!-- Quick Benefits -->
+            <div class="quick-suggestions">
+              <label class="suggestion-label">Popular Benefits:</label>
+              <div class="suggestion-buttons">
+                <button 
+                  *ngFor="let benefit of commonBenefits" 
+                  type="button"
+                  class="suggestion-btn"
+                  (click)="quickAddBenefit(benefit)"
+                >
+                  {{ benefit }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deadline Section -->
+          <div class="form-section">
+            <h4 class="section-title">
+              <ion-icon name="calendar-outline" class="section-icon"></ion-icon>
+              Application Details
+            </h4>
+            
+            <div class="form-field">
+              <label class="form-label required">Application Deadline</label>
+              <input 
+                type="date" 
+                formControlName="application_deadline" 
+                [min]="getMinDate()" 
+                class="form-input"
+                [class.invalid]="isFieldInvalid('application_deadline')"
+              />
+              <div class="error-message" *ngIf="isFieldInvalid('application_deadline')">
+                {{ getFieldError('application_deadline') }}
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="bottom-actions">
+      <div class="action-buttons">
+        <button class="btn btn-primary submit-btn" (click)="onSubmit()" [disabled]="jobForm.invalid || isLoading">
+          <ion-icon name="rocket-outline" class="btn-icon"></ion-icon>
+          <span class="btn-text">{{ isLoading ? 'Creating...' : 'Post Job Now' }}</span>
+          <ion-spinner *ngIf="isLoading" class="btn-spinner"></ion-spinner>
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Add this section after the success popup in create-job.page.html -->
+<!-- Business Verification Alert -->
+<div *ngIf="showVerificationAlert" class="verification-alert">
+  <div class="alert-container">
+    <div class="alert-icon-container">
+      <ion-icon name="shield-checkmark-outline" class="alert-icon"></ion-icon>
+    </div>
+    <div class="alert-content">
+      <h4 class="alert-title">Business Verification Required</h4>
+      <p class="alert-message">Your business must be verified before you can post jobs. Complete verification to unlock job posting features.</p>
+      <ion-button expand="block" class="verify-btn" (click)="navigateToVerification()">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Start Verification
+      </ion-button>
+    </div>
+  </div>
+</div>

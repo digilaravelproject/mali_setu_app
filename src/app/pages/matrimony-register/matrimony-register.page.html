@@ -1,0 +1,710 @@
+<ion-header class="custom-header ion-no-border" [class.header-hidden]="isHeaderHidden">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/tabs/home">
+        <ion-icon class="text-dark" name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="centered-title">Registration</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="registration-content" (ionScroll)="onContentScroll($event)">
+  <div class="registration-container">
+    
+    <!-- Authentication Status Banner -->
+    <div *ngIf="!isUserAuthenticated" class="auth-warning">
+      <ion-icon name="warning-outline"></ion-icon>
+      <p>Please login to register your matrimony profile</p>
+      <ion-button expand="block" (click)="redirectToLogin()" color="primary">
+        Go to Login
+      </ion-button>
+    </div>
+
+    <div class="form-header">
+      <h2>Register your account</h2>
+      <p>Register account to continue</p>
+    </div>
+
+    <!-- Validation Summary -->
+    <div *ngIf="showValidationSummary && hasValidationErrors" class="validation-summary">
+      <div class="validation-header">
+        <ion-icon name="warning" class="warning-icon"></ion-icon>
+        <h3>Please fix the following errors:</h3>
+      </div>
+      <ul class="error-list">
+        <li *ngFor="let error of validationErrors" class="error-item">
+          <strong>{{error.field}}</strong>: {{error.message}}
+        </li>
+      </ul>
+      <ion-button expand="block" fill="outline" (click)="scrollToFirstError()" class="fix-errors-btn">
+        Go to First Error
+      </ion-button>
+    </div>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" [class.disabled-form]="!isUserAuthenticated" #registrationFormElement>  
+      <!-- Disabled overlay when not authenticated -->
+      <div *ngIf="!isUserAuthenticated" class="form-overlay"></div>
+
+      <!-- Name -->
+      <div class="form-section" #nameField>
+        <h3 class="section-title">Full Name <span class="required-star">*</span></h3>
+        <input type="text" formControlName="name" class="b-section" placeholder="Enter your full name" 
+               [class.error]="isFieldInvalid('name')" [disabled]="!isUserAuthenticated">
+        <div *ngIf="isFieldInvalid('name')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Name is required and must be at least 5 characters long
+        </div>
+      </div>
+
+      <!-- Annual Income -->
+      <div class="form-section" #annualIncomeField>
+        <h3 class="section-title">Annual Income <span class="required-star">*</span></h3>
+        <input type="number" formControlName="annualIncome" class="b-section" placeholder="Enter annual income" 
+               [class.error]="isFieldInvalid('annualIncome')">
+        <div *ngIf="isFieldInvalid('annualIncome')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Annual income is required and must be a positive number
+        </div>
+      </div>
+
+      <!-- Occupation -->
+      <div class="form-section" #occupationField>
+        <h3 class="section-title">Occupation <span class="required-star">*</span></h3>
+        <input type="text" formControlName="occupation" class="b-section" placeholder="Enter your occupation" 
+               [class.error]="isFieldInvalid('occupation')">
+        <div *ngIf="isFieldInvalid('occupation')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Occupation is required
+        </div>
+      </div>
+
+      <!-- Profile Created By -->
+      <div class="form-section" #profileCreatedByField>
+        <h3 class="section-title">Profile Created By <span class="required-star">*</span></h3>
+        <select formControlName="profileCreatedBy" class="b-section d-section" [class.error]="isFieldInvalid('profileCreatedBy')">
+          <option value="" disabled selected>Select</option>
+          <option value="Self">Self</option>
+          <option value="Parent">Parent</option>
+          <option value="Sibling">Sibling</option>
+          <option value="Relative">Relative</option>
+        </select>
+        <div *ngIf="isFieldInvalid('profileCreatedBy')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          This field is required
+        </div>
+      </div>
+
+      <!-- Family Class -->
+      <div class="form-section" #familyClassField>
+        <h3 class="section-title">Family Class <span class="required-star">*</span></h3>
+        <select formControlName="familyClass" class="b-section d-section" [class.error]="isFieldInvalid('familyClass')">
+          <option value="" disabled selected>Select Family Class</option>
+          <option value="middle class">Middle Class</option>
+          <option value="upper middle class">Upper Middle Class</option>
+          <option value="affluent">Affluent</option>
+        </select>
+        <div *ngIf="isFieldInvalid('familyClass')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Family class is required
+        </div>
+      </div>
+
+      <!-- Family Value -->
+      <div class="form-section" #familyValueField>
+        <h3 class="section-title">Family Values <span class="required-star">*</span></h3>
+        <select formControlName="familyValue" class="b-section d-section" [class.error]="isFieldInvalid('familyValue')">
+          <option value="" disabled selected>Select Family Values</option>
+          <option value="traditional">Traditional</option>
+          <option value="moderate">Moderate</option>
+          <option value="liberal">Liberal</option>
+        </select>
+        <div *ngIf="isFieldInvalid('familyValue')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Family values is required
+        </div>
+      </div>
+
+      <!-- Family Type -->
+      <div class="form-section" #familyTypeField>
+        <h3 class="section-title">Family Type <span class="required-star">*</span></h3>
+        <select formControlName="familyType" class="b-section d-section" [class.error]="isFieldInvalid('familyType')">
+          <option value="" disabled selected>Select Family Type</option>
+          <option value="nuclear">Nuclear</option>
+          <option value="joint">Joint</option>
+          <option value="extended">Extended</option>
+        </select>
+        <div *ngIf="isFieldInvalid('familyType')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Family type is required
+        </div>
+      </div>
+
+      <!-- Father's Occupation -->
+      <div class="form-section" #fatherOccupationField>
+        <h3 class="section-title">Father's Occupation <span class="required-star">*</span></h3>
+        <input type="text" formControlName="fatherOccupation" class="b-section" placeholder="Enter father's occupation" 
+               [class.error]="isFieldInvalid('fatherOccupation')">
+        <div *ngIf="isFieldInvalid('fatherOccupation')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Father's occupation is required
+        </div>
+      </div>
+
+      <!-- Mother's Occupation -->
+      <div class="form-section" #motherOccupationField>
+        <h3 class="section-title">Mother's Occupation <span class="required-star">*</span></h3>
+        <input type="text" formControlName="motherOccupation" class="b-section" placeholder="Enter mother's occupation" 
+               [class.error]="isFieldInvalid('motherOccupation')">
+        <div *ngIf="isFieldInvalid('motherOccupation')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Mother's occupation is required
+        </div>
+      </div>
+
+      <!-- Highest Qualification -->
+      <div class="form-section" #highestQualificationField>
+        <h3 class="section-title">Highest Qualification <span class="required-star">*</span></h3>
+        <input type="text" formControlName="highestQualification" class="b-section" placeholder="Enter highest qualification" 
+               [class.error]="isFieldInvalid('highestQualification')">
+        <div *ngIf="isFieldInvalid('highestQualification')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Highest qualification is required
+        </div>
+      </div>
+
+      <!-- College -->
+      <div class="form-section" #collegeField>
+        <h3 class="section-title">College <span class="required-star">*</span></h3>
+        <input type="text" formControlName="college" class="b-section" placeholder="Enter college name" 
+               [class.error]="isFieldInvalid('college')">
+        <div *ngIf="isFieldInvalid('college')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          College is required
+        </div>
+      </div>
+
+      <!-- Job Title -->
+      <div class="form-section" #jobTitleField>
+        <h3 class="section-title">Job Title <span class="required-star">*</span></h3>
+        <input type="text" formControlName="jobTitle" class="b-section" placeholder="Enter job title" 
+               [class.error]="isFieldInvalid('jobTitle')">
+        <div *ngIf="isFieldInvalid('jobTitle')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Job title is required
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div class="form-section" #companyField>
+        <h3 class="section-title">Company <span class="required-star">*</span></h3>
+        <input type="text" formControlName="company" class="b-section" placeholder="Enter company name" 
+               [class.error]="isFieldInvalid('company')">
+        <div *ngIf="isFieldInvalid('company')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Company is required
+        </div>
+      </div>
+
+      <!-- Hobbies -->
+      <div class="form-section" #hobbiesField>
+        <h3 class="section-title">Hobbies <span class="required-star">*</span></h3>
+        <input type="text" formControlName="hobbies" class="b-section" placeholder="Enter your hobbies (comma separated)" 
+               [class.error]="isFieldInvalid('hobbies')">
+        <div *ngIf="isFieldInvalid('hobbies')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Hobbies are required
+        </div>
+      </div>
+
+      <!-- Language -->
+      <div class="form-section" #languageField>
+        <h3 class="section-title">Language <span class="required-star">*</span></h3>
+        <select formControlName="language" class="b-section d-section" [class.error]="isFieldInvalid('language')">
+          <option value="" disabled selected>Select Language</option>
+          <option value="Hindi">Hindi</option>
+          <option value="English">English</option>
+          <option value="Marathi">Marathi</option>
+        </select>
+        <div *ngIf="isFieldInvalid('language')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Language is required
+        </div>
+      </div>
+
+      <!-- Gender -->
+  <!-- Gender Field with better error display -->
+<div class="form-section" #genderField>
+  <h3 class="section-title">Gender <span class="required-star">*</span></h3>
+  <div class="button-row">
+    <button type="button" class="gender-button" 
+            [class.active]="registrationForm.get('gender')?.value === 'Male'"
+            [class.error]="isFieldInvalid('gender')"
+            (click)="registrationForm.patchValue({gender:'Male'}); registrationForm.get('gender')?.markAsTouched()">
+      Male
+    </button>
+    <button type="button" class="gender-button" 
+            [class.active]="registrationForm.get('gender')?.value === 'Female'"
+            [class.error]="isFieldInvalid('gender')"
+            (click)="registrationForm.patchValue({gender:'Female'}); registrationForm.get('gender')?.markAsTouched()">
+      Female
+    </button>
+  </div>
+  <div *ngIf="isFieldInvalid('gender')" class="error-message">
+    <ion-icon name="alert-circle"></ion-icon>
+    Gender is required
+  </div>
+</div>
+
+      <!-- Date of Birth -->
+      <div class="form-section" #dobField>
+        <h3 class="section-title">Date of Birth <span class="required-star">*</span></h3>
+        <div class="dob-row">
+          <select formControlName="birthDay" class="date-section" [class.error]="isFieldInvalid('birthDay')">
+            <option value="" disabled selected>Day</option>
+            <option *ngFor="let d of days" [value]="d">{{d}}</option>
+          </select>
+          <select formControlName="birthMonth" class="date-section" [class.error]="isFieldInvalid('birthMonth')">
+            <option value="" disabled selected>Month</option>
+            <option *ngFor="let m of months" [value]="m.value">{{m.name}}</option>
+          </select>
+          <select formControlName="birthYear" class="date-section" [class.error]="isFieldInvalid('birthYear')">
+            <option value="" disabled selected>Year</option>
+            <option *ngFor="let y of years" [value]="y">{{y}}</option>
+          </select>
+        </div>
+        <div *ngIf="isFieldInvalid('birthDay') || isFieldInvalid('birthMonth') || isFieldInvalid('birthYear')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Date of birth is required
+        </div>
+      </div>
+
+      <!-- Height -->
+      <div class="form-section" #heightField>
+        <h3 class="section-title">Height (in feet) <span class="required-star">*</span></h3>
+        <select formControlName="height" class="b-section d-section" [class.error]="isFieldInvalid('height')">
+          <option value="" disabled selected>Select Height</option>
+          <option value="5.0">5.0</option>
+          <option value="5.1">5.1</option>
+          <option value="5.2">5.2</option>
+          <option value="5.3">5.3</option>
+          <option value="5.4">5.4</option>
+          <option value="5.5">5.5</option>
+          <option value="5.6">5.6</option>
+          <option value="5.7">5.7</option>
+          <option value="5.8">5.8</option>
+          <option value="5.9">5.9</option>
+          <option value="6.0">6.0</option>
+          <option value="6.1">6.1</option>
+          <option value="6.2">6.2</option>
+          <option value="6.3">6.3</option>
+          <option value="6.4">6.4</option>
+          <option value="6.5">6.5</option>
+        </select>
+        <div *ngIf="isFieldInvalid('height')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Height is required
+        </div>
+      </div>
+
+      <!-- Weight -->
+      <div class="form-section" #weightField>
+        <h3 class="section-title">Weight (in kg) <span class="required-star">*</span></h3>
+        <input type="number" formControlName="weight" class="b-section" placeholder="Enter weight in kg" 
+               [class.error]="isFieldInvalid('weight')" min="30" max="200">
+        <div *ngIf="hasError('weight', 'required')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Weight is required
+        </div>
+        <div *ngIf="hasError('weight', 'min') || hasError('weight', 'max')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Weight must be between 30 and 200 kg
+        </div>
+      </div>
+
+      <!-- Complexion -->
+      <div class="form-section" #complexionField>
+        <h3 class="section-title">Complexion <span class="required-star">*</span></h3>
+        <select formControlName="complexion" class="b-section d-section" [class.error]="isFieldInvalid('complexion')">
+          <option value="" disabled selected>Select Complexion</option>
+          <option value="Fair">Fair</option>
+          <option value="Wheatish">Wheatish</option>
+          <option value="Dark">Dark</option>
+        </select>
+        <div *ngIf="isFieldInvalid('complexion')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Complexion is required
+        </div>
+      </div>
+
+      <!-- Place of Birth -->
+      <div class="form-section" #placeOfBirthField>
+        <h3 class="section-title">Place of Birth <span class="required-star">*</span></h3>
+        <select formControlName="country" class="b-section d-section" [class.error]="isFieldInvalid('country')">
+          <option value="" disabled selected>Country</option>
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="UK">UK</option>
+        </select>
+        <select formControlName="state" class="b-section d-section" [class.error]="isFieldInvalid('state')">
+          <option value="" disabled selected>State</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Delhi">Delhi</option>
+        </select>
+        <select formControlName="city" class="b-section d-section" [class.error]="isFieldInvalid('city')">
+          <option value="" disabled selected>City</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Pune">Pune</option>
+          <option value="Bangalore">Bangalore</option>
+        </select>
+        <div *ngIf="isFieldInvalid('country') || isFieldInvalid('state') || isFieldInvalid('city')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Place of birth details are required
+        </div>
+      </div>
+
+      <!-- Physical Status -->
+      <div class="form-section" #physicalStatusField>
+        <h3 class="section-title">Your Physical Status <span class="required-star">*</span></h3>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('physicalStatus')?.value === 'Normal'"
+                  [class.error]="isFieldInvalid('physicalStatus')"
+                  (click)="registrationForm.patchValue({physicalStatus:'Normal'})">
+            Normal
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('physicalStatus')?.value === 'Challenged'"
+                  [class.error]="isFieldInvalid('physicalStatus')"
+                  (click)="registrationForm.patchValue({physicalStatus:'Challenged'})">
+            Challenged
+          </button>
+        </div>
+        <div *ngIf="isFieldInvalid('physicalStatus')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Physical status is required
+        </div>
+      </div>
+
+      <!-- Citizenship -->
+      <div class="form-section" #citizenshipField>
+        <h3 class="section-title">Citizenship <span class="required-star">*</span></h3>
+        <select formControlName="citizenship" class="b-section d-section" [class.error]="isFieldInvalid('citizenship')">
+          <option value="" disabled selected>Select Citizenship</option>
+          <option value="Indian">Indian</option>
+          <option value="NRI">NRI</option>
+          <option value="OCI">OCI</option>
+        </select>
+        <div *ngIf="isFieldInvalid('citizenship')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Citizenship is required
+        </div>
+      </div>
+
+      <!-- Employment Type -->
+      <div class="form-section" #employmentTypeField>
+        <h3 class="section-title">Employment Type <span class="required-star">*</span></h3>
+        <select formControlName="employmentType" class="b-section d-section" [class.error]="isFieldInvalid('employmentType')">
+          <option value="" disabled selected>Select Employment Type</option>
+          <option value="Employed">Employed</option>
+          <option value="Self Employed">Self Employed</option>
+          <option value="Unemployed">Unemployed</option>
+        </select>
+        <div *ngIf="isFieldInvalid('employmentType')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Employment type is required
+        </div>
+      </div>
+
+      <!-- Mother Tongue -->
+      <div class="form-section" #motherTongueField>
+        <h3 class="section-title">Mother Tongue <span class="required-star">*</span></h3>
+        <select formControlName="motherTongue" class="b-section d-section" [class.error]="isFieldInvalid('motherTongue')">
+          <option value="" disabled selected>Select Mother Tongue</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Marathi">Marathi</option>
+          <option value="English">English</option>
+        </select>
+        <div *ngIf="isFieldInvalid('motherTongue')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Mother tongue is required
+        </div>
+      </div>
+
+      <!-- Marital Status -->
+      <div class="form-section" #maritalStatusField>
+        <h3 class="section-title">Marital Status <span class="required-star">*</span></h3>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('maritalStatus')?.value === 'Never Married'"
+                  [class.error]="isFieldInvalid('maritalStatus')"
+                  (click)="registrationForm.patchValue({maritalStatus:'Never Married'})">
+            Never Married
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('maritalStatus')?.value === 'Widow'"
+                  [class.error]="isFieldInvalid('maritalStatus')"
+                  (click)="registrationForm.patchValue({maritalStatus:'Widow'})">
+            Widow
+          </button>
+        </div>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('maritalStatus')?.value === 'Awaiting Divorce'"
+                  [class.error]="isFieldInvalid('maritalStatus')"
+                  (click)="registrationForm.patchValue({maritalStatus:'Awaiting Divorce'})">
+            Awaiting Divorce
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('maritalStatus')?.value === 'Divorced'"
+                  [class.error]="isFieldInvalid('maritalStatus')"
+                  (click)="registrationForm.patchValue({maritalStatus:'Divorced'})">
+            Divorced
+          </button>
+        </div>
+        <div *ngIf="isFieldInvalid('maritalStatus')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Marital status is required
+        </div>
+      </div>
+
+      <!-- Eating Habit -->
+      <div class="form-section" #eatingHabitField>
+        <h3 class="section-title">Select Eating Habit <span class="required-star">*</span></h3>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('eatingHabit')?.value === 'Vegetarian'"
+                  [class.error]="isFieldInvalid('eatingHabit')"
+                  (click)="registrationForm.patchValue({eatingHabit:'Vegetarian'})">
+            Vegetarian
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('eatingHabit')?.value === 'Non-Vegetarian'"
+                  [class.error]="isFieldInvalid('eatingHabit')"
+                  (click)="registrationForm.patchValue({eatingHabit:'Non-Vegetarian'})">
+            Non-Vegetarian
+          </button>
+        </div>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('eatingHabit')?.value === 'Eggetarian'"
+                  [class.error]="isFieldInvalid('eatingHabit')"
+                  (click)="registrationForm.patchValue({eatingHabit:'Eggetarian'})">
+            Eggetarian
+          </button>
+        </div>
+        <div *ngIf="isFieldInvalid('eatingHabit')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Eating habit is required
+        </div>
+      </div>
+
+      <!-- Smoking Habit -->
+      <div class="form-section" #smokingHabitField>
+        <h3 class="section-title">Smoking Habit <span class="required-star">*</span></h3>
+        <select formControlName="smokingHabit" class="b-section d-section" [class.error]="isFieldInvalid('smokingHabit')">
+          <option value="" disabled selected>Select Smoking Habit</option>
+          <option value="Non-Smoker">Non-Smoker</option>
+          <option value="Occasional">Occasional</option>
+          <option value="Regular">Regular</option>
+        </select>
+        <div *ngIf="isFieldInvalid('smokingHabit')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Smoking habit is required
+        </div>
+      </div>
+
+      <!-- Drinking Habit -->
+      <div class="form-section" #drinkingHabitField>
+        <h3 class="section-title">Drinking Habit <span class="required-star">*</span></h3>
+        <select formControlName="drinkingHabit" class="b-section d-section" [class.error]="isFieldInvalid('drinkingHabit')">
+          <option value="" disabled selected>Select Drinking Habit</option>
+          <option value="Non-Drinker">Non-Drinker</option>
+          <option value="Occasional">Occasional</option>
+          <option value="Regular">Regular</option>
+        </select>
+        <div *ngIf="isFieldInvalid('drinkingHabit')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Drinking habit is required
+        </div>
+      </div>
+
+      <!-- Religious Details -->
+      <div class="form-section" #religiousDetailsField>
+        <h3 class="section-title">Add Religious Details <span class="required-star">*</span></h3>
+        <select formControlName="religion" class="b-section d-section" [class.error]="isFieldInvalid('religion')">
+          <option value="" disabled selected>Select Religion</option>
+          <option value="Hindu">Hindu</option>
+          <option value="Muslim">Muslim</option>
+          <option value="Christian">Christian</option>
+        </select>
+        <select formControlName="caste" class="b-section d-section" [class.error]="isFieldInvalid('caste')">
+          <option value="" disabled selected>Select Caste</option>
+          <option value="General">General</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+        </select>
+        <div *ngIf="isFieldInvalid('religion') || isFieldInvalid('caste')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Religious details are required
+        </div>
+      </div>
+
+      <!-- Star Details -->
+      <div class="form-section">
+        <h3 class="section-title">Add Star Details</h3>
+        <select formControlName="star" class="b-section d-section">
+          <option value="" disabled selected>Select Star</option>
+          <option value="Ashwini">Ashwini</option>
+          <option value="Bharani">Bharani</option>
+          <option value="Krittika">Krittika</option>
+        </select>
+        <select formControlName="rashi" class="b-section d-section">
+          <option value="" disabled selected>Select Rashi</option>
+          <option value="Mesha">Mesha</option>
+          <option value="Vrishabha">Vrishabha</option>
+          <option value="Mithuna">Mithuna</option>
+        </select>
+        <select formControlName="manglik" class="b-section d-section">
+          <option value="" disabled selected>Manglik</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <!-- Dosh -->
+      <div class="form-section">
+        <h3 class="section-title">Do you have any dosh</h3>
+        <div class="button-row">
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('dosh')?.value === 'yes'"
+                  (click)="registrationForm.patchValue({dosh:'yes'})">
+            Yes
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('dosh')?.value === 'no'"
+                  (click)="registrationForm.patchValue({dosh:'no'})">
+            No
+          </button>
+          <button type="button" class="option-button" 
+                  [class.active]="registrationForm.get('dosh')?.value === 'unknown'"
+                  (click)="registrationForm.patchValue({dosh:'unknown'})">
+            Unknown
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden fields for privacy settings -->
+      <input type="hidden" formControlName="privacy_show_photos" value="friends">
+      <input type="hidden" formControlName="privacy_show_contact" value="matches_only">
+      <input type="hidden" formControlName="photos" value="">
+
+      <!-- Photo Upload Section -->
+      <div class="form-section" #photoField>
+        <h3 class="section-title">Profile Photo <span class="required-star">*</span></h3>
+        
+        <!-- Photo Preview and Upload Area -->
+        <div class="photo-upload-container">
+          <!-- Main Profile Photo -->
+          <div class="main-photo-section">
+            <div class="photo-preview-container" (click)="openImagePicker('main')">
+              <div class="photo-placeholder" *ngIf="!mainProfilePhoto">
+                <ion-icon name="camera" class="camera-icon"></ion-icon>
+                <span>Tap to add profile photo</span>
+              </div>
+              <img *ngIf="mainProfilePhoto" [src]="mainProfilePhoto" class="photo-preview" alt="Profile Photo">
+            </div>
+            
+            <!-- Selected Image Info -->
+            <div *ngIf="selectedImageInfo" class="selected-image-info">
+              <div class="image-name">{{ selectedImageInfo.name }}</div>
+              <div class="image-size">{{ selectedImageInfo.size }}</div>
+            </div>
+            
+            <div class="photo-instructions">
+              <p>• Please upload a clear face photo</p>
+              <p>• Supported formats: JPG, PNG</p>
+              <p>• Max file size: 5MB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden file input -->
+        <input #fileInput type="file" accept="image/jpeg,image/png" (change)="onFileSelected($event)" style="display: none;">
+        
+        <div *ngIf="photoError" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          {{ photoError }}
+        </div>
+        <div *ngIf="photoSuccess" class="success-message">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          {{ photoSuccess }}
+        </div>
+        <div *ngIf="isFieldInvalid('photos')" class="error-message">
+          <ion-icon name="alert-circle"></ion-icon>
+          Profile photo is required
+        </div>
+      </div>
+
+      <!-- Register Button -->
+      <div class="submit-button">
+        <ion-button expand="block" type="submit" [disabled]="isLoading || !isUserAuthenticated" class="submit-btn">
+          <ion-spinner *ngIf="isLoading"></ion-spinner>
+          <span *ngIf="!isLoading">
+            {{ isUserAuthenticated ? 'Complete Registration' : 'Please Login First' }}
+          </span>
+        </ion-button>
+        
+        <!-- Progress Indicator -->
+        <div *ngIf="showProgress" class="form-progress">
+          <div class="progress-text">
+            {{ completedFields }} of {{ totalFields }} fields completed
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="completionPercentage"></div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Success Popup Card -->
+  <div *ngIf="showSuccessPopup" class="success-popup-overlay">
+    <div class="success-popup-card">
+      <div class="success-icon">
+        <ion-icon name="checkmark-circle" class="success-checkmark"></ion-icon>
+      </div>
+      <h3 class="success-title">Profile Created Successfully!</h3>
+      <p class="success-message">Your matrimony profile has been registered</p>
+    </div>
+  </div>
+
+  <!-- Validation Alert -->
+  <ion-alert
+    [isOpen]="showValidationAlert"
+    header="Incomplete Registration"
+    [message]="validationAlertMessage"
+    [buttons]="validationAlertButtons"
+    (didDismiss)="onValidationAlertDismiss()">
+  </ion-alert>
+
+  <!-- Toast Notification -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="onToastDismiss()">
+  </ion-toast>
+</ion-content>
+<!-- In your template - update the alert display -->
+<ion-alert
+  [isOpen]="showAlert"
+  [header]="alertHeader"
+  [message]="alertMessage"
+  [buttons]="alertButtons"
+  (didDismiss)="onAlertDismiss()"
+  cssClass="custom-alert">
+</ion-alert>

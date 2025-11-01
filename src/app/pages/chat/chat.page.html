@@ -1,0 +1,111 @@
+<!-- chat.page.html -->
+<ion-header [translucent]="true" class="chat-header ion-no border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-button">
+        <ion-icon name="chevron-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-avatar slot="start" class="header-avatar">
+      <img [src]="otherUserAvatar" [alt]="otherUser?.name" class="avatar-img">
+    </ion-avatar>
+
+    <ion-title class="header-title">
+      <h2 class="user-name">{{ otherUser?.name || 'Unknown User' }}</h2>
+      <p class="online-status" [class.online]="isOnline">
+        {{ isOnline ? 'Online' : 'Last seen ' + lastSeen }}
+      </p>
+    </ion-title>
+
+    <ion-buttons slot="end">
+     
+      <ion-button>
+        <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" #content scrollEvents="true" (ionScroll)="onScroll($event)" class="chat-content">
+  <div class="chat-container">
+    <!-- Date separator -->
+    <div class="date-separator" *ngIf="messages.length > 0">
+      <span>Today</span>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages-container">
+      <div 
+        *ngFor="let message of messages; trackBy: trackByMessageId" 
+        class="message-wrapper"
+        [class.other-message]="!isOwnMessage(message)"
+        [class.own-message]="isOwnMessage(message)">
+        
+        <!-- Other user's avatar (only show for their messages) -->
+        <ion-avatar *ngIf="!isOwnMessage(message)" class="message-avatar">
+          <img [src]="otherUserAvatar" [alt]="otherUser?.name" class="avatar-img">
+        </ion-avatar>
+
+        <!-- Message bubble -->
+        <div class="message-bubble" [class.other-bubble]="!isOwnMessage(message)" [class.own-bubble]="isOwnMessage(message)">
+          <p class="message-text">{{ message.message_text }}</p>
+          <div class="message-time">
+            <span>{{ formatMessageTime(message.created_at) }}</span>
+            <!-- Read status only for your own messages -->
+            <ion-icon *ngIf="isOwnMessage(message)" 
+              [name]="message.is_read ? 'checkmark-done' : 'checkmark'"
+              class="read-status"
+              [class.read]="message.is_read"
+              [class.sent]="!message.is_read">
+            </ion-icon>
+          </div>
+        </div>
+
+        <!-- Empty space for alignment when it's your message -->
+        <div *ngIf="isOwnMessage(message)" class="message-avatar-spacer"></div>
+      </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div *ngIf="isLoading" class="loading-messages">
+      <ion-spinner color="primary"></ion-spinner>
+      <p>Loading messages...</p>
+    </div>
+
+    <!-- No messages state -->
+    <div *ngIf="!isLoading && messages.length === 0" class="no-messages">
+      <ion-icon name="chatbubbles-outline" class="no-messages-icon"></ion-icon>
+      <h3>No messages yet</h3>
+      <p>Start the conversation by sending a message</p>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="chat-footer">
+  <ion-toolbar>
+    <div class="message-composer">
+      <ion-button fill="clear" class="attach-btn" color="medium">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      
+      <ion-input 
+        [(ngModel)]="newMessage" 
+        placeholder="Type a message..."
+        (keypress)="onInputKeypress($event)"
+        class="message-input"
+        [counter]="true"
+        maxlength="1000">
+      </ion-input>
+
+      <ion-button 
+        (click)="sendMessage()" 
+        [disabled]="!newMessage.trim()"
+        class="send-btn"
+        color="primary"
+        fill="solid">
+        <ion-icon name="send" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

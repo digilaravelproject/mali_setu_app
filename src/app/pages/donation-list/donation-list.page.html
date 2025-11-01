@@ -1,0 +1,176 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-button">
+        <ion-icon name="arrow-back" class="text-dark" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="page-title">Donation Causes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshData()" class="refresh-btn">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen class="donation-content">
+  <div class="container-safe">
+    
+    <!-- Search and Filter Section -->
+    <div class="filter-section">
+      <div class="search-box">
+        <ion-input
+          type="text"
+          placeholder="Search donation causes..."
+          [value]="searchTerm"
+          (ionInput)="onSearchChange($event)"
+          class="search-input"
+        ></ion-input>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-item">
+          <select 
+            [value]="selectedCategory" 
+            (change)="onCategoryChange($event)"
+            class="filter-select"
+          >
+            <option value="all">All Categories</option>
+            <option *ngFor="let category of categories" [value]="category">
+              {{ category === 'all' ? 'All Categories' : category }}
+            </option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <select 
+            [value]="selectedUrgency" 
+            (change)="onUrgencyChange($event)"
+            class="filter-select"
+          >
+            <option value="all">All Urgency</option>
+            <option value="high">High Urgency</option>
+            <option value="medium">Medium Urgency</option>
+            <option value="low">Low Urgency</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <ion-spinner></ion-spinner>
+      <div>Loading donation causes...</div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-state">
+      <ion-icon name="warning-outline"></ion-icon>
+      <div>{{ error }}</div>
+      <ion-button fill="outline" size="small" (click)="loadDonationCauses()">
+        Try Again
+      </ion-button>
+    </div>
+
+    <!-- Donation Causes Grid -->
+    <div *ngIf="!loading && !error" class="donation-grid">
+      
+      <!-- Empty State -->
+      <div *ngIf="filteredCauses.length === 0" class="empty-state">
+        <ion-icon name="heart-outline"></ion-icon>
+        <h3>No Donation Causes Found</h3>
+        <p>Try adjusting your search or filters</p>
+      </div>
+
+      <!-- Donation Cards -->
+      <ion-grid *ngIf="filteredCauses.length > 0" class="cards-grid">
+        <ion-row>
+          <ion-col 
+            size="12" 
+            size-sm="6" 
+            size-md="6" 
+            size-lg="4" 
+            *ngFor="let cause of filteredCauses"
+          >
+            <ion-card class="donation-card" (click)="viewDonationDetails(cause)">
+              <ion-card-content>
+                
+                <!-- Header Section -->
+                <div class="card-header">
+                  <div class="cause-title-section">
+                    <h3 class="cause-title">{{ cause.title }}</h3>
+                    <ion-badge 
+                      class="urgency-badge"
+                      [style.background]="getUrgencyColor(cause.urgency)"
+                    >
+                      {{ cause.urgency || 'medium' }}
+                    </ion-badge>
+                  </div>
+                  <div class="organization">
+                    <ion-icon name="business-outline"></ion-icon>
+                    {{ cause.organization }}
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <p class="cause-description">{{ cause.description }}</p>
+
+                <!-- Progress Section -->
+                <div class="progress-section">
+                  <div class="progress-header">
+                    <span class="raised-amount">{{ formatCurrency(cause.raised_amount) }}</span>
+                    <span class="target-amount">of {{ formatCurrency(cause.target_amount) }}</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div 
+                      class="progress-fill"
+                      [style.width.%]="calculateProgress(cause.raised_amount, cause.target_amount)"
+                      [style.background]="'linear-gradient(90deg, #C62D86, #E91E63)'"
+                    ></div>
+                  </div>
+                  <div class="progress-percentage">
+                    {{ calculateProgress(cause.raised_amount, cause.target_amount) }}% funded
+                  </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="details-section">
+                  <div class="detail-item">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <span>{{ cause.location || 'Location not specified' }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <span>{{ getDaysRemaining(cause.end_date) }} days left</span>
+                  </div>
+                  <div class="detail-item" *ngIf="cause.category && cause.category !== 'NA'">
+                    <ion-chip class="category-chip">
+                      {{ cause.category }}
+                    </ion-chip>
+                  </div>
+                </div>
+
+                <!-- Status Section -->
+                <div class="status-section">
+                  <div 
+                    class="status-badge"
+                    [style.background]="getUrgencyColor(cause.status)"
+                  >
+                    {{ cause.status || 'active' }}
+                  </div>
+                  <!-- <button class="donate-btn" (click)="viewDonationDetails(cause); $event.stopPropagation()">
+                    Donate Now
+                  </button> -->
+                </div>
+
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+    </div>
+
+  </div>
+</ion-content>

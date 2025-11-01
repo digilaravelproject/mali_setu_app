@@ -1,0 +1,126 @@
+<ion-header [translucent]="true" class="custom-header ion-no-border">
+  <!-- Line 1: Back button -->
+  <ion-toolbar class="back-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Line 2 + Line 3 -->
+  <ion-toolbar class="title-toolbar">
+    <ion-title>Set your address</ion-title>
+    <p class="subtitle">Help customer locate you</p>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="address-content">
+  <div class="container">
+   
+
+    <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+      <!-- Business Address -->
+      <div class="form-group">
+        <label class="form-label">Business address</label>
+        <ion-item class="form-item">
+          <ion-input 
+            formControlName="businessAddress" 
+            type="text" 
+            placeholder="Enter business address"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Road Number -->
+      <div class="form-group">
+        <label class="form-label">Road number</label>
+        <ion-item class="form-item">
+          <ion-input 
+            formControlName="roadNumber" 
+            type="text" 
+            placeholder="Enter road number"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Nearby Locality -->
+      <div class="form-group">
+        <label class="form-label">Nearby locality</label>
+        <ion-item class="form-item">
+          <ion-input 
+            formControlName="locality" 
+            type="text" 
+            placeholder="Enter nearby locality"
+            class="form-input">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Pincode and State Row -->
+      <div class="form-row">
+        <div class="form-group form-col">
+          <label class="form-label">Pincode</label>
+          <ion-item class="form-item">
+            <ion-input 
+              formControlName="pincode" 
+              type="text" 
+              placeholder="Enter pincode"
+              class="form-input"
+              maxlength="6">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="form-group form-col">
+          <label class="form-label">State</label>
+          <ion-item class="form-item">
+            <ion-input 
+              formControlName="state" 
+              type="text" 
+              placeholder="State"
+              class="form-input">
+            </ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- City and District Row -->
+      <div class="form-row">
+        <div class="form-group form-col">
+          <label class="form-label">City</label>
+          <ion-item class="form-item">
+            <ion-input 
+              formControlName="city" 
+              type="text" 
+              placeholder="City"
+              class="form-input">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="form-group form-col">
+          <label class="form-label">District</label>
+          <ion-item class="form-item">
+            <ion-input 
+              formControlName="district" 
+              type="text" 
+              placeholder="District"
+              class="form-input">
+            </ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Continue Button -->
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        class="submit-button text-white"
+            fill="clear" >
+        Continue
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

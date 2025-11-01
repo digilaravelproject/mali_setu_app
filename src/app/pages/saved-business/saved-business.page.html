@@ -1,0 +1,42 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Saved business</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="business-list">
+    <ion-card 
+      *ngFor="let business of businesses; let i = index" 
+      [class.active]="selectedIndex === i"
+      (click)="selectCard(i)"
+      class="business-card"
+    >
+      <div class="card-content">
+        <!-- Left side: Image -->
+        <img [src]="business.image" alt="business image" class="card-image" />
+
+        <!-- Right side: Details -->
+        <div class="card-details">
+          <h2 class="card-title">{{ business.title }}</h2>
+          <p class="card-subtitle">--</p>
+          <div class="card-location">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ business.location }}</span>
+          </div>
+          <p class="card-amenities">Amenities: {{ business.amenities }}</p>
+        </div>
+      </div>
+    </ion-card>
+  </div>
+
+
+
+
+
+  
+</ion-content>

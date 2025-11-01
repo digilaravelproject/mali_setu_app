@@ -1,0 +1,688 @@
+// Color Variables
+$primary-color: #C62D86;
+$primary-light: #F8E8F1;
+$primary-very-light: #FDF5F9;
+$secondary-color: #2D8BC6;
+$success-color: #2DC674;
+$warning-color: #C6A32D;
+$danger-color: #C6422D;
+$light-color: #ffffff;
+$medium-color: #6c757d;
+$dark-color: #2c3e50;
+$border-color: #e9ecef;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$text-dark: #000000;
+$text-light: #ffffff;
+
+// Force light theme
+.create-job-content {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #000000;
+  
+  background: #ffffff;
+  color: $text-dark;
+}
+
+// Header Styles
+ion-header {
+  ion-toolbar {
+    --background: #ffffff;
+    --border-color: #e9ecef;
+    --color: #000000;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    
+    .page-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: $text-dark;
+      letter-spacing: -0.02em;
+    }
+    
+    .custom-back-button {
+      --color: #000000;
+      --icon-font-size: 1.4rem;
+      
+      ion-icon {
+        color: $text-dark;
+      }
+    }
+    
+    .reset-btn {
+      --color: #000000;
+      --background-hover: rgba(0, 0, 0, 0.05);
+      
+      ion-icon {
+        color: $text-dark;
+      }
+    }
+  }
+}
+
+// Content Container
+.content-container {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// Success Popup
+.success-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-out;
+
+  .success-popup-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: slideInUp 0.4s ease-out;
+    border: 1px solid $border-color;
+
+    .success-icon {
+      margin-bottom: 1.5rem;
+      
+      .success-checkmark {
+        font-size: 4rem;
+        color: $success-color;
+        animation: scaleIn 0.5s ease-out;
+      }
+    }
+
+    .success-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .success-message {
+      color: $medium-color;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+// Job Card
+.job-card {
+  background: $light-color;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px $shadow-color;
+  border: 1px solid $border-color;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  
+  .card-header {
+    background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 10%) 100%);
+    padding: 2rem;
+    color: white;
+    
+    .header-content {
+      .title-section {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+        
+        .title-icon {
+          font-size: 2rem;
+        }
+        
+        .card-title {
+          font-size: 1.75rem;
+          font-weight: 800;
+          margin: 0;
+          line-height: 1.2;
+        }
+      }
+      
+      .card-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin: 0;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .card-body {
+    padding: 2rem;
+  }
+}
+
+// Form Sections
+.form-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid $border-color;
+  
+  &:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1rem;
+  }
+  
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 1.5rem;
+    
+    .section-icon {
+      font-size: 1.5rem;
+      color: $primary-color;
+    }
+    
+    .skills-count {
+      background: $primary-color;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+// Form Layout
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Form Labels
+.form-label {
+  font-weight: 600;
+  color: $text-dark;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.95rem;
+  
+  &.required::after {
+    content: " *";
+    color: $danger-color;
+  }
+}
+
+// Form Inputs
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  border: 2px solid $border-color;
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: $light-color;
+  color: $text-dark;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+  
+  &.invalid {
+    border-color: $danger-color;
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+    }
+  }
+  
+  &:disabled {
+    background-color: #f8f9fa;
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236c757d'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 3rem;
+}
+
+// Input with Button
+.input-with-button {
+  display: flex;
+  gap: 0.5rem;
+  
+  .form-input {
+    flex: 1;
+  }
+  
+  .add-button {
+    background: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.875rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    
+    &:hover:not(:disabled) {
+      background: darken($primary-color, 10%);
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    ion-icon {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+// Chips
+.chips-container {
+  margin-top: 1rem;
+}
+
+.chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  background: $primary-very-light;
+  border: 1px solid rgba($primary-color, 0.2);
+  border-radius: 20px;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $primary-color;
+  transition: all 0.3s ease;
+  
+  .chip-text {
+    margin-right: 0.375rem;
+  }
+  
+  .chip-remove {
+    background: none;
+    border: none;
+    color: $primary-color;
+    cursor: pointer;
+    padding: 0.125rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba($primary-color, 0.1);
+    }
+    
+    ion-icon {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Quick Suggestions
+.quick-suggestions {
+  margin-top: 1.5rem;
+  
+  .suggestion-label {
+    font-size: 0.875rem;
+    color: $medium-color;
+    margin-bottom: 0.75rem;
+    display: block;
+    font-weight: 500;
+  }
+  
+  .suggestion-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .suggestion-btn {
+    background: $light-color;
+    border: 1px solid $border-color;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $medium-color;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: $primary-color;
+      color: white;
+      border-color: $primary-color;
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// Error Messages
+.error-message {
+  color: $danger-color;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  
+  &::before {
+    content: "⚠";
+    font-size: 0.75rem;
+  }
+}
+
+// Bottom Actions
+.bottom-actions {
+  background: $light-color;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 16px $shadow-color;
+  border: 1px solid $border-color;
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+// Submit Button
+.submit-btn {
+  background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 10%) 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 1.125rem 2.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  min-width: 200px;
+  justify-content: center;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba($primary-color, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .btn-icon {
+    font-size: 1.25rem;
+  }
+  
+  .btn-text {
+    font-weight: 700;
+  }
+  
+  .btn-spinner {
+    position: absolute;
+    right: 1rem;
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Enhanced Responsive Design
+@media (max-width: 575.98px) {
+  .content-container {
+    padding: 12px;
+  }
+  
+  .job-card {
+    .card-header {
+      padding: 1.5rem;
+      
+      .title-section {
+        .card-title {
+          font-size: 1.5rem;
+        }
+        
+        .title-icon {
+          font-size: 1.75rem;
+        }
+      }
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+  }
+  
+  .form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    
+    .section-title {
+      font-size: 1.125rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+  
+  .input-with-button {
+    flex-direction: column;
+    
+    .add-button {
+      justify-content: center;
+    }
+  }
+  
+  .bottom-actions {
+    padding: 1.25rem;
+    
+    .submit-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .content-container {
+    padding: 8px;
+  }
+  
+  .job-card {
+    .card-header {
+      padding: 1.25rem;
+      
+      .title-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        
+        .card-title {
+          font-size: 1.375rem;
+        }
+      }
+    }
+    
+    .card-body {
+      padding: 1.25rem;
+    }
+  }
+  
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .content-container {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .content-container {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 992px) {
+  .content-container {
+    padding: 32px;
+  }
+}
+
+// Specific screen size optimizations
+@media (min-width: 412px) and (max-width: 415px) {
+  .job-card .card-body {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 820px) and (max-width: 825px) {
+  .content-container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-container {
+    max-width: 800px;
+  }
+}
+
+// Touch optimization
+@media (hover: none) and (pointer: coarse) {
+  .submit-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .suggestion-btn:hover,
+  .add-button:hover {
+    transform: none;
+  }
+}
+
+// Force light theme for all components
+ion-content, ion-card, ion-item, ion-toolbar, ion-button {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+// Ensure all text is black
+h1, h2, h3, h4, h5, h6, p, span, strong, ion-label, ion-title, ion-card-title, ion-card-subtitle {
+  color: #000000;
+}
+
+// Ensure all icons are visible
+ion-icon {
+  color: #000000;
+}

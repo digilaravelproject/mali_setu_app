@@ -1,0 +1,194 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/tabs/home" class="back-button">
+        <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="page-title">Volunteer</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen class="volunteer-content">
+  <div class="container-safe">
+    <!-- Overview card -->
+    <div class="overview-wrapper">
+      <div class="overview-label">Volunteer Overview</div>
+
+      <ion-card class="overview-card">
+        <ion-card-content>
+          <div class="overview-inner">
+            <div class="overview-left">
+              <div class="small-label">Referred customer</div>
+              <div class="overview-count">{{ referredCount }}</div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Action Buttons Section -->
+    <div class="action-buttons-section">
+      <div class="action-buttons-container">
+        <ion-button 
+          routerLink="/volunteer-profile" 
+          expand="block" 
+          class="action-btn profile-btn"
+        >
+          <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+         My Volunteer Profile
+        </ion-button>
+        
+        <ion-button 
+          routerLink="/create-volunteer" 
+          expand="block" 
+          fill="outline" 
+          class="action-btn create-btn"
+        >
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          Create Volunteer Profile
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Referral link box -->
+    <div class="referral-section">
+      <div class="referral-label">Your Referral Link</div>
+      <div class="referral-container">
+        <div class="referral-box">
+          <ion-input readonly [value]="referralLink" class="referral-input"></ion-input>
+          <ion-button fill="clear" class="copy-btn" (click)="copyToClipboard()" aria-label="Copy">
+            <ion-icon slot="icon-only" name="copy-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-button fill="clear" class="share-btn" (click)="shareLink()" aria-label="Share">
+          <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Referred list header -->
+    <div class="referred-header">
+      <div class="label">Referred Contacts</div>
+      <div class="view-all" (click)="viewAllReferred()">View all</div>
+    </div>
+
+    <!-- Referred list -->
+    <div class="referred-list">
+     <!-- In volunteer.page.html, update the referred card -->
+<ion-card class="referred-card" *ngFor="let r of referred" (click)="viewContactDetails(r)">
+  <ion-card-content>
+    <div class="referred-row">
+      <div class="referred-left">
+        <div class="referred-name">{{ r.name }}</div>
+        <div class="referred-phone">{{ r.phone }}</div>
+        <div class="referred-email">{{ r.email }}</div>
+      </div>
+      <div class="referred-actions">
+        <ion-button fill="clear" size="small" (click)="moreActionsFor($event, r)" aria-label="More">
+          <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>
+
+      <!-- Empty referred state -->
+      <div *ngIf="referred.length === 0" class="empty-referred">
+        <ion-icon name="person-outline"></ion-icon>
+        <div>No referred contacts found</div>
+      </div>
+    </div>
+
+    <!-- Volunteer Opportunities Section -->
+    <div class="opportunities-section">
+      <div class="section-header">
+        <div class="section-label">Volunteer Opportunities</div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loadingOpportunities" class="loading-state">
+        <ion-spinner></ion-spinner>
+        <div>Loading opportunities...</div>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="errorOpportunities && !loadingOpportunities" class="error-state">
+        <ion-icon name="warning-outline"></ion-icon>
+        <div>{{ errorOpportunities }}</div>
+        <ion-button fill="outline" size="small" (click)="loadVolunteerOpportunities()">Retry</ion-button>
+      </div>
+
+      <!-- Opportunities List -->
+      <div *ngIf="!loadingOpportunities && !errorOpportunities">
+        <ion-card class="opportunity-card" *ngFor="let opportunity of filteredOpportunities">
+          <ion-card-content>
+            <div class="contact-info">
+              Name: {{ opportunity.contact_person }} 
+            </div>
+            <div class="contact-info">
+              Email: {{ opportunity.contact_email }}
+            </div>
+            <div class="opportunity-header">
+              <div class="opportunity-title">{{ opportunity.title }}</div>
+              <div class="opportunity-actions">
+                <ion-button fill="clear" size="small" (click)="showEditForm(opportunity)" aria-label="Edit">
+                  <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" size="small" color="danger" (click)="deleteOpportunity(opportunity)" aria-label="Delete">
+                  <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+            
+            <div class="opportunity-details">
+              <div class="detail-row">
+                <ion-icon name="location-outline"></ion-icon>
+                <span>{{ opportunity.location }}</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="business-outline"></ion-icon>
+                <span>{{ opportunity.organization }}</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ formatDate(opportunity.start_date) }} - {{ formatDate(opportunity.end_date) }}</span>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="people-outline"></ion-icon>
+                <span>{{ opportunity.volunteers_registered }}/{{ opportunity.volunteers_needed }} volunteers</span>
+              </div>
+            </div>
+
+            <div class="skills-section">
+              <ion-chip *ngFor="let skill of opportunity.skills_required" color="primary">
+                {{ skill }}
+              </ion-chip>
+            </div>
+
+            <div class="opportunity-footer">
+              <div class="status-badge" [class.active]="opportunity.status === 'active'">
+                {{ opportunity.status }}
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Empty State -->
+        <div *ngIf="filteredOpportunities.length === 0" class="empty-state">
+          <ion-icon name="people-outline"></ion-icon>
+          <div>No volunteer opportunities found</div>
+          <ion-button fill="outline" (click)="showAddForm()">Create First Opportunity</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-footer">
+      <div class="footer-inner">
+        <p class="footer-subtitle">Initiative by</p>
+        <h1 class="footer-title">Anushka Foundation</h1>
+      </div>
+    </div>
+  </div>
+</ion-content>

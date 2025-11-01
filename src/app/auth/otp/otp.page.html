@@ -1,0 +1,49 @@
+<ion-header translucent>
+  <ion-toolbar>
+   <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>OTP Verification</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding otp-page">
+  <div class="otp-wrapper container-fluid d-flex justify-content-center align-items-start">
+    <div class="otp-card card-shadow">
+      <div class="otp-card-inner">
+        <h2 class="title">OTP Verification</h2>
+        <p class="subtitle">
+          Enter Verification Code sent on
+          <span class="mobile-number">
+            (mobileNumber)
+            <ion-icon name="pencil-outline" class="pencil"></ion-icon>
+          </span>
+        </p>
+
+        <div class="form-group">
+          <input
+            type="text"
+            maxlength="6"
+            pattern="[0-9]*"
+            inputmode="numeric"
+            class="form-control otp-input"
+            placeholder="Enter OTP"
+            [(ngModel)]="otp"
+            (ngModelChange)="onOtpChange()"
+          />
+        </div>
+
+        <div class="timer-row d-flex justify-content-end align-items-center">
+          <small class="timer">{{ minutes }}:{{ seconds | number: '2.0' }}</small>
+        </div>
+
+        <div class="action">
+          <ion-button expand="block" class="continue-btn" (click)="onContinue()" [disabled]="!isOtpValid">
+            Continue
+            <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,294 @@
+/* Global styles */
+* {
+  font-family: 'Urbanist', sans-serif;
+  box-sizing: border-box;
+}
+
+:host {
+  ion-header.custom-header {
+    ion-toolbar {
+      --border-width: 0 !important;
+      --background: #fff;
+      
+      ion-title {
+        font-weight: 600;
+        font-size: clamp(18px, 4vw, 20px);
+        text-align: center;
+        margin-right: 70px;
+        color: #000;
+      }
+      
+      ion-back-button {
+        --color: #000;
+      }
+    }
+  }
+  
+  ion-content.lead-detail-content {
+    --padding-top: env(safe-area-inset-top);
+    --padding-bottom: env(safe-area-inset-bottom);
+    --padding-start: max(env(safe-area-inset-left), 16px);
+    --padding-end: max(env(safe-area-inset-right), 16px);
+    --background: #ffffff;
+    
+    .container-safe {
+      padding: clamp(12px, 4vw, 18px);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    // Leads header
+    .leads-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .all-leads {
+      margin: 0;
+      font-weight: 600;
+      font-size: clamp(14px, 4vw, 15px);
+      color: #000;
+    }
+
+    .share-lead {
+      color: #e53935;
+      font-weight: 500;
+      font-size: clamp(13px, 3.5vw, 14px);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    // Lead card
+    .lead-card {
+      background: #fff5f5;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: clamp(12px, 4vw, 16px);
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .lead-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: clamp(12px, 3vw, 16px);
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .lead-col {
+      flex: 1;
+      
+      &.align-end {
+        text-align: right;
+      }
+    }
+
+    .label {
+      font-size: clamp(11px, 3vw, 12px);
+      color: #666;
+      margin: 0;
+      display: block;
+    }
+
+    .value {
+      font-size: clamp(13px, 3.5vw, 14px);
+      font-weight: 500;
+      margin: 4px 0 0;
+      color: #111;
+      word-break: break-word;
+    }
+
+    // Action buttons
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: clamp(8px, 2vw, 12px);
+      padding-top: 10px;
+    }
+
+    .action-btn {
+      border-radius: 20px;
+      font-size: clamp(13px, 3.5vw, 14px);
+      flex: 1;
+      margin: 0;
+      height: 50px;
+      font-weight: 600;
+    }
+
+    .email-btn {
+      --border-color: #111;
+      --color: #111;
+      --border-width: 1px;
+      --border-style: solid;
+    }
+
+    .call-btn {
+      --background: #e53935;
+      --color: #fff;
+      --box-shadow: none;
+    }
+  }
+}
+
+/* Dark mode styles */
+body.dark {
+  :host {
+    ion-header.custom-header {
+      ion-toolbar {
+        --background: #fff;
+        
+        ion-title {
+          color: #000;
+        }
+        
+        ion-back-button {
+          --color: #000;
+        }
+      }
+    }
+    
+    ion-content.lead-detail-content {
+      --background: #fff;
+      
+      .all-leads {
+        color: #000;
+      }
+      
+      .share-lead {
+        color: #e53935;
+      }
+      
+      .lead-card {
+        background: #fff5f5;
+        border: 1px solid #ddd;
+      }
+      
+      .label {
+        color: #666;
+      }
+      
+      .value {
+        color: #111;
+      }
+      
+      .email-btn {
+        --border-color: #111;
+        --color: #111;
+      }
+      
+      .call-btn {
+        --background: #e53935;
+        --color: #fff;
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 360px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 10px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 400px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 12px;
+  }
+}
+
+@media (min-width: 401px) and (max-width: 450px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 14px;
+  }
+}
+
+/* mid-size phones */
+@media (min-width: 451px) and (max-width: 600px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 16px;
+  }
+}
+
+/* tablets */
+@media (min-width: 768px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 20px;
+    max-width: 720px;
+  }
+}
+
+/* larger screens */
+@media (min-width: 1024px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 24px;
+    max-width: 900px;
+  }
+}
+
+/* device-specific tweaks */
+@media (width: 375px) and (height: 667px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 14px;
+  }
+}
+
+@media (width: 414px) and (height: 896px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (width: 390px) and (height: 844px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 15px;
+  }
+}
+
+@media (width: 430px) and (height: 932px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (width: 412px) and (height: 915px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 16px;
+  }
+}
+
+@media (width: 360px) and (height: 740px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 12px;
+  }
+}
+
+@media (width: 540px) and (height: 720px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 16px;
+  }
+}
+
+/* Very small devices (320px and below) */
+@media (max-width: 320px) {
+  :host ion-content.lead-detail-content .container-safe {
+    padding: 8px;
+  }
+  
+  .lead-card {
+    padding: 10px;
+  }
+  
+  .action-btn {
+    height: 45px;
+    font-size: 12px;
+  }
+}

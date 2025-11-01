@@ -1,0 +1,354 @@
+/* Global styles */
+* {
+  font-family: 'Urbanist', sans-serif;
+  box-sizing: border-box;
+}
+
+:host {
+  ion-header.custom-header {
+    ion-toolbar {
+      --border-width: 0 !important;
+      --background: #fff;
+      
+      ion-title {
+        font-weight: 600;
+        font-size: clamp(18px, 4vw, 20px);
+        text-align: center;
+        margin-right: 70px;
+        color: #000;
+      }
+      
+      ion-back-button {
+        --color: #000;
+      }
+    }
+  }
+  
+  ion-content.enquiry-content {
+    --padding-top: env(safe-area-inset-top);
+    --padding-bottom: env(safe-area-inset-bottom);
+    --padding-start: max(env(safe-area-inset-left), 16px);
+    --padding-end: max(env(safe-area-inset-right), 16px);
+    --background: #ffffff;
+    
+    .page-title-wrap {
+      margin-bottom: clamp(12px, 3vw, 18px);
+      padding: 0 clamp(8px, 2vw, 15px);
+    }
+
+    .page-title {
+      font-size: clamp(18px, 3.5vw, 20px);
+      font-weight: 600;
+      color: #000;
+      margin: clamp(8px, 2vw, 15px) 0;
+    }
+
+    /* OVERVIEW */
+    .overview-card {
+      border-radius: 12px;
+      background: #fff5f5;
+      margin: 0 clamp(8px, 2vw, 12px) clamp(15px, 4vw, 20px);
+      box-shadow: none;
+      border: 1px solid rgba(229,57,53,0.06);
+    }
+
+    .overview-card ion-card-content {
+      padding: clamp(12px, 3vw, 14px);
+    }
+
+    .overview-row {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(10px, 2.5vw, 14px);
+    }
+
+    .overview-left {
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(1rem, 3vw, 2rem);
+    }
+
+    .overview-icon {
+      font-size: clamp(22px, 5vw, 26px);
+      color: #e53935;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .overview-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .overview-label {
+      font-size: clamp(12px, 3vw, 13px);
+      color: #888;
+      font-weight: 600;
+      margin-bottom: -1px;
+    }
+
+    .count {
+      font-size: clamp(20px, 5vw, 24px);
+      color: #000;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px clamp(16px, 4vw, 26px) clamp(10px, 2.5vw, 12px);
+      gap: clamp(8px, 2vw, 12px);
+    }
+
+    .section-header h2 {
+      font-size: clamp(14px, 3.5vw, 16px);
+      font-weight: 700;
+      color: #000;
+      margin: 0;
+    }
+
+    .view-all {
+      font-size: clamp(12px, 3vw, 13px);
+      color: #e53935;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* LIST */
+    .enquiries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin: 0 clamp(4px, 1vw, 6px);
+    }
+
+    .enquiry-card {
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eee;
+      box-shadow: none;
+      margin-top: -5px;
+      color: #000;
+    }
+
+    .enquiry-card ion-card-content {
+      padding: clamp(8px, 2vw, 10px);
+    }
+
+    .enquiry-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .enquiry-left {
+      width: clamp(28px, 7vw, 32px);
+      display: flex;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .status-indicator {
+      width: clamp(10px, 2.5vw, 12px);
+      height: clamp(10px, 2.5vw, 12px);
+      border-radius: 50%;
+      background: transparent;
+      margin-top: clamp(4px, 1.5vw, 6px);
+      opacity: 0.95;
+    }
+
+    .status-indicator.new { background: #e53935; }
+    .status-indicator.pending { background: #ff9800; }
+    .status-indicator.closed { background: #4caf50; }
+
+    .enquiry-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .visitor-name {
+      margin: 0 0 clamp(4px, 1.5vw, 6px) 0;
+      font-size: clamp(14px, 3.5vw, 15px);
+      font-weight: 600;
+      color: #000;
+    }
+
+    .visitor-location,
+    .visitor-phone {
+      margin: 0;
+      font-size: clamp(12px, 3vw, 13px);
+      color: #888;
+    }
+
+    .description {
+      margin: clamp(4px, 1.5vw, 6px) 0;
+      font-size: clamp(12px, 3vw, 13px);
+      color: #888;
+    }
+
+    .date {
+      margin: 0;
+      font-size: clamp(11px, 2.5vw, 12px);
+      color: #aaa;
+    }
+  }
+}
+
+/* Dark mode styles */
+body.dark {
+  :host {
+    ion-header.custom-header {
+      ion-toolbar {
+        --background: #fff;
+        
+        ion-title {
+          color: #000;
+        }
+        
+        ion-back-button {
+          --color: #000;
+        }
+      }
+    }
+    
+    ion-content.enquiry-content {
+      --background: #fff;
+      
+      .page-title {
+        color: #000;
+      }
+      
+      .overview-card {
+        background: #fff5f5;
+        border: 1px solid rgba(229,57,53,0.06);
+      }
+      
+      .overview-label {
+        color: #888;
+      }
+      
+      .count {
+        color: #000;
+      }
+      
+      .section-header h2 {
+        color: #000;
+      }
+      
+      .view-all {
+        color: #e53935;
+      }
+      
+      .enquiry-card {
+        background: #fff;
+        border: 1px solid #eee;
+        color: #000;
+      }
+      
+      .visitor-name {
+        color: #000;
+      }
+      
+      .visitor-location,
+      .visitor-phone {
+        color: #888;
+      }
+      
+      .description {
+        color: #888;
+      }
+      
+      .date {
+        color: #aaa;
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 320px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  :host ion-content.enquiry-content {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .enquiries-list {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :host ion-content.enquiry-content {
+    max-width: 900px;
+  }
+
+  .enquiries-list {
+    gap: 10px;
+  }
+}
+
+/* Specific device sizes */
+@media (width: 375px) and (height: 667px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 14px;
+    --padding-end: 14px;
+  }
+}
+
+@media (width: 414px) and (height: 896px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+@media (width: 390px) and (height: 844px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 15px;
+    --padding-end: 15px;
+  }
+}
+
+@media (width: 430px) and (height: 932px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+@media (width: 412px) and (height: 915px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+@media (width: 360px) and (height: 740px) {
+  :host ion-content.enquiry-content {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+}
+
+/* Tablet sizes */
+@media (min-width: 768px) and (max-width: 1024px) {
+  :host ion-content.enquiry-content {
+    padding: 20px;
+  }
+}
+
+/* Larger screens */
+@media (min-width: 1025px) {
+  :host ion-content.enquiry-content {
+    padding: 24px;
+  }
+}

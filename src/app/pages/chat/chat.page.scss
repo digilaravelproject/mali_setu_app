@@ -1,0 +1,567 @@
+/* chat.page.scss */
+:host {
+  --primary-color: #C62D86;
+  --primary-light: #e8a5cc;
+  --primary-dark: #a32168;
+  --background-color: #f5f5f5;
+  --card-background: #ffffff;
+  --text-primary: #2c2c2c;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #e0e0e0;
+  --own-message-bg: var(--primary-color);
+  --other-message-bg: #ffffff;
+  --online-color: #4CAF50;
+  --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+// Force light mode
+:host {
+  --ion-background-color: #f5f5f5 !important;
+  --ion-text-color: #2c2c2c !important;
+  --ion-color-primary: #C62D86 !important;
+  --ion-color-primary-contrast: #ffffff !important;
+}
+
+.chat-header {
+  ion-toolbar {
+    --background: var(--card-background);
+    --color: var(--text-primary);
+    --border-color: var(--border-color);
+    --border-width: 0 0 1px 0;
+    --min-height: 64px;
+    
+    .back-button {
+      --color: var(--text-primary);
+      --background-hover: rgba(198, 45, 134, 0.1);
+      --border-radius: 20px;
+      margin: 0 4px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      margin: 0 12px 0 8px;
+      
+      .avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid var(--primary-light);
+        object-fit: cover;
+      }
+    }
+
+    .header-title {
+      padding-left: 0;
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+
+      .user-name {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .online-status {
+        margin: 2px 0 0 0;
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        
+        &.online {
+          color: var(--online-color);
+          font-weight: 500;
+        }
+      }
+    }
+    
+    ion-button {
+      --color: var(--primary-color);
+      --background-hover: rgba(198, 45, 134, 0.1);
+      --border-radius: 20px;
+      margin: 0 4px;
+      
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+.chat-content {
+  --background: var(--background-color);
+}
+
+.chat-container {
+  padding: 16px;
+  min-height: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+
+  .date-separator {
+    text-align: center;
+    margin: 20px 0;
+
+    span {
+      background: var(--card-background);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      box-shadow: var(--shadow-light);
+    }
+  }
+
+  .messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .message-wrapper {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 2px;
+
+      // Other user's message (LEFT SIDE)
+      &.other-message {
+        justify-content: flex-start;
+        
+        .message-bubble {
+          margin-right: auto;
+          max-width: calc(75% - 40px);
+        }
+        
+        .message-avatar {
+          order: 1;
+        }
+        
+        .message-bubble {
+          order: 2;
+        }
+      }
+
+      // Your own message (RIGHT SIDE)
+      &.own-message {
+        justify-content: flex-end;
+        
+        .message-bubble {
+          margin-left: auto;
+          max-width: 75%;
+        }
+        
+        .message-avatar-spacer {
+          width: 40px;
+          flex-shrink: 0;
+        }
+      }
+
+      .message-avatar {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        
+        .avatar-img {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          border: 2px solid var(--primary-light);
+          object-fit: cover;
+        }
+      }
+
+      .message-bubble {
+        padding: 12px 16px;
+        border-radius: 18px;
+        position: relative;
+        box-shadow: var(--shadow-light);
+        word-wrap: break-word;
+        min-width: 60px;
+
+        // Other user's bubble (LEFT)
+        &.other-bubble {
+          background: var(--other-message-bg);
+          color: var(--text-primary);
+          border-bottom-left-radius: 6px;
+          border: 1px solid var(--border-color);
+          
+          .message-time {
+            color: var(--text-muted);
+          }
+        }
+
+        // Your own bubble (RIGHT)
+        &.own-bubble {
+          background: var(--own-message-bg);
+          color: white;
+          border-bottom-right-radius: 6px;
+          
+          .message-time {
+            color: rgba(255, 255, 255, 0.9);
+          }
+        }
+
+        .message-text {
+          margin: 0 0 6px 0;
+          line-height: 1.4;
+          font-size: 15px;
+          word-break: break-word;
+          white-space: pre-wrap;
+        }
+
+        .message-time {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 11px;
+          justify-content: flex-end;
+          opacity: 0.9;
+
+          .read-status {
+            font-size: 14px;
+            margin-left: 2px;
+            
+            &.sent {
+              opacity: 0.8;
+            }
+            
+            &.read {
+              color: #34B7F1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .loading-messages {
+    text-align: center;
+    padding: 40px 16px;
+    
+    ion-spinner {
+      margin-bottom: 12px;
+      --color: var(--primary-color);
+    }
+    
+    p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+
+  .no-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    text-align: center;
+    padding: 0 32px;
+
+    .no-messages-icon {
+      font-size: 64px;
+      color: var(--primary-light);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+}
+
+.chat-footer {
+  ion-toolbar {
+    --background: var(--card-background);
+    --border-color: var(--border-color);
+    --border-width: 1px 0 0 0;
+    padding: 8px 0;
+  }
+  
+  .message-composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+
+    .attach-btn {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin: 0;
+      --border-radius: 20px;
+      --color: var(--text-muted);
+      
+      ion-icon {
+        font-size: 22px;
+      }
+    }
+
+    .message-input {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --background: #f8f9fa;
+      border-radius: 24px;
+      flex: 1;
+      font-size: 15px;
+      --color: var(--text-primary);
+      --placeholder-color: var(--text-muted);
+      --placeholder-font-style: normal;
+      min-height: 48px;
+      
+      .input-bottom {
+        padding: 4px 16px 0;
+      }
+    }
+
+    .send-btn {
+      --padding-start: 12px;
+      --padding-end: 12px;
+      margin: 0;
+      --border-radius: 20px;
+      --background: var(--primary-color);
+      --color: white;
+      min-height: 48px;
+      
+      ion-icon {
+        font-size: 20px;
+      }
+      
+      &:disabled {
+        --background: var(--text-muted);
+        opacity: 0.5;
+      }
+      
+      &:not(:disabled) {
+        --background: var(--primary-color);
+      }
+    }
+  }
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+// Small phones (360px and below)
+@media (max-width: 360px) {
+  .chat-container {
+    padding: 12px;
+    
+    .messages-container {
+      gap: 10px;
+      
+      .message-wrapper {
+        .message-bubble {
+          padding: 10px 14px;
+          
+          .message-text {
+            font-size: 14px;
+          }
+        }
+        
+        &.other-message .message-bubble {
+          max-width: calc(75% - 36px);
+        }
+        
+        &.own-message .message-bubble {
+          max-width: 75%;
+        }
+      }
+    }
+  }
+  
+  .chat-footer .message-composer {
+    padding: 0 12px;
+    gap: 6px;
+    
+    .message-input {
+      --padding-start: 14px;
+      --padding-end: 14px;
+      min-height: 44px;
+      font-size: 14px;
+    }
+    
+    .send-btn {
+      min-height: 44px;
+    }
+  }
+  
+  .chat-header ion-toolbar {
+    --min-height: 60px;
+    
+    .header-avatar {
+      width: 36px;
+      height: 36px;
+      margin: 0 10px 0 6px;
+    }
+    
+    .header-title {
+      .user-name {
+        font-size: 16px;
+      }
+      .online-status {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+// Medium phones (375px - 414px)
+@media (min-width: 375px) and (max-width: 414px) {
+  .chat-container {
+    padding: 14px;
+    
+    .messages-container .message-wrapper {
+      &.other-message .message-bubble {
+        max-width: calc(75% - 38px);
+      }
+      
+      &.own-message .message-bubble {
+        max-width: 75%;
+      }
+    }
+  }
+}
+
+// Large phones (414px and above)
+@media (min-width: 414px) {
+  .chat-container {
+    padding: 16px;
+    
+    .messages-container .message-wrapper {
+      &.other-message .message-bubble {
+        max-width: calc(75% - 40px);
+      }
+      
+      &.own-message .message-bubble {
+        max-width: 75%;
+      }
+    }
+  }
+}
+
+// Tablets (768px and above)
+@media (min-width: 768px) {
+  .chat-container {
+    padding: 20px;
+    max-width: 700px;
+    
+    .messages-container {
+      gap: 16px;
+      
+      .message-wrapper {
+        .message-bubble {
+          max-width: 65%;
+          padding: 14px 18px;
+          
+          .message-text {
+            font-size: 16px;
+          }
+        }
+        
+        &.other-message .message-bubble {
+          max-width: calc(65% - 50px);
+        }
+        
+        .message-avatar {
+          width: 36px;
+          height: 36px;
+        }
+        
+        .message-avatar-spacer {
+          width: 44px;
+        }
+      }
+    }
+  }
+  
+  .chat-footer .message-composer {
+    padding: 0 20px;
+    gap: 12px;
+    
+    .message-input {
+      min-height: 52px;
+      font-size: 16px;
+    }
+    
+    .send-btn {
+      min-height: 52px;
+    }
+  }
+}
+
+// Large screens (1024px and above)
+@media (min-width: 1024px) {
+  .chat-container {
+    max-width: 800px;
+    
+    .messages-container .message-wrapper .message-bubble {
+      max-width: 60%;
+      
+      &.other-bubble {
+        max-width: calc(60% - 50px);
+      }
+    }
+  }
+}
+
+// Landscape mode
+@media (max-height: 500px) and (orientation: landscape) {
+  .chat-container {
+    padding: 8px;
+    
+    .messages-container {
+      gap: 8px;
+    }
+    
+    .no-messages {
+      height: 50vh;
+    }
+  }
+  
+  .chat-header ion-toolbar {
+    --min-height: 56px;
+    
+    .header-avatar {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+// Prevent dark mode
+@media (prefers-color-scheme: dark) {
+  :host {
+    --background-color: #f5f5f5 !important;
+    --card-background: #ffffff !important;
+    --text-primary: #2c2c2c !important;
+    --text-secondary: #666666 !important;
+    --text-muted: #999999 !important;
+    --border-color: #e0e0e0 !important;
+    --other-message-bg: #ffffff !important;
+  }
+}

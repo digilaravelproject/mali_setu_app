@@ -1,0 +1,1205 @@
+
+
+
+
+
+
+
+
+<ion-header>
+  <!-- Custom Header -->
+  <div class="custom-header">
+    <div class="header-left">
+      <ion-button fill="clear" routerLink="/tabs/matrimony">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </div>
+    <div class="header-title text-dark">FILTER</div>
+    <div class="header-right">
+      <ion-button fill="clear" (click)="performSearch()" [disabled]="isLoading">
+        <ion-icon name="search"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <div class="filter-tab" [class.active]="activeTab === 'criteria'" (click)="setActiveTab('criteria')">By Criteria</div>
+    <div class="filter-tab" [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">By Profile ID</div>
+    <div class="filter-tab" [class.active]="activeTab === 'saved'" (click)="setActiveTab('saved')">Saved Search</div>
+  </div>
+</ion-header>
+
+<!-- Loading and Results Sections -->
+<div *ngIf="isLoading" class="search-loading">
+  
+  <div class="loading-spinner">
+    <ion-spinner></ion-spinner>
+    <span>Searching profiles...</span>
+  </div>
+</div>
+
+<div *ngIf="errorMessage && !isLoading" class="error-message">
+  <div class="error-icon">⚠️</div>
+  <p>{{ errorMessage }}</p>
+  <button class="retry-button" (click)="performSearch()">Retry Search</button>
+</div>
+
+<div *ngIf="!isLoading && !errorMessage && apiData.length > 0" class="search-results-summary">
+  <p>Found {{ totalRecords }} profiles matching your criteria</p>
+</div>
+
+<div *ngIf="!isLoading && !errorMessage && apiData.length === 0 && totalRecords === 0" class="no-results">
+  <p>No profiles found matching your criteria</p>
+</div>
+
+<ion-content [fullscreen]="true" [class.dark]="isDarkMode">
+  <div class="darkmode" [class.dark]="isDarkMode">
+<div class="content-section" *ngIf="activeTab === 'criteria'">
+      <div class="section-title">Search Profile using criteria</div>
+
+      <!-- Basic Details Section -->
+      <div class="filter-option" 
+           [class.closed]="!basicDetailsOpen" 
+           [class.open]="basicDetailsOpen"
+           (click)="toggleSection('basic')">
+        <div class="option-text">Basic Details</div>
+        <ion-icon [name]="basicDetailsOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="basic-details-content" *ngIf="basicDetailsOpen">
+        <!-- Age Range Section -->
+        <div class="detail-row">
+          <div class="detail-label">Age</div>
+        </div>
+        
+        <div class="age-range-container">
+          <div class="age-inputs">
+            <div class="age-input-group">
+              <span class="age-text">Min. Age</span>
+              <div class="age-value">{{minAge}}</div>
+            </div>
+            <div class="age-input-group">
+              <span class="age-text">Max. Age</span>
+              <div class="age-value">{{maxAge}}</div>
+            </div>
+          </div>
+          
+          <div class="range-container">
+            <div class="range-track">
+              <div class="range-selected" [style.left]="minAgePercent + '%'" [style.width]="(maxAgePercent - minAgePercent) + '%'"></div>
+            </div>
+            <input type="range" class="range-slider" min="18" max="100" [value]="minAge" (input)="updateMinAge($event)">
+            <input type="range" class="range-slider" min="18" max="100" [value]="maxAge" (input)="updateMaxAge($event)">
+          </div>
+        </div>
+        
+        <!-- Profile Created By -->
+        <div class="detail-row">
+          <div class="detail-label">Profile Created By</div>
+        </div>
+        <div class="select-row">
+          <select class="form-select" [(ngModel)]="profileCreatedBy">
+            <option value="Self">Self</option>
+            <option value="Parent">Parent</option>
+            <option value="Sibling">Sibling</option>
+          </select>
+        </div>
+        
+        <!-- Marital Status -->
+        <div class="detail-row">
+          <div class="detail-label">Marital Status</div>
+        </div>
+        
+        <div class="marital-options">
+          <div class="marital-option" 
+               [class.active]="maritalStatus === 'Never Married'"
+               (click)="setMaritalStatus('Never Married')">
+            Never Married
+          </div>
+          <div class="marital-option" 
+               [class.active]="maritalStatus === 'Divorced'"
+               (click)="setMaritalStatus('Divorced')">
+            Divorced
+          </div>
+          <div class="marital-option" 
+               [class.active]="maritalStatus === 'Widow'"
+               (click)="setMaritalStatus('Widow')">
+            Widow
+          </div>
+        </div>
+        
+        <!-- Mother Tongue -->
+        <div class="detail-row">
+          <div class="detail-label">Mother Tongue</div>
+        </div>
+        <div class="select-row">
+          <div class="select-with-icon">
+            <select class="form-select" [(ngModel)]="language">
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+              <option value="Marathi">Marathi</option>
+              <option value="Spanish">Spanish</option>
+            </select>
+            <ion-icon name="chevron-down" class="select-icon"></ion-icon>
+          </div>
+        </div>
+        
+        <!-- Height -->
+        <div class="detail-row">
+          <div class="detail-label">Height</div>
+          <div class="detail-value height-value">{{getHeightDisplay()}}</div>
+        </div>
+        
+        <div class="range-container">
+          <div class="range-track">
+            <div class="range-selected" [style.width]="heightPercent + '%'"></div>
+          </div>
+          <input type="range" class="range-slider" min="48" max="96" [value]="heightValue" (input)="updateHeight($event)">
+        </div>
+        
+        <!-- Physical Status -->
+        <div class="detail-row">
+          <div class="detail-label">Physical Status</div>
+        </div>
+        
+        <div class="status-options">
+          <div class="status-option" 
+               [class.active]="physicalStatus === 'Normal'"
+               (click)="setPhysicalStatus('Normal')">
+            Normal
+          </div>
+          <div class="status-option" 
+               [class.active]="physicalStatus === 'Physically Challenged'"
+               (click)="setPhysicalStatus('Physically Challenged')">
+            Physically Challenged
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Details Section -->
+      <div class="filter-option" 
+           [class.closed]="!professionalDetailsOpen" 
+           [class.open]="professionalDetailsOpen"
+           (click)="toggleSection('professional')">
+        <div class="option-text">Professional Details</div>
+        <ion-icon [name]="professionalDetailsOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="professional-details-content" *ngIf="professionalDetailsOpen">
+        <!-- Annual Income -->
+        <div class="detail-row">
+          <div class="detail-label">Annual Income</div>
+          <div class="detail-value">Rs. {{annualIncome.toLocaleString()}}</div>
+        </div>
+        
+        <div class="range-container">
+          <div class="range-track">
+            <div class="range-selected" [style.width]="annualIncomePercent + '%'"></div>
+          </div>
+          <input type="range" class="range-slider" min="0" max="1000000" [value]="annualIncome" (input)="updateAnnualIncome($event)">
+        </div>
+        
+        <!-- Education -->
+        <div class="detail-row">
+          <div class="detail-label">Education</div>
+        </div>
+        <div class="select-row">
+          <div class="select-with-icon">
+            <select class="form-select" [(ngModel)]="educationLevel">
+              <option value="MBA">MBA</option>
+              <option value="High School">High School</option>
+              <option value="Bachelor's Degree">Bachelor's Degree</option>
+              <option value="Master's Degree">Master's Degree</option>
+              <option value="Doctorate">Doctorate</option>
+            </select>
+            <ion-icon name="chevron-down" class="select-icon"></ion-icon>
+          </div>
+        </div>
+        
+        <!-- Employment Type -->
+        <div class="detail-row">
+          <div class="detail-label">Employment Type</div>
+        </div>
+        
+        <div class="employment-options">
+          <label class="employment-option">
+            <input type="radio" name="employmentType" value="Employed" [checked]="employmentType === 'Employed'" (change)="setEmploymentType('Employed')">
+            <span class="checkmark"></span>
+            Employed
+          </label>
+          <label class="employment-option">
+            <input type="radio" name="employmentType" value="Business Owner" [checked]="employmentType === 'Business Owner'" (change)="setEmploymentType('Business Owner')">
+            <span class="checkmark"></span>
+            Business Owner
+          </label>
+          <label class="employment-option">
+            <input type="radio" name="employmentType" value="Self Employed" [checked]="employmentType === 'Self Employed'" (change)="setEmploymentType('Self Employed')">
+            <span class="checkmark"></span>
+            Self Employed
+          </label>
+        </div>
+        
+        <!-- Occupation -->
+        <div class="detail-row occupation-header">
+          <div class="detail-label">Occupation</div>
+        </div>
+        
+        <div class="occupation-options">
+          <div class="occupation-option" 
+               [class.active]="occupationType === 'Engineering'"
+               (click)="setOccupation('Engineering')">
+            Engineering
+          </div>
+          <div class="occupation-option" 
+               [class.active]="occupationType === 'IT & Software'"
+               (click)="setOccupation('IT & Software')">
+            IT & Software
+          </div>
+          <div class="occupation-option" 
+               [class.active]="occupationType === 'Civil Services'"
+               (click)="setOccupation('Civil Services')">
+            Civil Services
+          </div>
+        </div>
+      </div>
+
+      <!-- Religious Details Section -->
+      <div class="filter-option" 
+           [class.closed]="!religiousDetailsOpen" 
+           [class.open]="religiousDetailsOpen"
+           (click)="toggleSection('religious')">
+        <div class="option-text">Religious Details</div>
+        <ion-icon [name]="religiousDetailsOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="religious-details-content" *ngIf="religiousDetailsOpen">
+        <!-- Premium Box -->
+        <div class="premium-box">
+          <div class="premium-header">
+            <img src="assets/crown.png" alt="Premium" class="crown-icon" />
+            <div class="premium-text">PREMIUM</div>
+          </div>
+          <div class="premium-message">
+            To access these premium filters, <span class="upgrade-now">UPGRADE NOW</span>
+          </div>
+
+          <!-- Profiles with Horoscope -->
+          <div class="premium-option">
+            <div class="premium-option-text">
+              <span>Profiles with horoscope</span>
+              <span class="option-subtext">Matches who have added horoscope</span>
+            </div>
+            <div class="premium-checkbox">
+              <input type="checkbox" disabled />
+              <img src="assets/lock.png" alt="Locked" class="lock-icon" />
+            </div>
+          </div>
+
+          <!-- Star -->
+          <div class="premium-option">
+            <div class="premium-option-text">
+              <span>Star</span>
+            </div>
+            <div class="premium-checkbox">
+              <input type="checkbox" disabled />
+              <img src="assets/lock.png" alt="Locked" class="lock-icon" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Manglik -->
+        <div class="manglik-section">
+          <div class="detail-label">Manglik</div>
+          <div class="manglik-options">
+            <div class="manglik-option"
+                 [class.active]="manglikStatus === 'dontknow'"
+                 (click)="setManglikStatus('dontknow')">
+              Don't Know
+            </div>
+            <div class="manglik-option"
+                 [class.active]="manglikStatus === 'yes'"
+                 (click)="setManglikStatus('yes')">
+              Yes
+            </div>
+            <div class="manglik-option"
+                 [class.active]="manglikStatus === 'doesntmatter'"
+                 (click)="setManglikStatus('doesntmatter')">
+              Doesn't Matter
+            </div>
+            <div class="manglik-option"
+                 [class.active]="manglikStatus === 'no'"
+                 (click)="setManglikStatus('no')">
+              No
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Details Section -->
+      <div class="filter-option" 
+           [class.closed]="!familyDetailsOpen" 
+           [class.open]="familyDetailsOpen"
+           (click)="toggleSection('family')">
+        <div class="option-text">Family Details</div>
+        <ion-icon [name]="familyDetailsOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="family-content" *ngIf="familyDetailsOpen">
+        <!-- Family Status -->
+<!-- Family Status Section -->
+<div class="family-status">
+  <div class="heading">Family Status</div>
+  <div class="select-wrapper">
+    <select class="status-select" [(ngModel)]="familyStatus">
+      <option value="">Select an option</option>
+      <option value="upper">Upper Class</option>
+      <option value="middle">Middle Class</option>
+      <option value="affluent">Affluent</option>
+    </select>
+  </div>
+</div>
+
+        
+        <!-- Family Type -->
+        <div class="family-type">
+          <div class="heading">Family Type</div>
+          <div class="type-options">
+            <div class="type-option" 
+                 [class.active]="selectedFamilyType === 'nuclear'" 
+                 (click)="selectFamilyType('nuclear')">
+              <div class="icon-wrapper">
+                <img src="assets/icon/family.png" alt="Nuclear Family">
+              </div>
+              <div class="option-label">Nuclear</div>
+            </div>
+            
+            <div class="type-option" 
+                 [class.active]="selectedFamilyType === 'joint'" 
+                 (click)="selectFamilyType('joint')">
+              <div class="icon-wrapper">
+                <img src="assets/icon/joint.png" alt="Joint Family">
+              </div>
+              <div class="option-label">Joint</div>
+            </div>
+            
+            <div class="type-option" 
+                 [class.active]="selectedFamilyType === 'doesnt-matter'" 
+                 (click)="selectFamilyType('doesnt-matter')">
+              <div class="icon-wrapper">
+                <img src="assets/icon/null.png" alt="Doesn't Matter">
+              </div>
+              <div class="option-label">Doesn't Matter</div>
+            </div>
+            
+            <div class="type-option" 
+                 [class.active]="selectedFamilyType === 'not-specified'" 
+                 (click)="selectFamilyType('not-specified')">
+              <div class="icon-wrapper">
+                <img src="assets/icon/x-mark.png" alt="Not Specified">
+              </div>
+              <div class="option-label">Not Specified</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Family Value -->
+        <div class="family-value">
+          <div class="heading">Family Value</div>
+          <div class="value-buttons">
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'liberal'" 
+              (click)="selectFamilyValue('liberal')">
+              Liberal
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'moderate'" 
+              (click)="selectFamilyValue('moderate')">
+              Moderate
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'traditional'" 
+              (click)="selectFamilyValue('traditional')">
+              Traditional
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'doesnt-matter'" 
+              (click)="selectFamilyValue('doesnt-matter')">
+              Doesn't Matter
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'orthodox'" 
+              (click)="selectFamilyValue('orthodox')">
+              Orthodox
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              [class.active]="selectedFamilyValue === 'not-specified'" 
+              (click)="selectFamilyValue('not-specified')">
+              Not Specified
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location Details Section -->
+      <div class="filter-option" 
+           [class.closed]="!locationDetailsOpen" 
+           [class.open]="locationDetailsOpen"
+           (click)="toggleSection('location')">
+        <div class="option-text">Location Details</div>
+        <ion-icon [name]="locationDetailsOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="location-details-content" *ngIf="locationDetailsOpen">
+        <!-- Nearby Profiles -->
+        <div class="location-section">
+          <div class="location-heading">Nearby Profiles</div>
+          <div class="location-subtext">Matches near your location</div>
+          <div class="checkbox-container">
+            <label class="custom-checkbox">
+              <input type="checkbox" [(ngModel)]="nearbyProfiles">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Country -->
+<div class="location-section">
+  <div class="location-heading">Country</div>
+  <div class="select-wrapper">
+    <select class="form-select" [(ngModel)]="selectedCountry" (change)="selectCountry($event)">
+      <option value="" disabled selected>Select an option</option>
+      <option value="India">India</option>  <!-- Changed to capital -->
+      <option value="United States">United States</option>
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="Canada">Canada</option>
+      <option value="Australia">Australia</option>
+    </select>
+  </div>
+</div>
+
+        <!-- Citizenship -->
+        <div class="location-section">
+          <div class="citizenship-header">
+            <div class="location-heading">Citizenship</div>
+            <div class="see-all">See all</div>
+          </div>
+          
+          <div class="citizenship-options-simple">
+            <div class="citizenship-option-simple" *ngFor="let option of citizenshipOptions">
+              <div class="option-label">{{option.label}}</div>
+              <label class="option-checkbox-simple">
+                <input type="checkbox" 
+                       [checked]="option.checked" 
+                       (change)="toggleCitizenship(option, $event)">
+                <span class="checkmark-simple"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lifestyle Section -->
+      <div class="filter-option" 
+           [class.closed]="!lifestyleOpen" 
+           [class.open]="lifestyleOpen"
+           (click)="toggleSection('lifestyle')">
+        <div class="option-text">Lifestyle</div>
+        <ion-icon [name]="lifestyleOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="lifestyle-content" *ngIf="lifestyleOpen">
+        <!-- Eating Habits -->
+        <div class="lifestyle-section">
+          <div class="lifestyle-heading">Eating Habits</div>
+          
+          <div class="eating-habits-options">
+            <div class="eating-option-row">
+              <div class="eating-option-text">Any</div>
+              <label class="eating-toggle-switch">
+                <input type="checkbox" 
+                       [checked]="eatingHabits === 'any'"
+                       (change)="setEatingHabit('any')">
+                <span class="eating-toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="divider-line"></div>
+            
+            <div class="eating-option-row">
+              <div class="eating-option-text">Eggetarian</div>
+              <label class="eating-toggle-switch">
+                <input type="checkbox" 
+                       [checked]="eatingHabits === 'eggetarian'"
+                       (change)="setEatingHabit('eggetarian')">
+                <span class="eating-toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="divider-line"></div>
+            
+            <div class="eating-option-row">
+              <div class="eating-option-text">Vegetarian</div>
+              <label class="eating-toggle-switch">
+                <input type="checkbox" 
+                       [checked]="eatingHabits === 'vegetarian'"
+                       (change)="setEatingHabit('vegetarian')">
+                <span class="eating-toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="divider-line"></div>
+            
+            <div class="eating-option-row">
+              <div class="eating-option-text">Non-Vegetarian</div>
+              <label class="eating-toggle-switch">
+                <input type="checkbox" 
+                       [checked]="eatingHabits === 'non-vegetarian'"
+                       (change)="setEatingHabit('non-vegetarian')">
+                <span class="eating-toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="divider-line"></div>
+            
+            <div class="eating-option-row">
+              <div class="eating-option-text">Not Specified</div>
+              <label class="eating-toggle-switch">
+                <input type="checkbox" 
+                       [checked]="eatingHabits === 'not-specified'"
+                       (change)="setEatingHabit('not-specified')">
+                <span class="eating-toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smoking Habits -->
+        <div class="lifestyle-section">
+          <div class="lifestyle-heading">Smoking Habits</div>
+          
+          <div class="select-wrapper">
+            <select class="form-select" #smokingSelect [(ngModel)]="smokingHabit" (change)="setSmokingHabit(smokingSelect.value)">
+              <option value="" disabled selected>Select an option</option>
+              <option value="Non-Smoker">Non-Smoker</option>
+              <option value="Occasional">Occasional</option>
+              <option value="Regular">Regular</option>
+              <option value="Doesn't Matter">Doesn't Matter</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Drinking Habits -->
+        <div class="lifestyle-section">
+          <div class="lifestyle-heading">Drinking Habits</div>
+          
+          <div class="drinking-habits-options">
+            <div class="drinking-options-row">
+              <div class="drinking-option">
+                <label class="custom-checkbox">
+                  <input type="checkbox" 
+                         [checked]="drinkingHabits[0].checked" 
+                         (change)="toggleDrinkingHabit(drinkingHabits[0], $event)">
+                  <span class="checkmark"></span>
+                  <span class="drinking-label">Never</span>
+                </label>
+              </div>
+              
+              <div class="drinking-option">
+                <label class="custom-checkbox">
+                  <input type="checkbox" 
+                         [checked]="drinkingHabits[1].checked" 
+                         (change)="toggleDrinkingHabit(drinkingHabits[1], $event)">
+                  <span class="checkmark"></span>
+                  <span class="drinking-label">Socially</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="drinking-options-row">
+              <div class="drinking-option">
+                <label class="custom-checkbox">
+                  <input type="checkbox" 
+                         [checked]="drinkingHabits[2].checked" 
+                         (change)="toggleDrinkingHabit(drinkingHabits[2], $event)">
+                  <span class="checkmark"></span>
+                  <span class="drinking-label">Regularly</span>
+                </label>
+              </div>
+              
+              <div class="drinking-option">
+                <label class="custom-checkbox">
+                  <input type="checkbox" 
+                         [checked]="drinkingHabits[4].checked" 
+                         (change)="toggleDrinkingHabit(drinkingHabits[4], $event)">
+                  <span class="checkmark"></span>
+                  <span class="drinking-label">Not Specified</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="drinking-options-row">
+              <div class="drinking-option full-width">
+                <label class="custom-checkbox">
+                  <input type="checkbox" 
+                         [checked]="drinkingHabits[3].checked" 
+                         (change)="toggleDrinkingHabit(drinkingHabits[3], $event)">
+                  <span class="checkmark"></span>
+                  <span class="drinking-label">Doesn't Matter</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Type Section -->
+      <div class="filter-option" 
+           [class.closed]="!profileTypeOpen" 
+           [class.open]="profileTypeOpen"
+           (click)="toggleSection('profileType')">
+        <div class="option-text">Profile Type</div>
+        <ion-icon [name]="profileTypeOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="profile-type-content" *ngIf="profileTypeOpen">
+        <!-- Profile With Photo Option -->
+        <div class="profile-type-section">
+          <div class="profile-option-row">
+            <div class="profile-option-text">Profile With Photo</div>
+            <label class="profile-checkbox-container">
+              <input type="checkbox" (change)="toggleProfileWithPhoto($event)">
+              <span class="profile-checkmark"></span>
+            </label>
+          </div>
+          <div class="profile-description">
+            Matches who have added photos
+          </div>
+        </div>
+
+        <!-- Don't Show Profile Section -->
+        <div class="profile-type-section">
+          <div class="profile-heading">Don't Show Profile</div>
+          <div class="profile-box-container">
+            <!-- Ignored -->
+            <div class="profile-box">
+              <div class="profile-box-content">
+                <ion-icon name="ban-outline" class="profile-icon"></ion-icon>
+                <span class="profile-box-text">Ignored</span>
+              </div>
+            </div>
+
+            <!-- Shortlisted -->
+            <div class="profile-box">
+              <div class="profile-box-content">
+                <ion-icon name="star-outline" class="profile-icon"></ion-icon>
+                <span class="profile-box-text">Shortlisted</span>
+              </div>
+            </div>
+
+            <!-- Already Viewed -->
+            <div class="profile-box">
+              <div class="profile-box-content">
+                <ion-icon name="eye-outline" class="profile-icon"></ion-icon>
+                <span class="profile-box-text">Already Viewed</span>
+              </div>
+            </div>
+
+            <!-- Already Contacted -->
+            <div class="profile-box">
+              <div class="profile-box-content">
+                <ion-icon name="chatbubble-outline" class="profile-icon"></ion-icon>
+                <span class="profile-box-text">Already Contacted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recently Created Profiles Section -->
+      <div class="filter-option" 
+           [class.closed]="!recentlyCreatedOpen" 
+           [class.open]="recentlyCreatedOpen"
+           (click)="toggleSection('recentlyCreated')">
+        <div class="option-text">Recently Created Profiles</div>
+        <ion-icon [name]="recentlyCreatedOpen ? 'caret-up' : 'caret-down'" class="option-icon"></ion-icon>
+      </div>
+
+      <div class="recently-created-content" *ngIf="recentlyCreatedOpen">
+        <!-- Profile Created Heading -->
+        <div class="recently-created-heading">Profile Created</div>
+        
+        <!-- Description Text -->
+        <div class="recently-created-description">
+          Profile based on created date
+        </div>
+        
+        <!-- Button Rows -->
+        <div class="time-filter-buttons">
+          <!-- First Row -->
+          <div class="button-row">
+            <button 
+              class="time-filter-btn" 
+              [class.active]="selectedTimeFilter === 'all'"
+              (click)="selectTimeFilter('all')">
+              All
+            </button>
+            <button 
+              class="time-filter-btn" 
+              [class.active]="selectedTimeFilter === 'today'"
+              (click)="selectTimeFilter('today')">
+              Today
+            </button>
+            <button 
+              class="time-filter-btn" 
+              [class.active]="selectedTimeFilter === 'last3days'"
+              (click)="selectTimeFilter('last3days')">
+              Last 3 Days
+            </button>
+          </div>
+          
+          <!-- Second Row -->
+          <div class="button-row">
+            <button 
+              class="time-filter-btn" 
+              [class.active]="selectedTimeFilter === 'oneweek'"
+              (click)="selectTimeFilter('oneweek')">
+              One Week
+            </button>
+            <button 
+              class="time-filter-btn" 
+              [class.active]="selectedTimeFilter === 'onemonth'"
+              (click)="selectTimeFilter('onemonth')">
+              One Month
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apply and Clear Buttons -->
+      <div class="button-container">
+        <div class="filter-button clear-button" (click)="clearFilters()">Clear</div>
+        <div class="filter-button apply-button" (click)="applyFilters()">APPLY</div>
+      </div>
+    </div>
+
+
+<!-- Success Toast -->
+<ion-toast
+  [isOpen]="showSuccessToast"
+  [message]="successMessage"
+  [duration]="3000"
+  (didDismiss)="showSuccessToast = false">
+</ion-toast>
+
+<!-- Loading Spinner -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <ion-spinner name="crescent"></ion-spinner>
+  <div class="loading-text">Searching profiles...</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Profile ID Search Tab -->
+ <!-- Profile ID Search Tab -->
+<div class="content-section" *ngIf="activeTab === 'profile'">
+
+  
+  <div class="section-title">Search by Profile ID</div>
+
+  <!-- Profile ID Input Section -->
+  <div class="profile-id-section">
+    <div class="profile-id-heading">Enter Matrimony ID</div>
+    <div class="profile-id-input-container">
+      <input 
+        type="text" 
+        class="profile-id-input" 
+        placeholder="Eg. MMs23467 or 1"
+        [(ngModel)]="profileIdInput"
+        (keyup.enter)="searchProfileById()">
+    </div>
+    
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="profileError">
+      {{ profileError }}
+    </div>
+
+    <div class="view-profile-button-container">
+      <button 
+        class="view-profile-button" 
+        (click)="searchProfileById()"
+        [disabled]="isProfileLoading || !profileIdInput.trim()">
+        <ion-spinner *ngIf="isProfileLoading" class="button-spinner"></ion-spinner>
+        {{ isProfileLoading ? 'Searching...' : 'View Profile' }}
+      </button>
+      
+      <button 
+        class="clear-profile-button" 
+        (click)="clearProfileSearch()"
+        *ngIf="profileIdInput || profileByIdData">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Display Card -->
+  <div class="profile-card-container" *ngIf="profileByIdData">
+    <ion-card class="profile-card">
+      <ion-card-header>
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <ion-icon name="person" class="avatar-icon"></ion-icon>
+          </div>
+          <div class="profile-info">
+            <ion-card-title class="profile-name">
+              {{ getProfileName() }}
+            </ion-card-title>
+            <div class="profile-badges">
+              <ion-badge color="primary" class="profile-badge">
+                {{ getProfileAge() }} Years
+              </ion-badge>
+              <ion-badge color="success" class="profile-badge" *ngIf="profileByIdData.marital_status">
+                {{ profileByIdData.personal_details?.marital_status || profileByIdData.marital_status }}
+              </ion-badge>
+              <ion-badge color="warning" class="profile-badge" *ngIf="profileByIdData.approval_status">
+                {{ profileByIdData.approval_status }}
+              </ion-badge>
+            </div>
+          </div>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Basic Information -->
+        <div class="info-section">
+          <h3 class="section-title">Basic Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <ion-icon name="person" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Height & Weight</div>
+                <div class="info-value">{{ profileByIdData.height }}, {{ profileByIdData.weight }}</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <ion-icon name="heart" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Complexion</div>
+                <div class="info-value">{{ profileByIdData.complexion }}</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <ion-icon name="location" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Location</div>
+                <div class="info-value">{{ getProfileLocation() }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Information -->
+        <div class="info-section">
+          <h3 class="section-title">Professional Details</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <ion-icon name="business" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Occupation</div>
+                <div class="info-value">{{ getProfileOccupation() }}</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <ion-icon name="school" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Education</div>
+                <div class="info-value">{{ getProfileEducation() }}</div>
+              </div>
+            </div>
+            <div class="info-item" *ngIf="profileByIdData.professional_details?.annual_income">
+              <ion-icon name="calendar" class="info-icon"></ion-icon>
+              <div class="info-content">
+                <div class="info-label">Annual Income</div>
+                <div class="info-value">{{ profileByIdData.professional_details.annual_income }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifestyle -->
+        <div class="info-section" *ngIf="profileByIdData.lifestyle_details">
+          <h3 class="section-title">Lifestyle</h3>
+          <div class="chips-container">
+            <ion-chip *ngIf="profileByIdData.lifestyle_details.diet" color="primary">
+              {{ profileByIdData.lifestyle_details.diet }}
+            </ion-chip>
+            <ion-chip *ngIf="profileByIdData.lifestyle_details.smoking" color="secondary">
+              Smoking: {{ profileByIdData.lifestyle_details.smoking }}
+            </ion-chip>
+            <ion-chip *ngIf="profileByIdData.lifestyle_details.drinking" color="tertiary">
+              Drinking: {{ profileByIdData.lifestyle_details.drinking }}
+            </ion-chip>
+          </div>
+          <div class="interests-container" *ngIf="profileByIdData.lifestyle_details?.interests?.length">
+            <div class="interests-label">Interests:</div>
+            <div class="interests-list">
+              <span class="interest-tag" *ngFor="let interest of profileByIdData.lifestyle_details.interests">
+                {{ interest }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Family Details -->
+        <div class="info-section" *ngIf="profileByIdData.family_details">
+          <h3 class="section-title">Family Details</h3>
+          <div class="info-grid">
+            <div class="info-item" *ngIf="profileByIdData.family_details.father_name">
+              <div class="info-content">
+                <div class="info-label">Father</div>
+                <div class="info-value">{{ profileByIdData.family_details.father_name }}</div>
+              </div>
+            </div>
+            <div class="info-item" *ngIf="profileByIdData.family_details.mother_name">
+              <div class="info-content">
+                <div class="info-label">Mother</div>
+                <div class="info-value">{{ profileByIdData.family_details.mother_name }}</div>
+              </div>
+            </div>
+            <div class="info-item" *ngIf="profileByIdData.family_details.siblings !== undefined">
+              <div class="info-content">
+                <div class="info-label">Siblings</div>
+                <div class="info-value">{{ profileByIdData.family_details.siblings }}</div>
+              </div>
+            </div>
+            <div class="info-item" *ngIf="profileByIdData.family_details.family_type">
+              <div class="info-content">
+                <div class="info-label">Family Type</div>
+                <div class="info-value">{{ profileByIdData.family_details.family_type }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partner Preferences -->
+        <div class="info-section" *ngIf="profileByIdData.partner_preferences">
+          <h3 class="section-title">Partner Preferences</h3>
+          <div class="preferences-grid">
+            <div class="preference-item" *ngIf="profileByIdData.partner_preferences.age_range">
+              <div class="preference-label">Age Range</div>
+              <div class="preference-value">
+                {{ profileByIdData.partner_preferences.age_range[0] }} - {{ profileByIdData.partner_preferences.age_range[1] }} years
+              </div>
+            </div>
+            <div class="preference-item" *ngIf="profileByIdData.partner_preferences.height_range">
+              <div class="preference-label">Height Range</div>
+              <div class="preference-value">
+                {{ profileByIdData.partner_preferences.height_range[0] }} - {{ profileByIdData.partner_preferences.height_range[1] }}
+              </div>
+            </div>
+            <div class="preference-item" *ngIf="profileByIdData.partner_preferences.education">
+              <div class="preference-label">Education</div>
+              <div class="preference-value">{{ profileByIdData.partner_preferences.education }}</div>
+            </div>
+            <div class="preference-item" *ngIf="profileByIdData.partner_preferences.location_preference">
+              <div class="preference-label">Location Preference</div>
+              <div class="preference-value">{{ profileByIdData.partner_preferences.location_preference }}</div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+        
+        <!-- Profile Metadata -->
+        <div class="profile-meta">
+          <div class="meta-item">
+            <strong>Profile ID:</strong> {{ profileByIdData.id }}
+          </div>
+          <div class="meta-item">
+            <strong>Created:</strong> {{ profileByIdData.created_at | date:'medium' }}
+          </div>
+          <div class="meta-item" *ngIf="profileByIdData.user">
+            <strong>Contact:</strong> {{ profileByIdData.user.phone }}
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</div>
+
+<!-- Success Toast -->
+<ion-toast
+  [isOpen]="showSuccessToast"
+  [message]="successMessage"
+  [duration]="3000"
+  (didDismiss)="showSuccessToast = false">
+</ion-toast>
+
+<!-- Loading Overlay for Profile Search -->
+<div class="loading-overlay" *ngIf="isProfileLoading">
+  <ion-spinner name="crescent"></ion-spinner>
+  <div class="loading-text">Loading Profile...</div>
+</div>
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+    <!-- Saved Searches Tab -->
+    <div *ngIf="activeTab === 'saved'">
+      <div class="saved-searches-container">
+        <div class="saved-searches-header">
+          <div class="saved-searches-title">Your Saved Searches</div>
+          <div class="saved-searches-total">Total(75)</div>
+        </div>
+        
+        <!-- Saved Search Items -->
+        <div class="saved-search-list">
+          <!-- Item 1 -->
+          <div class="saved-search-item">
+            <div class="saved-search-header">
+              <div class="search-title">My Choice</div>
+              <div class="search-actions"> 
+                <ion-icon name="trash-outline" class="action-icon"></ion-icon>
+                <ion-icon name="share-outline" class="action-icon"></ion-icon>
+              </div>
+            </div>
+            <div class="matches-count">276 Matches</div>
+            <button class="show-matches-btn">Show Matches</button>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="saved-search-item">
+            <div class="saved-search-header">
+              <div class="search-title">Age-upto 23</div>
+              <div class="search-actions">
+                <ion-icon name="trash-outline" class="action-icon"></ion-icon>
+                <ion-icon name="share-outline" class="action-icon"></ion-icon>
+              </div>
+            </div>
+            <div class="matches-count">589 Matches</div>
+            <button class="show-matches-btn">Show Matches</button>
+          </div>
+          
+          <!-- Item 3 -->
+          <div class="saved-search-item">
+            <div class="saved-search-header">
+              <div class="search-title">Mumbai Residency</div>
+              <div class="search-actions">
+                <ion-icon name="trash-outline" class="action-icon"></ion-icon>
+                <ion-icon name="share-outline" class="action-icon"></ion-icon>
+              </div>
+            </div>
+            <div class="matches-count">256 Matches</div>
+            <button class="show-matches-btn">Show Matches</button>
+          </div>
+          
+          <!-- Item 4 -->
+          <div class="saved-search-item">
+            <div class="saved-search-header">
+              <div class="search-title">Working MNC</div>
+              <div class="search-actions">
+                <ion-icon name="trash-outline" class="action-icon"></ion-icon>
+                <ion-icon name="share-outline" class="action-icon"></ion-icon>
+              </div>
+            </div>
+            <div class="matches-count">500 Matches</div>
+            <button class="show-matches-btn">Show Matches</button>
+          </div>
+          
+          <!-- Item 5 -->
+          <div class="saved-search-item">
+            <div class="saved-search-header">
+              <div class="search-title">My Choice</div>
+              <div class="search-actions">
+                <ion-icon name="trash-outline" class="action-icon"></ion-icon>
+                <ion-icon name="share-outline" class="action-icon"></ion-icon>
+              </div>
+            </div>
+            <div class="matches-count">276 Matches</div>
+            <button class="show-matches-btn">Show Matches</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+    <ion-toast
+    [isOpen]="showSuccessToast"
+    message="{{successMessage}}"
+    [duration]="3000"
+    position="top"
+    color="success"
+    (didDismiss)="showSuccessToast = false">
+  </ion-toast>
+
+</ion-content>
+<ion-footer></ion-footer>

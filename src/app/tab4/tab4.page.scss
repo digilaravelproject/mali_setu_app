@@ -1,0 +1,1351 @@
+:host {
+  --primary-color: #C62D86;
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --muted: #8a8a8a;
+  --border: #ececec;
+  --soft-pink: rgb(247, 241, 241);
+  --header-bg: #f0f0f0;
+  --text-color: #000000;
+  --input-bg: #ffffff;
+  --input-border: rgb(219, 217, 217);
+}
+
+/* Header styling */
+ion-header {
+  ion-toolbar {
+    --background: var(--header-bg);
+    --color: var(--muted);
+    
+    .back-button {
+      color: var(--muted);
+    }
+    
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-align: start;
+      padding-left: 0;
+      color: var(--text-color);
+    }
+  }
+}
+
+/* base content area */
+.volunteer-content {
+  --background: var(--bg);
+  min-height: 100%;
+  box-sizing: border-box;
+  --padding-bottom: 140px; /* Added bottom space */
+}
+
+/* container-safe keeps consistent margins on all screens */
+.container-safe {
+  padding: clamp(12px, 4vw, 18px);
+  max-width: 980px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+}
+
+/* Overview */
+.overview-wrapper {
+  margin-bottom: 16px;
+}
+
+.overview-label {
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.overview-card {
+  border-radius: 10px;
+  background: var(--soft-pink);
+  border: 1px solid rgba(229, 57, 53, 0.06);
+  margin: 0;
+  box-shadow: none;
+}
+
+.overview-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.overview-left, .overview-right {
+  flex: 1;
+}
+
+.small-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.overview-count {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* Referral link */
+.referral-section {
+  margin: 16px 0;
+}
+
+.referral-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+.referral-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.referral-box {
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+/* ion-input within box */
+.referral-input {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  width: 100%;
+  --background: transparent;
+  font-size: 14px;
+  margin-right: 4px;
+  color: var(--text-color);
+}
+
+/* copy + share buttons */
+.copy-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.share-btn {
+  background-color: var(--primary-color);
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 6px;
+  margin: 0;
+  height: 40px;
+  color: var(  --bg);
+}
+
+/* Referred header */
+.referred-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 12px;
+}
+
+.referred-header .label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.referred-header .view-all {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Referred list cards */
+.referred-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 30px; /* Added bottom margin */
+}
+
+.referred-card {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: none;
+  margin: 0;
+}
+
+.referred-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.referred-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.referred-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-color);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.referred-phone, .referred-email {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* action button (ellipsis) style */
+.referred-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.referred-actions ion-button {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  margin: 0;
+  height: 32px;
+  width: 32px;
+  color: var(--text-color);
+}
+
+/* Footer Styling */
+.app-footer {
+  --background: var(--bg);
+  border-top: none;
+  padding: 0;
+  margin-bottom: -150px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: self-start;
+  justify-content: center;
+  padding: 10px 0;
+  width: 100%;
+  text-align: start;
+}
+
+/* "Initiative by" text */
+.footer-subtitle {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+/* "Anushka Foundation" heading */
+.footer-title {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Loading and Error States */
+.loading-container, .error-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.loading-container ion-spinner {
+  margin-bottom: 16px;
+}
+
+.error-icon {
+  font-size: 48px;
+  display: block;
+  margin: 0 auto 16px;
+  color: var(--primary-color);
+}
+
+/* =============================== */
+/* RESPONSIVE DESIGN FOR ALL SCREENS */
+/* =============================== */
+
+/* Small Phones: 320px to 374px */
+@media (max-width: 374px) {
+  .container-safe {
+    padding: 10px;
+    padding-bottom: 80px;
+  }
+  
+  .overview-count {
+    font-size: 20px;
+  }
+  
+  .referral-input {
+    font-size: 13px;
+  }
+  
+  .referred-name {
+    font-size: 13px;
+  }
+  
+  .referred-phone, .referred-email {
+    font-size: 12px;
+  }
+  
+  .footer-title {
+    font-size: 18px;
+  }
+}
+
+/* iPhone 5/SE: 320x568 */
+@media (width: 320px) and (height: 568px) {
+  .container-safe {
+    padding: 10px;
+    padding-bottom: 70px;
+  }
+  
+  .overview-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Galaxy S5: 360x640 */
+@media (width: 360px) and (height: 640px) {
+  .container-safe {
+    padding: 12px;
+    padding-bottom: 80px;
+  }
+}
+
+/* iPhone 6/7/8: 375x667 */
+@media (width: 375px) and (height: 667px) {
+  .container-safe {
+    padding: 14px;
+    padding-bottom: 90px;
+  }
+}
+
+/* iPhone 6/7/8 Plus: 414x736 */
+@media (width: 414px) and (height: 736px) {
+  .container-safe {
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+}
+
+/* iPhone X/XS/11 Pro: 375x812 */
+@media (width: 375px) and (height: 812px) {
+  .container-safe {
+    padding: 16px;
+    padding-bottom: 110px;
+  }
+}
+
+/* iPhone 12/13/14: 390x844 */
+@media (width: 390px) and (height: 844px) {
+  .container-safe {
+    padding: 16px;
+    padding-bottom: 120px;
+  }
+}
+
+/* iPhone 12/13/14 Pro Max: 428x926 */
+@media (width: 428px) and (height: 926px) {
+  .container-safe {
+    padding: 18px;
+    padding-bottom: 130px;
+  }
+}
+
+/* Pixel 7: 412x915 */
+@media (width: 412px) and (height: 915px) {
+  .container-safe {
+    padding: 16px;
+    padding-bottom: 125px;
+  }
+}
+
+/* Galaxy S8+: 360x740 */
+@media (width: 360px) and (height: 740px) {
+  .container-safe {
+    padding: 12px;
+    padding-bottom: 90px;
+  }
+}
+
+/* Small Tablets: 540x720 */
+@media (width: 540px) and (height: 720px) {
+  .container-safe {
+    padding: 20px;
+    padding-bottom: 110px;
+    max-width: 500px;
+  }
+}
+
+/* iPad Mini: 768x1024 */
+@media (width: 768px) and (height: 1024px) {
+  .container-safe {
+    padding: 24px;
+    padding-bottom: 140px;
+    max-width: 700px;
+  }
+  
+  .referred-list {
+    gap: 10px;
+  }
+  
+  .overview-inner {
+    justify-content: space-around;
+  }
+}
+
+/* Surface Duo: 540x720 */
+@media (width: 540px) and (height: 720px) {
+  .container-safe {
+    padding: 20px;
+    padding-bottom: 110px;
+    max-width: 500px;
+  }
+}
+
+/* iPad Air: 820x1180 */
+@media (width: 820px) and (height: 1180px) {
+  .container-safe {
+    padding: 28px;
+    padding-bottom: 150px;
+    max-width: 760px;
+  }
+}
+
+/* iPad Pro 11": 834x1194 */
+@media (width: 834px) and (height: 1194px) {
+  .container-safe {
+    padding: 30px;
+    padding-bottom: 160px;
+    max-width: 780px;
+  }
+}
+
+/* iPad Pro 12.9": 1024x1366 */
+@media (width: 1024px) and (height: 1366px) {
+  .container-safe {
+    padding: 32px;
+    padding-bottom: 170px;
+    max-width: 900px;
+  }
+}
+
+/* Surface Pro 7: 912x1368 */
+@media (width: 912px) and (height: 1368px) {
+  .container-safe {
+    padding: 30px;
+    padding-bottom: 160px;
+    max-width: 850px;
+  }
+}
+
+/* Nest Hub: 1024x600 */
+@media (width: 1024px) and (height: 600px) {
+  .container-safe {
+    padding: 20px;
+    padding-bottom: 110px;
+    max-width: 950px;
+  }
+}
+
+/* Galaxy Fold: 280x653 */
+@media (width: 280px) and (height: 653px) {
+  .container-safe {
+    padding: 8px;
+    padding-bottom: 60px;
+  }
+  
+  .overview-count {
+    font-size: 18px;
+  }
+  
+  .referred-name {
+    font-size: 12px;
+  }
+  
+  .footer-title {
+    font-size: 16px;
+  }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .container-safe {
+    padding: 10px;
+    padding-bottom: 70px;
+  }
+  
+  .overview-wrapper {
+    margin-bottom: 12px;
+  }
+  
+  .referral-section {
+    margin: 12px 0;
+  }
+  
+  .referred-list {
+    margin-bottom: 20px;
+  }
+}
+
+/* Fix for very small screens */
+@media (max-width: 320px) {
+  .referral-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .share-btn {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+/* Safe area insets for notch devices */
+@supports(padding: max(0px)) {
+  .container-safe {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(80px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Improved touch targets for mobile */
+@media (max-width: 768px) {
+  .referred-card, .view-all {
+    min-height: 44px;
+  }
+  
+  ion-button {
+    min-height: 44px;
+  }
+}
+
+/* Better text rendering */
+.overview-count, .referred-header .label, .page-title {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Ensure content doesn't get cut off at bottom */
+ion-content {
+  --padding-bottom: 10px;
+}
+
+
+
+
+
+
+
+/* Force Volunteer page to always show white/light mode */
+:host {
+  color-scheme: light; /* prevents auto dark inversion */
+}
+
+.volunteer-content,
+.volunteer-content ion-card,
+.volunteer-content ion-item,
+.volunteer-content ion-input,
+.volunteer-content ion-list,
+.volunteer-content ion-chip {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Opportunity cards always white */
+.opportunity-card {
+  background: #ffffff !important;
+  --background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid var(--border);
+}
+
+/* Ensure texts are readable in light theme */
+.page-title,
+.overview-label,
+.overview-count,
+.referral-label,
+.referred-name,
+.referred-phone,
+.referred-email,
+.section-label,
+.contact-info,
+.opportunity-title,
+.opportunity-details,
+.skills-section ion-chip,
+.status-badge {
+  color: #000000 !important;
+}
+
+/* Muted text */
+.small-label,
+.matches-count,
+.footer-subtitle {
+  color: #8a8a8a !important;
+}
+
+/* Buttons keep their designed colors */
+.copy-btn,
+.referred-actions ion-button,
+.opportunity-actions ion-button {
+  color: #000000 !important;
+}
+
+.show-matches-btn,
+.referral-box,
+.referred-card {
+  background: #ffffff !important;
+  border: 1px solid var(--border);
+}
+
+/* Footer stays light */
+.app-footer {
+  background: #ffffff !important;
+}
+
+
+
+
+
+
+
+
+
+// Variables
+:host {
+  --primary-color: #C62D86;
+  --primary-light: #e8a4cd;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+// Reset and Base Styles
+.volunteer-content {
+  --background: #f8f9fa;
+  --ion-background-color: #f8f9fa;
+  --ion-text-color: #333333;
+}
+
+.container-safe {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// Header Styles
+ion-toolbar {
+  --background: #ffffff;
+  --color: #333333;
+  
+  .page-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  
+  .back-button {
+    --color: #333333;
+  }
+}
+
+// Overview Section
+.overview-wrapper {
+  margin-bottom: 20px;
+  
+  .overview-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 12px;
+  }
+}
+
+.overview-card {
+  margin: 0;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  
+  .overview-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .overview-left,
+    .overview-right {
+      text-align: center;
+    }
+    
+    .small-label {
+      font-size: 0.85rem;
+      color: var(--secondary-color);
+      margin-bottom: 4px;
+    }
+    
+    .overview-count {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+  }
+}
+
+// Action Buttons Section
+.action-buttons-section {
+  margin-bottom: 24px;
+}
+
+.action-buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  
+  .action-btn {
+    --border-radius: var(--border-radius);
+    --box-shadow: var(--box-shadow);
+    margin: 0;
+    height: 52px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: none;
+    
+    ion-icon {
+      font-size: 1.2rem;
+    }
+  }
+  
+  .profile-btn {
+    --background: var(--primary-color);
+    --background-hover: #a51c6b;
+    --color: white;
+  }
+  
+  .create-btn {
+    --border-color: var(--primary-color);
+    --color: var(--primary-color);
+    --background-hover: rgba(198, 45, 134, 0.1);
+  }
+}
+
+// Referral Section
+.referral-section {
+  margin-bottom: 24px;
+  
+  .referral-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 12px;
+  }
+}
+
+.referral-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.referral-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 4px;
+  box-shadow: var(--box-shadow);
+  
+  .referral-input {
+    flex: 1;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    font-size: 0.9rem;
+  }
+  
+  .copy-btn {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --color: var(--primary-color);
+  }
+}
+
+.share-btn {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --color: var(--primary-color);
+}
+
+// Referred Section
+.referred-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  .label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+  }
+  
+  .view-all {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
+
+.referred-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.referred-card {
+  margin: 0;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  
+  .referred-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  
+  .referred-left {
+    flex: 1;
+    
+    .referred-name {
+      font-weight: 600;
+      color: var(--dark-color);
+      margin-bottom: 4px;
+    }
+    
+    .referred-phone,
+    .referred-email {
+      font-size: 0.85rem;
+      color: var(--secondary-color);
+      margin-bottom: 2px;
+    }
+  }
+  
+  .referred-actions {
+    margin-left: 12px;
+    
+    ion-button {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      --color: var(--secondary-color);
+    }
+  }
+}
+
+.empty-referred {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--secondary-color);
+  
+  ion-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+  }
+  
+  div {
+    font-size: 1rem;
+  }
+}
+
+// Opportunities Section
+.opportunities-section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  .section-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+  }
+}
+
+.opportunity-card {
+  margin: 0 0 16px 0;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  
+  .contact-info {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    margin-bottom: 4px;
+  }
+  
+  .opportunity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    
+    .opportunity-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark-color);
+      flex: 1;
+      margin-right: 12px;
+    }
+    
+    .opportunity-actions {
+      display: flex;
+      gap: 4px;
+      
+      ion-button {
+        --padding-start: 6px;
+        --padding-end: 6px;
+        --color: var(--secondary-color);
+      }
+    }
+  }
+  
+  .opportunity-details {
+    margin-bottom: 12px;
+    
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--secondary-color);
+      
+      ion-icon {
+        font-size: 1rem;
+        color: var(--primary-color);
+      }
+    }
+  }
+  
+  .skills-section {
+    margin-bottom: 12px;
+    
+    ion-chip {
+      margin: 2px 4px 2px 0;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .opportunity-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--secondary-color);
+      color: white;
+      
+      &.active {
+        background: var(--success-color);
+      }
+    }
+  }
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--secondary-color);
+  
+  ion-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+  
+  div {
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+}
+
+.error-state {
+  color: var(--danger-color);
+}
+
+// Footer
+.app-footer {
+  margin-top: 32px;
+  padding: 20px 0;
+  text-align: center;
+  border-top: 1px solid #e9ecef;
+  
+  .footer-subtitle {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 4px;
+  }
+  
+  .footer-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+  }
+}
+
+// ===========================================================================
+// RESPONSIVE BREAKPOINTS
+// ===========================================================================
+
+// Small Mobile Devices (320px - 374px)
+@media (max-width: 374px) {
+  .container-safe {
+    padding: 12px;
+  }
+  
+  .overview-card .overview-inner .overview-count {
+    font-size: 1.7rem;
+  }
+  
+  .action-buttons-container .action-btn {
+    height: 48px;
+    font-size: 0.95rem;
+  }
+  
+  .referral-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .referral-box {
+    width: 100%;
+  }
+  
+  .share-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// Standard Mobile Devices (375px - 414px)
+@media (min-width: 375px) and (max-width: 414px) {
+  .container-safe {
+    padding: 14px;
+  }
+  
+  .action-buttons-container {
+    gap: 10px;
+  }
+}
+
+// iPhone 6/7/8 (375x667)
+@media (width: 375px) and (height: 667px) {
+  .container-safe {
+    padding: 14px;
+  }
+  
+  .overview-wrapper,
+  .referral-section,
+  .referred-header {
+    margin-bottom: 16px;
+  }
+}
+
+// iPhone 12/13 (390x844)
+@media (width: 390px) and (height: 844px) {
+  .container-safe {
+    padding: 16px;
+  }
+}
+
+// iPhone 14 Pro Max (430x932)
+@media (width: 430px) and (height: 932px) {
+  .container-safe {
+    padding: 18px;
+  }
+  
+  .action-buttons-container .action-btn {
+    height: 56px;
+    font-size: 1.1rem;
+  }
+}
+
+// Medium Mobile Devices (415px - 480px)
+@media (min-width: 415px) and (max-width: 480px) {
+  .container-safe {
+    padding: 16px;
+  }
+  
+  .action-buttons-container {
+    flex-direction: row;
+    gap: 12px;
+    
+    .action-btn {
+      flex: 1;
+    }
+  }
+}
+
+// Large Mobile Devices (481px - 767px)
+@media (min-width: 481px) and (max-width: 767px) {
+  .container-safe {
+    padding: 20px;
+  }
+  
+  .action-buttons-container {
+    flex-direction: row;
+    gap: 16px;
+    
+    .action-btn {
+      flex: 1;
+      height: 56px;
+      font-size: 1.05rem;
+    }
+  }
+  
+  .overview-card .overview-inner {
+    justify-content: space-around;
+  }
+}
+
+// Tablets (768px - 1024px)
+@media (min-width: 768px) and (max-width: 1024px) {
+  .container-safe {
+    padding: 24px;
+    max-width: 700px;
+  }
+  
+  .action-buttons-container {
+    flex-direction: row;
+    gap: 20px;
+    
+    .action-btn {
+      flex: 1;
+      height: 60px;
+      font-size: 1.1rem;
+    }
+  }
+  
+  .referral-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .referred-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  .opportunities-section .section-header {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .opportunity-card {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Large Tablets (820x1180, 912x1368)
+@media (width: 820px) and (height: 1180px),
+       (width: 912px) and (height: 1368px) {
+  .container-safe {
+    padding: 32px;
+    max-width: 750px;
+  }
+  
+  .action-buttons-container .action-btn {
+    height: 64px;
+    font-size: 1.2rem;
+  }
+}
+
+// Desktop (1025px and above)
+@media (min-width: 1025px) {
+  .container-safe {
+    padding: 32px;
+    max-width: 800px;
+  }
+  
+  .action-buttons-container {
+    flex-direction: row;
+    gap: 24px;
+    
+    .action-btn {
+      flex: 1;
+      height: 64px;
+      font-size: 1.2rem;
+    }
+  }
+  
+  .referred-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+// Landscape Mobile Devices
+@media (max-height: 500px) and (orientation: landscape) {
+  .container-safe {
+    padding: 8px;
+  }
+  
+  .overview-wrapper,
+  .action-buttons-section,
+  .referral-section,
+  .referred-header {
+    margin-bottom: 12px;
+  }
+  
+  .action-buttons-container {
+    flex-direction: row;
+    gap: 8px;
+    
+    .action-btn {
+      height: 44px;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// High DPI Screens
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .overview-card,
+  .referred-card,
+  .opportunity-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Dark Mode Support
+@media (prefers-color-scheme: dark) {
+  .volunteer-content {
+    --background: #121212;
+    --ion-background-color: #121212;
+    --ion-text-color: #ffffff;
+  }
+  
+  ion-toolbar {
+    --background: #1e1e1e;
+    --color: #ffffff;
+  }
+  
+  .overview-card,
+  .referred-card,
+  .opportunity-card,
+  .referral-box {
+    --background: #1e1e1e;
+    background: #1e1e1e;
+  }
+  
+  .referral-input {
+    --background: #1e1e1e;
+    --color: #ffffff;
+  }
+}
+
+// Animation Classes
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Focus States for Accessibility
+.action-btn:focus-visible,
+.referral-input:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+// Print Styles
+@media print {
+  .action-buttons-section,
+  .share-btn {
+    display: none;
+  }
+  
+  .container-safe {
+    padding: 0;
+  }
+  
+  .overview-card,
+  .referred-card,
+  .opportunity-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

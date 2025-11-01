@@ -1,0 +1,592 @@
+<ion-header [translucent]="true" class="ion-no-border custom-header">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/total-business" class="custom-back-button" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title">{{ business?.business_name || 'Business Details' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="retryLoad()" [disabled]="loading" class="refresh-btn">
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="business-details-content">
+  <!-- Toast Notification -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+
+  <!-- Error Message -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card class="error-card">
+      <ion-card-content class="error-content">
+        <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+        <h3>Unable to Load Data</h3>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()" class="retry-btn">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-container">
+      <ion-spinner class="custom-spinner"></ion-spinner>
+      <p>Loading business details...</p>
+    </div>
+  </div>
+
+  <!-- Business Details -->
+  <div *ngIf="!loading && !error && business" class="business-details">
+    
+    <!-- Business Header -->
+    <div class="business-header-section">
+      <ion-card class="header-card">
+        <ion-card-content class="header-content">
+          <div class="business-main-info">
+            <div class="business-title-section">
+              <div class="business-avatar">
+                <ion-icon 
+                  [name]="business.business_type === 'product' ? 'bag-outline' : 'construct-outline'" 
+                  class="avatar-icon">
+                </ion-icon>
+              </div>
+              <div class="business-title">
+                <h1 class="business-name">{{ business.business_name }}</h1>
+                <div class="business-meta">
+                  <span class="business-type">{{ business.business_type | titlecase }}</span>
+                  <span class="business-category">{{ business.category?.name || 'Uncategorized' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="status-badges">
+              <ion-badge [color]="getVerificationStatusColor(business.verification_status)" class="verification-badge">
+                <ion-icon [name]="getVerificationStatusIcon(business.verification_status)" class="badge-icon"></ion-icon>
+                {{ business.verification_status | titlecase }}
+              </ion-badge>
+              <ion-badge [color]="business.status === 'active' ? 'success' : 'warning'" class="status-badge">
+                {{ business.status | titlecase }}
+              </ion-badge>
+            </div>
+          </div>
+
+          <div class="business-stats">
+            <div class="stat-item">
+              <div class="stat-value">{{ business.products?.length || 0 }}</div>
+              <div class="stat-label">Products</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ business.services?.length || 0 }}</div>
+              <div class="stat-label">Services</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ business.jobs?.length || 0 }}</div>
+              <div class="stat-label">Jobs</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ formatPrice(calculateTotalValue(business).toString()) }}</div>
+              <div class="stat-label">Total Value</div>
+            </div>
+          </div>
+
+          <p class="business-description">
+            {{ business.description || 'No description available' }}
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Segment Control -->
+    <div class="segment-section">
+      <ion-segment [value]="activeSegment" (ionChange)="segmentChanged($event)" class="custom-segment" scrollable="true">
+        <ion-segment-button value="products" class="segment-btn">
+          <ion-label>Products ({{ business.products?.length || 0 }})</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="services" class="segment-btn">
+          <ion-label>Services ({{ business.services?.length || 0 }})</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="jobs" class="segment-btn">
+          <ion-label>Jobs ({{ business.jobs?.length || 0 }})</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="info" class="segment-btn">
+          <ion-label>Business Info</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Products Section -->
+    <div *ngIf="activeSegment === 'products'" class="items-section">
+      <div class="section-header">
+        <h2 class="section-title">Products Portfolio</h2>
+        <p class="section-subtitle">All products offered by this business</p>
+      </div>
+
+      <div *ngIf="!business.products || business.products.length === 0" class="empty-state">
+        <ion-card class="empty-card">
+          <ion-card-content class="empty-content">
+            <ion-icon name="bag-outline" class="empty-icon"></ion-icon>
+            <h3>No Products Found</h3>
+            <p>This business hasn't added any products yet.</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <div *ngIf="business.products && business.products.length > 0" class="items-grid">
+        <ion-grid class="items-grid-container">
+          <ion-row>
+            <ion-col 
+              size="12" 
+              size-sm="6" 
+              size-md="4" 
+              size-lg="3"
+              *ngFor="let product of business.products"
+              class="item-col"
+            >
+              <ion-card class="item-card">
+                <div class="item-header">
+                  <div class="item-icon-wrapper product">
+                    <ion-icon name="bag-outline" class="item-icon"></ion-icon>
+                  </div>
+                  <div class="item-title-section">
+                    <h3 class="item-name">{{ product.name }}</h3>
+                    <p class="item-price">{{ formatPrice(product.cost) }}</p>
+                  </div>
+                </div>
+
+                <ion-card-content class="item-content">
+                  <p class="item-description">
+                    {{ product.description || 'No description available' }}
+                  </p>
+                  
+                  <div class="item-meta">
+                    <div class="meta-badges">
+                      <ion-badge [color]="getStatusBadgeColor(product.status)" class="status-badge">
+                        {{ product.status | titlecase }}
+                      </ion-badge>
+                    </div>
+                    <div class="meta-date">
+                      <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+                      <span class="date-text">{{ formatDate(product.created_at) }}</span>
+                    </div>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div *ngIf="activeSegment === 'services'" class="items-section">
+      <div class="section-header">
+        <h2 class="section-title">Services Portfolio</h2>
+        <p class="section-subtitle">All services offered by this business</p>
+      </div>
+
+      <div *ngIf="!business.services || business.services.length === 0" class="empty-state">
+        <ion-card class="empty-card">
+          <ion-card-content class="empty-content">
+            <ion-icon name="construct-outline" class="empty-icon"></ion-icon>
+            <h3>No Services Found</h3>
+            <p>This business hasn't added any services yet.</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <div *ngIf="business.services && business.services.length > 0" class="items-grid">
+        <ion-grid class="items-grid-container">
+          <ion-row>
+            <ion-col 
+              size="12" 
+              size-sm="6" 
+              size-md="4" 
+              size-lg="3"
+              *ngFor="let service of business.services"
+              class="item-col"
+            >
+              <ion-card class="item-card">
+                <div class="item-header">
+                  <div class="item-icon-wrapper service">
+                    <ion-icon name="construct-outline" class="item-icon"></ion-icon>
+                  </div>
+                  <div class="item-title-section">
+                    <h3 class="item-name">{{ service.name }}</h3>
+                    <p class="item-price">{{ formatPrice(service.cost) }}</p>
+                  </div>
+                </div>
+
+                <ion-card-content class="item-content">
+                  <p class="item-description">
+                    {{ service.description || 'No description available' }}
+                  </p>
+                  
+                  <div class="item-meta">
+                    <div class="meta-badges">
+                      <ion-badge [color]="getStatusBadgeColor(service.status)" class="status-badge">
+                        {{ service.status | titlecase }}
+                      </ion-badge>
+                    </div>
+                    <div class="meta-date">
+                      <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+                      <span class="date-text">{{ formatDate(service.created_at) }}</span>
+                    </div>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+
+    <!-- Jobs Section -->
+   <!-- Jobs Section -->
+<!-- Jobs Section -->
+<div *ngIf="activeSegment === 'jobs'" class="jobs-section">
+  <div class="section-header">
+    <div class="header-top">
+      <h2 class="section-title">Job Opportunities</h2>
+      <ion-button 
+        fill="clear" 
+        class="view-applications-btn"
+        routerLink="/job-applications"
+        color="primary">
+        <ion-icon name="document-text-outline" slot="start"></ion-icon>
+         Applied job
+      </ion-button>
+    </div>
+    <p class="section-subtitle">Current job openings at {{ business?.business_name }}</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!business || !business.jobs || business.jobs.length === 0" class="empty-state">
+    <ion-card class="empty-card">
+      <ion-card-content class="empty-content">
+        <div class="empty-icon-wrapper">
+          <ion-icon name="briefcase-outline" class="empty-icon"></ion-icon>
+        </div>
+        <h3>No Jobs Available</h3>
+        <p>This business hasn't posted any job openings yet.</p>
+        <ion-button fill="outline" color="medium" (click)="retryLoad()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Refresh
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Jobs Grid -->
+  <div *ngIf="business && business.jobs && business.jobs.length > 0" class="jobs-grid">
+    <ion-grid class="jobs-grid-container">
+      <ion-row>
+        <ion-col 
+          size="12" 
+          size-sm="6" 
+          size-lg="4"
+          *ngFor="let job of business.jobs"
+          class="job-col">
+          <ion-card 
+            class="job-card" 
+            [class.job-inactive]="!isJobActive(job)">
+            
+            <!-- Job Header -->
+            <div class="job-header">
+              <div class="job-icon-wrapper">
+                <ion-icon name="briefcase-outline" class="job-icon"></ion-icon>
+              </div>
+              <div class="job-title-section">
+                <h3 class="job-title">{{ job.title }}</h3>
+                <p class="job-salary">{{ job.salary_range || 'Salary not specified' }}</p>
+              </div>
+            </div>
+
+            <ion-card-content class="job-content">
+              <!-- Job Description -->
+              <p class="job-description">
+                {{ (job.description | slice:0:120) || 'No description available' }}{{ job.description && job.description.length > 120 ? '...' : '' }}
+              </p>
+              
+              <!-- Job Meta Information -->
+              <div class="job-meta-info">
+                <div class="job-meta-item" *ngIf="job.location">
+                  <ion-icon name="location-outline" class="meta-icon"></ion-icon>
+                  <span class="meta-text">{{ job.location }}</span>
+                </div>
+                <div class="job-meta-item" *ngIf="job.job_type">
+                  <ion-icon name="business-outline" class="meta-icon"></ion-icon>
+                  <span class="meta-text">{{ job.job_type }}</span>
+                </div>
+                <div class="job-meta-item" *ngIf="job.employment_type">
+                  <ion-icon name="time-outline" class="meta-icon"></ion-icon>
+                  <span class="meta-text">{{ job.employment_type | titlecase }}</span>
+                </div>
+                <div class="job-meta-item" *ngIf="getDaysUntilExpiry(job) > 0">
+                  <ion-icon name="calendar-outline" class="meta-icon"></ion-icon>
+                  <span class="meta-text">Expires in {{ getDaysUntilExpiry(job) }} days</span>
+                </div>
+              </div>
+
+              <!-- Skills Section -->
+              <div class="job-skills" *ngIf="job.skills_required && job.skills_required.length > 0">
+                <ion-chip 
+                  *ngFor="let skill of job.skills_required.slice(0, 3)" 
+                  class="skill-chip"
+                  [color]="getExperienceLevelColor(job.experience_level)">
+                  {{ skill }}
+                </ion-chip>
+                <ion-chip 
+                  *ngIf="job.skills_required.length > 3" 
+                  class="skill-chip-more">
+                  +{{ job.skills_required.length - 3 }} more
+                </ion-chip>
+              </div>
+              
+              <!-- Apply Button Section -->
+              <div class="apply-section">
+                <ion-button 
+                  expand="block" 
+                  class="apply-btn"
+                  [color]="getApplyButtonState(job).color"
+                  [disabled]="getApplyButtonState(job).disabled"
+                  (click)="applyForJob(job)"
+                  size="small">
+                  <ion-icon 
+                    *ngIf="!applyingJobs.has(job.id)" 
+                    name="document-text-outline" 
+                    slot="start">
+                  </ion-icon>
+                  <ion-spinner 
+                    *ngIf="applyingJobs.has(job.id)" 
+                    name="crescent" 
+                    slot="start">
+                  </ion-spinner>
+                  {{ getApplyButtonState(job).text }}
+                </ion-button>
+                
+                <!-- Status Badges -->
+                <div class="job-status-badges">
+                  <ion-badge 
+                    [color]="isJobActive(job) ? 'success' : 'warning'" 
+                    class="status-badge">
+                    {{ isJobActive(job) ? 'Active' : 'Expired' }}
+                  </ion-badge>
+                  <ion-badge 
+                    *ngIf="hasUserApplied(job.id)"
+                    color="success" 
+                    class="status-badge applied-badge">
+                    <ion-icon name="checkmark-outline" class="badge-icon"></ion-icon>
+                    Applied
+                  </ion-badge>
+                </div>
+              </div>
+
+              <!-- Job Footer -->
+              <div class="job-footer">
+                <div class="job-meta">
+                  <div class="meta-badges">
+                    <ion-badge 
+                      *ngIf="job.experience_level"
+                      [color]="getExperienceLevelColor(job.experience_level)" 
+                      class="experience-badge">
+                      {{ job.experience_level | titlecase }}
+                    </ion-badge>
+                  </div>
+                  <div class="meta-date" *ngIf="job.application_deadline">
+                    <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+                    <span class="date-text">Apply by {{ formatDate(job.application_deadline) }}</span>
+                  </div>
+                </div>
+                
+                <ion-button 
+                  fill="clear" 
+                  class="view-details-btn"
+                  (click)="openJobDetails(job)">
+                  View Details
+                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    <!-- Business Info Section -->
+    <div *ngIf="activeSegment === 'info'" class="info-section">
+      <div class="section-header">
+        <h2 class="section-title">Business Information</h2>
+        <p class="section-subtitle">Complete details about this business</p>
+      </div>
+
+      <div class="info-grid-container">
+        <ion-grid class="info-grid">
+          <ion-row>
+            <!-- Contact Information -->
+            <ion-col size="12" size-md="6" class="info-col">
+              <ion-card class="info-card">
+                <ion-card-header class="info-card-header">
+                  <ion-card-title class="info-card-title">
+                    <ion-icon name="business-outline" class="title-icon"></ion-icon>
+                    Contact Information
+                  </ion-card-title>
+                </ion-card-header>
+                <ion-card-content class="info-card-content">
+                  <div class="contact-item">
+                    <ion-icon name="mail-outline" class="contact-icon"></ion-icon>
+                    <div class="contact-details">
+                      <strong>Email Address</strong>
+                      <span>{{ business.contact_email }}</span>
+                    </div>
+                  </div>
+                  <div class="contact-item">
+                    <ion-icon name="call-outline" class="contact-icon"></ion-icon>
+                    <div class="contact-details">
+                      <strong>Phone Number</strong>
+                      <span>{{ formatPhoneNumber(business.contact_phone) }}</span>
+                    </div>
+                  </div>
+                  <div *ngIf="business.website" class="contact-item">
+                    <ion-icon name="globe-outline" class="contact-icon"></ion-icon>
+                    <div class="contact-details">
+                      <strong>Website</strong>
+                      <span>{{ business.website }}</span>
+                    </div>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+
+            <!-- Business Status -->
+            <ion-col size="12" size-md="6" class="info-col">
+              <ion-card class="info-card">
+                <ion-card-header class="info-card-header">
+                  <ion-card-title class="info-card-title">
+                    <ion-icon name="stats-chart-outline" class="title-icon"></ion-icon>
+                    Business Status
+                  </ion-card-title>
+                </ion-card-header>
+                <ion-card-content class="info-card-content">
+                  <div class="status-grid">
+                    <div class="status-item">
+                      <strong>Verification Status</strong>
+                      <ion-badge [color]="getVerificationStatusColor(business.verification_status)" class="status-badge">
+                        {{ business.verification_status | titlecase }}
+                      </ion-badge>
+                    </div>
+                    <div class="status-item">
+                      <strong>Business Status</strong>
+                      <ion-badge [color]="getStatusBadgeColor(business.status)" class="status-badge">
+                        {{ business.status | titlecase }}
+                      </ion-badge>
+                    </div>
+                    <div class="status-item">
+                      <strong>Subscription</strong>
+                      <span>{{ business.subscription_status | titlecase }}</span>
+                    </div>
+                    <div class="status-item" *ngIf="business.verified_at">
+                      <strong>Verified On</strong>
+                      <span>{{ formatDate(business.verified_at) }}</span>
+                    </div>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+
+          <ion-row>
+            <!-- Additional Information -->
+            <ion-col size="12" size-md="6" class="info-col">
+              <ion-card class="info-card">
+                <ion-card-header class="info-card-header">
+                  <ion-card-title class="info-card-title">
+                    <ion-icon name="information-circle-outline" class="title-icon"></ion-icon>
+                    Additional Information
+                  </ion-card-title>
+                </ion-card-header>
+                <ion-card-content class="info-card-content">
+                  <div class="info-grid-details">
+                    <div class="info-item">
+                      <strong>Business Type</strong>
+                      <span>{{ business.business_type | titlecase }}</span>
+                    </div>
+                    <div class="info-item">
+                      <strong>Category</strong>
+                      <span>{{ business.category?.name || 'Unknown' }}</span>
+                    </div>
+                    <div class="info-item">
+                      <strong>Created On</strong>
+                      <span>{{ formatDate(business.created_at) }}</span>
+                    </div>
+                    <div class="info-item">
+                      <strong>Last Updated</strong>
+                      <span>{{ formatDate(business.updated_at) }}</span>
+                    </div>
+                    <div class="info-item" *ngIf="business.subscription_expires_at">
+                      <strong>Subscription Expires</strong>
+                      <span>{{ formatDate(business.subscription_expires_at) }}</span>
+                    </div>
+                    <div class="info-item">
+                      <strong>Job Posting Limit</strong>
+                      <span>{{ business.job_posting_limit }}</span>
+                    </div>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+
+            <!-- Category Information -->
+            <ion-col size="12" size-md="6" class="info-col" *ngIf="business.category">
+              <ion-card class="info-card">
+                <ion-card-header class="info-card-header">
+                  <ion-card-title class="info-card-title">
+                    <ion-icon name="pricetags-outline" class="title-icon"></ion-icon>
+                    Category Details
+                  </ion-card-title>
+                </ion-card-header>
+                <ion-card-content class="info-card-content">
+                  <div class="category-info">
+                    <h4 class="category-name">{{ business.category.name }}</h4>
+                    <p class="category-description">{{ business.category.description }}</p>
+                    <ion-badge [color]="business.category.is_active ? 'success' : 'warning'" class="category-badge">
+                      {{ business.category.is_active ? 'Active' : 'Inactive' }}
+                    </ion-badge>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+  </div>
+  
+</ion-content>

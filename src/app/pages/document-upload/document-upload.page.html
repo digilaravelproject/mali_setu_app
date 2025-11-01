@@ -1,0 +1,99 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Document</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="document-content">
+  <div class="container-fluid">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h2 class="main-title">Add Document</h2>
+      <p class="subtitle">Please provide the necessary documentation for verification purposes</p>
+    </div>
+
+    <!-- GST Number Input -->
+    <div class="form-group">
+      <label class="form-label">Enter GST no</label>
+      <input 
+        type="text" 
+        class="form-input" 
+        placeholder="[defaultvalue]"
+        [(ngModel)]="gstNumber"
+      >
+    </div>
+
+    <!-- OST Photo Upload -->
+    <div class="form-group">
+      <label class="form-label">Upload OST Photo</label>
+      <div class="upload-container" (click)="selectOSTPhoto()">
+        <div class="upload-placeholder">
+          <ion-icon name="camera" class="camera-icon"></ion-icon>
+          <span class="upload-text">Tap to upload photo</span>
+        </div>
+        <input 
+          type="file" 
+          #ostPhotoInput 
+          (change)="onOSTPhotoSelected($event)"
+          accept="image/*" 
+          hidden
+        >
+      </div>
+      <div class="selected-file" *ngIf="ostPhotoName">
+        {{ ostPhotoName }}
+      </div>
+    </div>
+
+    <!-- FSSAI Register Number -->
+    <div class="form-group">
+      <label class="form-label">Enter FSSAI Register Number</label>
+      <input 
+        type="text" 
+        class="form-input" 
+        placeholder="[defaultvalue]"
+        [(ngModel)]="fssaiNumber"
+      >
+    </div>
+
+    <!-- FSSAI Expiration Date -->
+    <div class="form-group">
+      <label class="form-label">FSSAI Expiration date</label>
+      <input 
+        type="date" 
+        class="form-input" 
+        placeholder="MMMAKEEEId"
+        [(ngModel)]="fssaiExpiryDate"
+        (click)="openDatePicker()"
+      >
+    </div>
+
+    <!-- Checkbox Section -->
+    <div class="checkbox-section">
+      <div class="checkbox-item">
+        <input 
+          type="checkbox" 
+          id="agreement" 
+          [(ngModel)]="agreementChecked"
+          class="custom-checkbox"
+        >
+        <label for="agreement" class="checkbox-label">
+          I agree to the <span class="blue-text">Terms & Conditions</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Continue Button -->
+    <div class="button-section">
+      <button 
+        class="continue-btn" 
+        (click)="continue()"
+        [disabled]="!isFormValid()"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+</ion-content>

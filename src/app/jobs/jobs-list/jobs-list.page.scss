@@ -1,0 +1,72 @@
+.loading-container, .error-container, .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+}
+
+.job-card {
+  margin: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.job-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--ion-color-medium);
+  line-height: 1.4;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+
+  ion-chip {
+    margin: 2px;
+  }
+}
+
+.text-center {
+  text-align: center;
+}
+
+ion-card-content {
+  ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+
+    ion-label {
+      small {
+        color: var(--ion-color-medium);
+        font-size: 12px;
+      }
+      
+      p {
+        margin: 4px 0 0 0;
+        font-size: 14px;
+        color: var(--ion-color-dark);
+      }
+    }
+  }
+}
+
+// Status badges
+ion-chip[outline] {
+  font-size: 12px;
+  height: 24px;
+}

@@ -1,0 +1,464 @@
+/* my-businesscopy.page.scss */
+.dashboard-container {
+  padding: clamp(0.5rem, 2vw, 1rem);
+  
+  .section-title {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 600;
+    margin: 0 0 clamp(0.75rem, 3vw, 1.25rem) 0;
+    color: var(--ion-color-dark);
+    text-align: start;
+  }
+  
+  .overview-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    margin-bottom: clamp(1rem, 4vw, 2rem);
+    
+    .stats-card {
+      margin: 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      min-height: clamp(85px, 25vw, 100px);
+      
+      ion-card-content {
+        padding: clamp(0.5rem, 2vw, 0.75rem);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      
+      &.leads-card {
+        --background: #ffebee; // Baby pink
+        
+        .card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: clamp(0.25rem, 1.5vw, 0.5rem);
+          
+          .card-title {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            font-weight: 600;
+            color: var(--ion-color-dark);
+          }
+          
+          .card-icon {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+          }
+        }
+        
+        .card-value {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          
+          .main-value {
+            font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            font-weight: 700;
+            color: var(--ion-color-dark);
+          }
+          
+          .trend-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            font-size: clamp(0.6rem, 2vw, 0.7rem);
+            font-weight: 600;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            
+            &.positive {
+              background: rgba(46, 204, 113, 0.2);
+              color: #2ecc71;
+            }
+            
+            ion-icon {
+              font-size: clamp(0.65rem, 2.2vw, 0.75rem);
+            }
+          }
+        }
+      }
+      
+      &.clicks-card {
+        --background: #e3f2fd; // Sky blue
+        
+        .card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.15rem;
+          
+          .card-title {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            font-weight: 600;
+            color: var(--ion-color-dark);
+          }
+          
+          .card-icon {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+          }
+        }
+        
+        .card-subtitle {
+          font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+          color: var(--ion-color-medium);
+          margin-bottom: clamp(0.25rem, 1.5vw, 0.5rem);
+          text-align: left;
+        }
+        
+        .card-value {
+          .main-value {
+            font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+            font-weight: 700;
+            color: var(--ion-color-dark);
+            text-align: left;
+          }
+        }
+      }
+    }
+  }
+  
+  .recent-leads-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(0.75rem, 3vw, 1.25rem);
+    
+    .view-all-btn {
+      --padding-start: 0.4rem;
+      --padding-end: 0.4rem;
+      font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+      font-weight: 500;
+    }
+  }
+  
+  .recent-leads {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.4rem, 1.5vw, 0.6rem);
+    
+    .lead-card {
+      margin: 0;
+      border-radius: 8px;
+      --background: #ffebee; // Baby pink
+      width: 100%;
+      max-width: 500px;
+      
+      ion-card-content {
+        padding: clamp(0.6rem, 2.5vw, 0.9rem);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .lead-info {
+          flex: 1;
+          text-align: left;
+          
+          .lead-name {
+            font-size: clamp(0.85rem, 2.8vw, 1rem);
+            font-weight: 600;
+            color: var(--ion-color-dark);
+            margin-bottom: 0.15rem;
+          }
+          
+          .lead-location, .lead-date {
+            font-size: clamp(0.7rem, 2.2vw, 0.8rem);
+            color: var(--ion-color-medium);
+          }
+        }
+        
+        .detail-btn {
+          --padding-start: 0.4rem;
+          --padding-end: 0.4rem;
+          font-size: clamp(0.7rem, 2.2vw, 0.8rem);
+          font-weight: 500;
+          white-space: nowrap;
+          margin-left: 0.5rem;
+          display: flex;
+          align-items: center;
+          
+          .detail-icon {
+            margin-left: 0.2rem;
+            font-size: 0.9em;
+          }
+        }
+      }
+      
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+    }
+  }
+}
+
+// Media Queries for different screen sizes
+@media (min-width: 375px) and (max-width: 667px) {
+  .dashboard-container {
+    .overview-cards {
+      .stats-card {
+        min-height: 90px;
+      }
+    }
+  }
+}
+
+@media (min-width: 414px) and (max-width: 896px) {
+  .dashboard-container {
+    padding: 0.75rem;
+  }
+}
+
+@media (min-width: 390px) and (max-width: 844px) {
+  .dashboard-container {
+    .overview-cards {
+      .stats-card {
+        min-height: 95px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .dashboard-container {
+    padding: 1rem;
+    
+    .overview-cards {
+      grid-template-columns: repeat(2, 1fr);
+      
+      .stats-card {
+        min-height: 100px;
+      }
+    }
+    
+    .recent-leads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      
+      .lead-card {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .dashboard-container {
+    padding: 1.25rem;
+    
+    .overview-cards {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      
+      .stats-card {
+        min-height: 110px;
+      }
+    }
+    
+    .recent-leads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      
+      .lead-card {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+// Additional responsive adjustments for various mobile screens
+@media (max-width: 360px) {
+  .dashboard-container {
+    padding: 0.5rem;
+    
+    .overview-cards {
+      gap: 0.5rem;
+      
+      .stats-card {
+        min-height: 80px;
+        
+        ion-card-content {
+          padding: 0.5rem;
+        }
+      }
+    }
+    
+    .recent-leads {
+      .lead-card {
+        ion-card-content {
+          padding: 0.5rem;
+          flex-direction: column;
+          align-items: flex-start;
+          
+          .detail-btn {
+            margin: 0.5rem 0 0 0;
+            align-self: flex-end;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 412px) and (max-width: 915px) {
+  .dashboard-container {
+    .overview-cards {
+      .stats-card {
+        min-height: 95px;
+      }
+    }
+  }
+}
+
+@media (min-width: 912px) and (max-width: 1368px) {
+  .dashboard-container {
+    .overview-cards {
+      .stats-card {
+        min-height: 115px;
+      }
+    }
+  }
+}
+
+// Special adjustments for very small screens
+@media (max-width: 320px) {
+  .dashboard-container {
+    .overview-cards {
+      grid-template-columns: 1fr;
+      
+      .stats-card {
+        min-height: 85px;
+      }
+    }
+  }
+}
+
+// Adjustments for landscape orientation
+@media (max-height: 500px) and (orientation: landscape) {
+  .dashboard-container {
+    .overview-cards {
+      grid-template-columns: repeat(2, 1fr);
+      
+      .stats-card {
+        min-height: 95px;
+      }
+    }
+    
+    .recent-leads {
+      .lead-card {
+        ion-card-content {
+          padding: 0.5rem;
+        }
+      }
+    }
+  }
+}
+
+// Center alignment for all mobile screens
+@media (max-width: 768px) {
+  .dashboard-container {
+  
+    
+    .recent-leads {
+      align-items: center;
+      
+      .lead-card {
+        display: flex;
+        justify-content: center;
+        
+        ion-card-content {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .dashboard-container {
+    background: var(--ion-background-color, #121212);
+
+    .section-title {
+      color: var(--ion-color-light);
+    }
+
+    .overview-cards {
+      .stats-card {
+        box-shadow: 0 3px 8px rgba(255, 255, 255, 0.05);
+
+        &.leads-card {
+          --background: #2c2c2c; // Dark gray background
+          
+          .card-title {
+            color: var(--ion-color-light);
+          }
+          .main-value {
+            color: var(--ion-color-light);
+          }
+          .trend-indicator.positive {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+          }
+        }
+
+        &.clicks-card {
+          --background: #1e2a35; // Muted dark blue
+
+          .card-title {
+            color: var(--ion-color-light);
+          }
+          .card-subtitle {
+            color: var(--ion-color-medium);
+          }
+          .main-value {
+            color: var(--ion-color-light);
+          }
+        }
+      }
+    }
+
+    .recent-leads-header {
+      .view-all-btn {
+        color: var(--ion-color-primary);
+      }
+    }
+
+    .recent-leads {
+      .lead-card {
+        --background: #1e1e1e; // Dark card bg
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        ion-card-content {
+          .lead-name {
+            color: var(--ion-color-light);
+          }
+          .lead-location,
+          .lead-date {
+            color: var(--ion-color-medium);
+          }
+          .detail-btn {
+            color: var(--ion-color-primary);
+            .detail-icon {
+              color: var(--ion-color-primary);
+            }
+          }
+        }
+      }
+    }
+  }
+}

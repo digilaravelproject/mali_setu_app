@@ -1,0 +1,393 @@
+<ion-header class="ion-no-border" [class.header-scrolled]="isScrolled" [class.header-hidden]="headerHidden"   >
+  <div class="scroll-header">
+    <div class="profile-row"  >
+      <img class="avatar" src="assets/sonia.jpg" alt="avatar" routerLink="/profile"/>
+     <div class="who" (click)="navigateToProfile()" style="cursor: pointer;">
+    <div class="name">
+      {{ getDisplayName() }}
+      <ion-spinner *ngIf="isLoadingProfile" name="crescent" style="width: 16px; height: 16px; margin-left: 8px;"></ion-spinner>
+    </div>
+    <div class="role">{{ getDisplayOccupation() }}</div>
+  </div>
+      
+      <!-- Notification Bell Button -->
+      <ion-button fill="clear" size="small" class="bell-btn" (click)="toggleNotifications()">
+        <ion-icon name="notifications-outline" class="notif-icon"></ion-icon>
+        <ion-badge *ngIf="unreadCount > 0" color="danger" class="notification-badge">
+          {{ unreadCount > 99 ? '99+' : unreadCount }}
+        </ion-badge>
+      </ion-button>
+    </div>
+  </div>
+</ion-header>
+
+<!-- Notifications Panel -->
+<div *ngIf="showNotifications" class="notifications-panel">
+  <div class="notifications-header">
+    <h3 class="panel-title">Notifications ({{notifications.length}})</h3>
+    <div class="notification-actions">
+      <ion-button *ngIf="unreadCount > 0" fill="clear" size="small" (click)="markAllAsRead()" class="action-btn mark-read-btn">
+        <ion-icon name="checkmark-done-outline" slot="start"></ion-icon>
+        <span class="btn-text">Mark All Read</span>
+      </ion-button>
+      <ion-button *ngIf="notifications.length > 0" fill="clear" size="small" color="danger" (click)="deleteAllNotifications()" class="action-btn delete-all-btn">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        <span class="btn-text">Delete All</span>
+      </ion-button>
+      <ion-button fill="clear" size="small" (click)="showNotifications = false" class="close-btn">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="notifications-content">
+    <!-- Loading State -->
+    <div *ngIf="isLoadingNotifications" class="loading-notifications">
+      <ion-spinner name="crescent" class="loading-spinner"></ion-spinner>
+      <p class="loading-text">Loading notifications...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoadingNotifications && notifications.length === 0" class="empty-notifications">
+      <ion-icon name="notifications-off-outline" class="empty-icon"></ion-icon>
+      <h4 class="empty-title">No notifications</h4>
+      <p class="empty-message">You're all caught up!</p>
+    </div>
+
+    <!-- Notifications List -->
+    <div *ngIf="!isLoadingNotifications && notifications.length > 0" class="notifications-list">
+      <div 
+        *ngFor="let notification of notifications; trackBy: trackByNotificationId" 
+        class="notification-item"
+        [class.unread]="!notification.is_read"
+        (click)="markAsRead(notification)">
+        
+        <div class="notification-content">
+          <div class="notification-header">
+            <!-- Show action_url as title if no title exists -->
+            <h4 class="notification-title">
+              {{ notification.action_url || notification.title || 'New Notification' }}
+            </h4>
+            <ion-button fill="clear" size="small" color="medium" (click)="$event.stopPropagation(); deleteNotification(notification)" class="delete-btn">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </div>
+          
+          <!-- Show the actual message from backend -->
+          <p class="notification-message">
+            {{ notification.message || 'No message content' }}
+          </p>
+          
+          <div class="notification-footer">
+            <span class="notification-time">{{ formatTime(notification.created_at) }}</span>
+            <div class="notification-badges">
+              <ion-chip *ngIf="!notification.is_read" color="primary" size="small" class="unread-badge">
+                New
+              </ion-chip>
+              <ion-chip *ngIf="notification.channel" color="secondary" size="small" class="channel-badge">
+                {{ notification.channel }}
+              </ion-chip>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay to close notifications -->
+<div *ngIf="showNotifications" class="notifications-overlay" (click)="showNotifications = false"></div>
+
+<!-- Rest of your content remains the same -->
+<!-- Rest of your content -->
+<ion-content [fullscreen]="true" class="ion-padding home-content" [scrollEvents]="true" (ionScroll)="onScroll($event)">
+  <!-- Search Bar -->
+  <!-- Add this to your tab3.page.html where you want the search to appear -->
+<!-- Simple Search Section -->
+<!-- Search Section -->
+<!-- Search Section -->
+<!-- Search Section -->
+<!-- Search Section -->
+  <div class="search-section">
+    <div class="search-wrapper">
+      <div class="search-input-container">
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (input)="onSearchChange()"
+          placeholder="Search business by names"
+          class="custom-search-input"
+        />
+        <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      </div>
+    </div>
+
+
+  <!-- Search Overlay -->
+  <div *ngIf="searchText.trim() !== ''" class="search-overlay">
+    <!-- Loading -->
+    <div *ngIf="isSearching" class="loading-state">
+      <ion-spinner></ion-spinner>
+      <p>Searching...</p>
+    </div>
+
+    <!-- Results -->
+    <div *ngIf="!isSearching && filteredBusinesses.length > 0" class="results-list">
+      <div class="results-header">
+        <h3>Found {{ filteredBusinesses.length }} result{{ filteredBusinesses.length > 1 ? 's' : '' }} for “{{ searchText }}”</h3>
+      </div>
+      <div class="business-list">
+        <div
+          *ngFor="let business of filteredBusinesses; trackBy: trackByBusinessId"
+          class="business-item"
+          (click)="viewBusiness(business)"
+        >
+          <div class="business-info">
+            <h4 class="business-name">{{ business.name }}</h4>
+            <!-- <p class="business-category">{{ business.category }}</p> -->
+          </div>
+          <ion-icon name="chevron-forward" class="arrow-icon"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="!isSearching && filteredBusinesses.length === 0" class="no-results">
+      <ion-icon name="business-outline"></ion-icon>
+      <h3>No results for “{{ searchText }}”</h3>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content (only when search is empty) -->
+<div class="main-content">
+  <div class="inner-content">
+
+    <!-- Banner Slider -->
+ <!-- Banner Slider -->
+<div class="banner-slider-container">
+  <div class="banner-slider">
+    <div class="slider-track">
+      <div class="slide" *ngFor="let banner of banners; let i = index" [class.active]="currentSlide === i">
+        <img 
+          [src]="banner.image_url" 
+          [alt]="banner.alt_text || banner.title" 
+          class="banner-img"
+          (error)="handleBannerImageError($event, banner)"
+        />
+      </div>
+    </div>
+    <div class="slider-pagination">
+      <span *ngFor="let banner of banners; let i = index"
+            [class.active]="currentSlide === i"
+            (click)="goToSlide(i)"></span>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Categories Header -->
+ <div class="section-head">
+        <h2>Categories</h2>
+        <button class="link" (click)="viewAll()">View All</button>
+      </div>
+<!-- Categories Grid -->
+<div *ngIf="!isLoadingCategories && categories.length > 0" class="container-fluid">
+  <div class="row">
+    <div 
+      class="col-3" 
+      *ngFor="let category of categories; trackBy: trackByCategoryId"
+    >
+      <button 
+        class="cat h-100 w-100" 
+        (click)="openCat(category)"
+        [attr.aria-label]="category.name"
+      >
+        <div class="category-image-container mx-auto mb-1">
+          <img 
+            [src]="getCategoryImageUrl(category)" 
+            [alt]="category.name"
+            class="category-image"
+            (error)="handleCategoryImageError($event, category)"
+            loading="lazy"
+          />
+          <!-- Fallback text that shows if image fails -->
+          <!-- <div class="category-fallback">
+            {{ category.name.charAt(0) }}
+          </div> -->
+        </div>
+        <span class="cat-label">{{ category.name }}</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="isLoadingCategories" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <ion-spinner></ion-spinner>
+      <p>Loading categories...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="!isLoadingCategories && categoriesError" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <p class="text-danger">{{ categoriesError }}</p>
+      <ion-button (click)="loadCategories()" fill="clear">
+        <ion-icon name="reload" slot="start"></ion-icon>
+        Retry
+      </ion-button>
+    </div>
+  </div>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="!isLoadingCategories && categories.length === 0 && !categoriesError" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <p>No categories found</p>
+      <ion-button (click)="loadCategories()" fill="clear">
+        <ion-icon name="reload" slot="start"></ion-icon>
+        Reload
+      </ion-button>
+    </div>
+  </div>
+</div>
+<!-- Loading State -->
+<div *ngIf="isLoadingCategories" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <ion-spinner></ion-spinner>
+      <p>Loading categories...</p>
+    </div>
+  </div>
+</div>
+<!-- Error State -->
+<div *ngIf="!isLoadingCategories && categoriesError" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <p class="text-danger">{{ categoriesError }}</p>
+      <ion-button (click)="loadCategories()" fill="clear">
+        <ion-icon name="reload" slot="start"></ion-icon>
+        Retry
+      </ion-button>
+    </div>
+  </div>
+</div>
+
+<!-- Empty State -->
+<div *ngIf="!isLoadingCategories && categories.length === 0 && !categoriesError" class="container-fluid">
+  <div class="row">
+    <div class="col-12 text-center">
+      <p>No categories found</p>
+      <ion-button (click)="loadCategories()" fill="clear">
+        <ion-icon name="reload" slot="start"></ion-icon>
+        Reload
+      </ion-button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CTA Cards -->
+    <section class="cards">
+      <div class="cta-card first-cta">
+        <div class="cta-content">
+          <img src="assets/icon/matrimony.jpg" alt="Business Registration" class="cta-img" />
+          <div class="cta-text">
+            <div class="cta-title">Want to register your business?</div>
+            <div class="cta-sub">Showcase your business and get leads</div>
+            <button class="cta-btn">Start Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-card second-cta">
+        <div class="cta-content">
+          <div class="cta-text">
+            <div class="cta-title">Do you want to register for Matrimony?</div>
+            <button class="cta-btn2" (click)="startNow()">Start Now</button>
+            <div class="cta-sub">Connecting souls for a journey of love and forever.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Business -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Explore Business</h2>
+        <button class="link" (click)="viewAll()">View All</button>
+      </div>
+      <div class="explore-container">
+        <div class="business-list">
+          <ion-card
+            *ngFor="let business of businesses; let i = index"
+            [class.active]="selectedIndex === i"
+            (click)="selectCard(i)"
+            class="business-card"
+          >
+            <div class="card-content">
+              <img [src]="business.image" alt="business image" class="card-image" />
+              <div class="card-details">
+                <h2 class="card-title">{{ business.name }}</h2>
+                <p class="card-subtitle">{{ business.category }}</p>
+                <div class="card-location">
+                  <ion-icon name="location-outline"></ion-icon>
+                  <span>{{ business.location }}</span>
+                </div>
+                <p class="card-amenities">Amenities: {{ business.amenities?.join(', ') }}</p>
+              </div>
+            </div>
+          </ion-card>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-content-spacer"></div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ion-content>

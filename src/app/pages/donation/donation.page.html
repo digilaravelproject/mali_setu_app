@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- Custom Back Button Icon -->
+      <ion-button fill="clear" (click)="goBack()" class="custom-back-button">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Donation</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="donation-content">
+  <div class="container-fluid">
+    
+    <!-- Support Card -->
+    <div class="support-card">
+      <h3 class="support-title">Support Anuksha Foundation</h3>
+      <p class="support-subtitle">Your contribution helps us reach more lives.</p>
+    </div>
+
+    <!-- Donation Amount Section -->
+    <div class="donation-section">
+      <h4 class="section-title">Donation Amount</h4>
+      <p class="section-subtitle">Choose how much you'd like to donate</p>
+      
+      <!-- Amount Input -->
+      <div class="amount-input-container">
+        <input 
+          type="text" 
+          class="amount-input" 
+          placeholder="Please enter amount"
+          [(ngModel)]="donationAmount"
+          (input)="onAmountChange($event)"
+        >
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="agreement" [(ngModel)]="agreementChecked" class="custom-checkbox">
+          <label for="agreement" class="checkbox-label">
+            I agree that my donation is voluntary and non-refundable.
+          </label>
+        </div>
+      </div>
+
+      <!-- Donation Display -->
+      <div class="donation-display">
+        <div class="donation-amount-large">
+          <span class="rupee-icon">₹</span>
+          {{donationAmount || '0'}}
+        </div>
+        <p class="donation-note">100% of your donation goes to charity.</p>
+      </div>
+    </div>
+
+    <!-- Donate Button -->
+    <div class="donate-button-container">
+      <button class="donate-btn" (click)="processDonation()" [disabled]="!isFormValid()">
+        Donate Now
+      </button>
+    </div>
+  </div>
+</ion-content>

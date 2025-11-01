@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+<ion-content [fullscreen]="true" class="ion-padding safe-area flash-screen">
+  <div class="container">
+    <div class="logo-container">
+      <img 
+        src="assets/flash-screen.png" 
+        alt="App Logo" 
+        class="logo" 
+        (error)="handleImageError($event)">
+      <p *ngIf="imageError" class="error-message">
+        Logo failed to load. Using placeholder.
+      </p>
+      
+      <!-- Loading indicator -->
+      <div class="loading-indicator" *ngIf="!imageError">
+        <div class="loading-bar">
+          <div class="progress" [style.width]="progress + '%'"></div>
+        </div>
+        <div class="loading-info">
+          <p class="loading-text">Loading {{progress}}%</p>
+          <p class="countdown-text" *ngIf="showCountdown">Redirecting in {{countdown}}s</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

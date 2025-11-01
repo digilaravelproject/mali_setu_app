@@ -1,0 +1,532 @@
+// Variables
+$primary-color: #C62D86;
+$primary-light: #e8a4cc;
+$text-dark: #2c3e50;
+$text-light: #7f8c8d;
+$background-light: #ffffff;
+$card-shadow: 0 4px 20px rgba(198, 45, 134, 0.1);
+$border-radius: 20px;
+$transition: all 0.3s ease;
+
+
+.fixed-light-header {
+  ion-toolbar {
+    --background: #ffffff !important; /* pure white background */
+    --color: #000000 !important;      /* black text/icons */
+    --border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  ion-title.details-title {
+    color: #000000 !important;
+    font-weight: 600;
+  }
+
+  /* ✅ Force all icons (including arrow) to black */
+  ion-icon,
+  .arrow {
+    color: #000000 !important;
+    font-size: 22px;
+  }
+
+  ion-button {
+    --color: #000000 !important;
+  }
+
+  /* Removes grey overlay from translucent mode */
+  &::after {
+    background: none !important;
+  }
+}
+
+/* ✅ Prevent dark mode overrides */
+body.dark .fixed-light-header ion-toolbar,
+html.dark .fixed-light-header ion-toolbar {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+body.dark .fixed-light-header ion-icon,
+html.dark .fixed-light-header ion-icon {
+  color: #000000 !important;
+}
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin responsive-padding {
+  padding: 16px;
+  
+  @media (min-width: 768px) {
+    padding: 24px;
+  }
+  
+  @media (min-width: 1024px) {
+    padding: 32px;
+  }
+}
+
+// Base Styles
+.details-content {
+  --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: var(--background);
+}
+
+.details-toolbar {
+  --background: linear-gradient(135deg, $primary-color 0%, #d43d8b 100%);
+  --color: white;
+  
+  .details-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+  }
+  
+  
+}
+
+// Loading State
+.loading-container {
+  @include flex-center;
+  height: 60vh;
+  flex-direction: column;
+  
+  .spinner-container {
+    text-align: center;
+    
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      --color: $primary-color;
+    }
+    
+    .loading-text {
+      margin-top: 16px;
+      color: $text-light;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Error State
+.error-container {
+  @include flex-center;
+  height: 60vh;
+  padding: 20px;
+  
+  .error-content {
+    text-align: center;
+    max-width: 400px;
+    
+    .error-icon {
+      font-size: 64px;
+      color: #e74c3c;
+      margin-bottom: 16px;
+    }
+    
+    .error-title {
+      color: $text-dark;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .error-message {
+      color: $text-light;
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      
+      .back-action-btn {
+        --border-color: $primary-color;
+        --color: $primary-color;
+        --border-radius: 12px;
+      }
+      
+      .retry-action-btn {
+        --background: $primary-color;
+        --background-hover: #d43d8b;
+        --border-radius: 12px;
+      }
+    }
+  }
+}
+
+// Category Details Container
+.category-details-container {
+  @include responsive-padding;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.details-card {
+  background: $background-light;
+  border-radius: $border-radius;
+  box-shadow: $card-shadow;
+  overflow: hidden;
+  border: 1px solid rgba(198, 45, 134, 0.1);
+}
+
+// Header Section
+.details-header {
+  position: relative;
+  
+  .category-image-section {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    
+    @media (min-width: 768px) {
+      height: 300px;
+    }
+    
+    .details-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .image-overlay-gradient {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+    }
+  }
+  
+  .header-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    
+    @media (min-width: 768px) {
+      padding: 30px;
+    }
+    
+    .title-section {
+      .category-title {
+        color: white;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        
+        @media (min-width: 768px) {
+          font-size: 32px;
+        }
+      }
+      
+      .status-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        
+        .status-badge {
+          padding: 8px 16px;
+          border-radius: 20px;
+          font-size: 14px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          
+          &.active {
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+          }
+          
+          &:not(.active) {
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+          }
+        }
+        
+        .category-id {
+          color: rgba(255, 255, 255, 0.8);
+          font-size: 14px;
+          font-weight: 500;
+          background: rgba(0, 0, 0, 0.3);
+          padding: 6px 12px;
+          border-radius: 12px;
+        }
+      }
+    }
+  }
+}
+
+// Quick Actions
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid rgba(198, 45, 134, 0.1);
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    flex: 1;
+    --border-radius: 12px;
+    font-weight: 500;
+    text-transform: none;
+    height: 44px;
+    
+    &.edit-btn {
+      --background: $primary-color;
+      --background-hover: #d43d8b;
+    }
+    
+    &.delete-btn {
+      --border-color: #e74c3c;
+      --color: #e74c3c;
+    }
+  }
+}
+
+// Details Content Section
+.details-content-section {
+  padding: 20px;
+  
+  @media (min-width: 768px) {
+    padding: 30px;
+  }
+}
+
+// Detail Section
+.detail-section {
+  margin-bottom: 30px;
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    
+    .section-icon {
+      font-size: 24px;
+      color: $primary-color;
+    }
+    
+    .section-title {
+      color: $text-dark;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+  
+  .section-content {
+    .description-text {
+      color: $text-light;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border-left: 4px solid $primary-color;
+    }
+  }
+}
+
+// Metadata Grid
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+  
+  .metadata-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: $transition;
+    
+    &:hover {
+      background: #e9ecef;
+      transform: translateY(-2px);
+    }
+    
+    .metadata-icon-container {
+      @include flex-center;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, $primary-color, #d43d8b);
+      border-radius: 12px;
+      
+      .metadata-icon {
+        font-size: 20px;
+        color: white;
+      }
+    }
+    
+    .metadata-content {
+      flex: 1;
+      
+      .metadata-label {
+        display: block;
+        color: $text-light;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      
+      .metadata-value {
+        color: $text-dark;
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0;
+        
+        &.active-text {
+          color: #27ae60;
+        }
+        
+        &.inactive-text {
+          color: #e74c3c;
+        }
+      }
+    }
+  }
+}
+
+// Additional Info
+.additional-info {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    
+    .info-icon {
+      font-size: 16px;
+      color: $primary-color;
+    }
+    
+    .info-text {
+      color: $text-light;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}
+
+// Bottom Actions
+.bottom-actions {
+  padding: 20px;
+  border-top: 1px solid rgba(198, 45, 134, 0.1);
+  display: flex;
+  gap: 12px;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+  
+  .primary-action-btn,
+  .secondary-action-btn {
+    flex: 1;
+    --border-radius: 12px;
+    font-weight: 500;
+    text-transform: none;
+    height: 50px;
+  }
+  
+  .primary-action-btn {
+    --background: $primary-color;
+    --background-hover: #d43d8b;
+  }
+  
+  .secondary-action-btn {
+    --border-color: $primary-color;
+    --color: $primary-color;
+  }
+}
+
+// Responsive adjustments for very small screens
+@media (max-width: 360px) {
+  .category-details-container {
+    padding: 12px;
+  }
+  
+  .details-content-section {
+    padding: 16px;
+  }
+  
+  .quick-actions,
+  .bottom-actions {
+    padding: 16px;
+  }
+  
+  .header-content {
+    padding: 16px !important;
+  }
+}
+
+// Special adjustments for tablet
+@media (min-width: 768px) and (max-width: 1024px) {
+  .category-details-container {
+    max-width: 90%;
+  }
+}
+
+// Special adjustments for large screens
+@media (min-width: 1366px) {
+  .category-details-container {
+    max-width: 1000px;
+  }
+}
+
+// Ensure dark mode doesn't affect styling
+@media (prefers-color-scheme: dark) {
+  .details-content {
+    --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+  }
+  
+  .details-card {
+    background: $background-light !important;
+  }
+  
+  .section-title {
+    color: $text-dark !important;
+  }
+  
+  .description-text {
+    color: $text-light !important;
+  }
+  
+  .metadata-value {
+    color: $text-dark !important;
+  }
+}

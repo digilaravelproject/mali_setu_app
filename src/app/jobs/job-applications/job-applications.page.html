@@ -1,0 +1,165 @@
+<ion-header [translucent]="true" class="custom-header ion-no-border">
+  <ion-toolbar>
+ <!-- Replace the back button in your template -->
+<ion-buttons slot="start">
+  <ion-button (click)="goBack()" class="custom-back-button">
+    <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+  </ion-button>
+</ion-buttons>
+    <ion-title class="custom-title">My Job Applications</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshApplications()" [disabled]="loading" class="header-action-btn">
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="job-applications-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refreshApplications($event)">
+    <ion-refresher-content 
+      pullingIcon="chevron-down" 
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="container">
+    
+    <!-- Loading State -->
+    <div *ngIf="loading && !refreshing" class="loading-container">
+      <div class="loading-spinner">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+      <p class="loading-text">Loading your applications...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-icon">
+        <ion-icon name="warning-outline"></ion-icon>
+      </div>
+      <h3 class="error-title">Unable to Load Applications</h3>
+      <p class="error-message">{{ error }}</p>
+      <div class="action-buttons">
+        <ion-button expand="block" (click)="loadApplications()" class="retry-btn">
+          <ion-icon name="refresh" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+        <ion-button expand="block" fill="outline" (click)="navigateToJobs()" class="browse-jobs-btn">
+          <ion-icon name="search" slot="start"></ion-icon>
+          Browse Jobs
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && !error && applications.length === 0" class="empty-container">
+      <div class="empty-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      <h3 class="empty-title">No Applications Yet</h3>
+      <p class="empty-message">You haven't applied to any jobs yet. Start browsing available jobs to apply.</p>
+      <ion-button expand="block" (click)="navigateToJobs()" class="browse-jobs-btn">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Browse Jobs
+      </ion-button>
+    </div>
+
+    <!-- Applications List -->
+    <div *ngIf="!loading && !error && applications.length > 0" class="applications-list">
+      
+      <!-- Applications Count -->
+      <div class="applications-header">
+        <!-- <h2 class="applications-title"> Applications</h2> -->
+        <!-- <p class="applications-count">You have {{ totalApplications }} application{{ totalApplications !== 1 ? 's' : '' }}</p> -->
+      </div>
+
+      <!-- Applications Cards -->
+      <div class="applications-grid">
+        <ion-card *ngFor="let application of applications" class="application-card">
+          <ion-card-header class="card-header">
+            <div class="header-content">
+              <ion-card-title class="job-title">
+                {{ getJobTitle(application) }}
+              </ion-card-title>
+              <ion-card-subtitle class="business-name">
+                {{ getBusinessName(application) }}
+              </ion-card-subtitle>
+            </div>
+          </ion-card-header>
+
+          <ion-card-content class="card-content">
+            <!-- Status Badge -->
+            <div class="status-section">
+              <ion-chip [color]="getStatusColor(application.status)" class="status-badge">
+                {{ getStatusDisplay(application.status) }}
+              </ion-chip>
+              <span class="application-id">ID: {{ application.id }}</span>
+            </div>
+
+            <!-- Job Details -->
+            <div class="job-details">
+              <div class="detail-item">
+                <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+                <span class="detail-text">{{ getEmploymentType(application) }}</span>
+              </div>
+              <div class="detail-item" *ngIf="hasLocation(application)">
+                <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+                <span class="detail-text">{{ getLocation(application) }}</span>
+              </div>
+              <div class="detail-item" *ngIf="hasSalary(application)">
+                <ion-icon name="cash-outline" class="detail-icon"></ion-icon>
+                <span class="detail-text">{{ getSalary(application) }}</span>
+              </div>
+              <div class="detail-item" *ngIf="hasJobType(application)">
+                <ion-icon name="time-outline" class="detail-icon"></ion-icon>
+                <span class="detail-text">{{ getJobType(application) }}</span>
+              </div>
+            </div>
+
+            <!-- Application Date -->
+            <div class="application-date">
+              <ion-icon name="calendar-outline" class="date-icon"></ion-icon>
+              <span class="date-text">Applied {{ formatDate(application.applied_at) }}</span>
+            </div>
+
+            <!-- Skills -->
+            <div *ngIf="getSkills(application).length > 0" class="skills-section">
+              <div class="skills-label">Skills Required:</div>
+              <div class="skills-tags">
+                <ion-chip *ngFor="let skill of getSkills(application).slice(0, 3)" outline class="skill-tag">
+                  {{ skill }}
+                </ion-chip>
+                <ion-chip *ngIf="getSkills(application).length > 3" outline class="skill-tag more">
+                  +{{ getSkills(application).length - 3 }} more
+                </ion-chip>
+              </div>
+            </div>
+
+            <!-- Cover Letter Preview -->
+            <div *ngIf="hasCoverLetter(application)" class="cover-letter-preview">
+              <p class="preview-text">{{ getTruncatedDescription(application.cover_letter, 120) }}</p>
+            </div>
+
+            <!-- Action Button -->
+            <div class="card-actions">
+              <ion-button expand="block" fill="solid" (click)="viewApplicationDetails(application)" class="view-details-btn">
+                <ion-icon name="eye-outline" slot="start"></ion-icon>
+                View Details
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <!-- Load More Button -->
+      <div *ngIf="hasMorePages" class="load-more-section">
+        <ion-button expand="block" fill="clear" (click)="loadMore()" [disabled]="loading" class="load-more-btn">
+          <ion-spinner *ngIf="loading" name="crescent" slot="start"></ion-spinner>
+          Load More Applications
+        </ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

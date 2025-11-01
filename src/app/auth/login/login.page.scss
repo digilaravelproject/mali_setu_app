@@ -1,0 +1,1084 @@
+.login-logo{
+  .logo-image{
+    width: 150px;
+    height: 100px;
+    border-radius: 10%;
+    object-fit: cover;
+    margin: 10px;
+    margin-bottom: 18px;
+
+  }
+}
+
+
+
+
+/* Loader style */
+.login-loader::part(message) {
+  color: #C62D86 !important;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.login-loader::part(backdrop) {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Success toast professional style */
+/* Success toast custom container */
+.success-toast::part(container) {
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #C62D86, #764ba2) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom content inside toast */
+.custom-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-toast-content .toast-icon {
+  font-size: 24px;
+  color: #fff;
+}
+
+.custom-toast-content .toast-message {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+
+
+/* Entry animation */
+@keyframes toastSlideUp {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Icon pulse */
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Custom inner content */
+.custom-toast-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.toast-icon {
+  font-size: 26px;
+  color: #fff;
+  animation: iconPulse 2s infinite;
+}
+
+.toast-message {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Gradient Variants */
+.toast-gradient-1::part(container) { background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); }
+.toast-gradient-2::part(container) { background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%); }
+.toast-gradient-3::part(container) { background: linear-gradient(135deg,#4facfe 0%,#00f2fe 100%); }
+.toast-gradient-4::part(container) { background: linear-gradient(135deg,#43e97b 0%,#38f9d7 100%); }
+.toast-gradient-5::part(container) { background: linear-gradient(135deg,#fa709a 0%,#fee140 100%); }
+
+/* Animations */
+@keyframes toastSlideIn {
+  0% { transform: translateY(50px) scale(0.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes iconPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+
+/* Custom Toast Content */
+.custom-toast-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0;
+  width: 100%;
+  
+  .toast-icon {
+    font-size: 28px;
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: iconPulse 2s infinite;
+  }
+  
+  .toast-message {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.3;
+  }
+}
+
+/* Toast Animations */
+@keyframes toastSlideIn {
+  0% {
+    transform: translateY(100px) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Different Toast Variants */
+.toast-gradient-1 {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.toast-gradient-2 {
+  --background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.toast-gradient-3 {
+  --background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.toast-gradient-4 {
+  --background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.toast-gradient-5 {
+  --background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* Toast Exit Animation */
+.success-toast.toast-exit {
+  animation: toastSlideOut 0.5s ease-in forwards;
+}
+
+@keyframes toastSlideOut {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Responsive Toast Adjustments */
+@media (max-width: 380px) {
+  .success-toast {
+    --width: 90%;
+    --height: 70px;
+    --min-height: 70px;
+    
+    .custom-toast-content {
+      gap: 10px;
+      
+      .toast-icon {
+        font-size: 24px;
+      }
+      
+      .toast-message {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .success-toast {
+    --width: 350px;
+    --max-width: 350px;
+  }
+}
+
+/* Dark mode adjustments for toast */
+body.dark {
+  .success-toast {
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Enhanced Button Hover Effects for Better UX */
+.login-btn {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(198, 45, 134, 0.4);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Loading Spinner Enhancement */
+ion-spinner {
+  --color: white;
+}
+
+/* Input Field Focus Effects */
+.input-field:focus-within {
+  border-color: #C62D86;
+  box-shadow: 0 0 0 2px rgba(198, 45, 134, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Success Message Variations */
+.success-messages {
+  display: none; /* Hidden but available for reference */
+}
+
+.success-message-1 { color: #667eea; }
+.success-message-2 { color: #f093fb; }
+.success-message-3 { color: #4facfe; }
+.success-message-4 { color: #43e97b; }
+.success-message-5 { color: #fa709a; }
+
+/* Additional Attractive Effects */
+.welcome-section {
+  position: relative;
+  
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   bottom: -10px;
+  //   left: 0;
+  //   width: 50px;
+  //   height: 3px;
+  //   background: linear-gradient(135deg, #C62D86, #667eea);
+  //   border-radius: 2px;
+  // }
+}
+
+/* Floating Animation for Welcome Text */
+// .welcome-section h2 {
+//   animation: floatText 3s ease-in-out infinite;
+// }
+
+@keyframes floatText {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Keep all your existing styles below this line */
+/* Global styles */
+* {
+  font-family: 'Urbanist', sans-serif;
+  box-sizing: border-box;
+}
+
+:host {
+  ion-header.custom-header {
+    ion-toolbar {
+      --border-width: 0 !important;
+      --background: #fff;
+      
+      ion-title {
+        font-weight: 600;
+        font-size: clamp(18px, 4vw, 20px);
+        text-align: center;
+        margin-right: 70px;
+        color: #000;
+      }
+      
+      ion-button {
+        --color: #000;
+        
+        ion-icon {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+  
+  ion-content.login-screen {
+    --padding-top: env(safe-area-inset-top);
+    --padding-bottom: env(safe-area-inset-bottom);
+    --padding-start: max(env(safe-area-inset-left), 16px);
+    --padding-end: max(env(safe-area-inset-right), 16px);
+    --background: #ffffff;
+    
+    .welcome-section {
+      padding: clamp(15px, 4vw, 20px) 0 clamp(20px, 5vw, 30px);
+      text-align: center;
+      margin-bottom: 10px;
+      margin-top:-2rem;
+      
+      h2 {
+        font-size: clamp(24px, 6vw, 28px);
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: #000;
+      }
+      
+      p {
+        font-size: clamp(14px, 4vw, 16px);
+        margin: 0;
+        color: #666;
+      }
+    }
+    
+    .container {
+      max-width: 100%;
+      
+      form {
+        margin-bottom: clamp(20px, 5vw, 25px);
+      }
+   .input-field {
+  border: 1px solid #5d5f60cc !important;
+  background: #f8f8f8;
+  border-radius: 20px;
+  padding: 0 16px;
+  margin-bottom: clamp(12px, 3vw, 16px);
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+
+  ion-input {
+    --padding-start: 0;
+    --padding-end: 0;
+    --color: #100f0f;
+    font-size: clamp(14px, 4vw, 16px);
+    width: 100%;
+
+    /* ✅ Set placeholder color via Ionic variable */
+    --placeholder-color: rgba(39, 35, 35, 0.8);
+    --placeholder-opacity: 1;
+
+    /* Optional: transparent background */
+    --background: transparent;
+  }
+}
+
+      
+      .forgot-password {
+        text-align: left;
+        margin: -10px 0 clamp(15px, 4vw, 20px);
+        
+        a {
+          color: #888787;
+          font-size: clamp(13px, 3.5vw, 14px);
+          text-decoration: none;
+          font-weight: 500;
+          cursor: pointer;
+        }
+      }
+      
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: clamp(20px, 5vw, 25px) 0;
+        
+        span {
+          flex: 1;
+          height: 1px;
+          background: #0000004D;
+        }
+        
+        p {
+          margin: 0 clamp(10px, 3vw, 15px);
+          color: #666;
+          font-size: clamp(13px, 3.5vw, 14px);
+        }
+      }
+      
+      .footer-text {
+        text-align: center;
+        margin-bottom: clamp(15px, 4vw, 20px);
+        
+        p {
+          color: #666;
+          font-size: clamp(14px, 4vw, 15px);
+          
+          a {
+            color: #8B2B7C;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ... rest of your existing CSS styles ... */
+
+  /* Ensure buttons show exactly the same in dark mode */
+  .login-btn::part(native) {
+    background: #C62D86 !important;
+    color: white !important;
+    border-radius: 20px;
+  }
+
+
+  
+
+  .nav-btn::part(native) {
+    background: #6c757d !important;
+    color: white !important;
+  }
+
+
+/* Validation and input styles */
+.validation-error {
+  color: var(--ion-color-danger);
+  font-size: 14px;
+  margin: 5px 10px 10px;
+  text-align: left;
+}
+
+.input-field {
+  margin-bottom: 5px;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  --padding-start: 8px;
+  --padding-end: 8px;
+  z-index: 10;
+  
+  ion-icon {
+    font-size: 18px;
+    color: #666;
+  }
+}
+
+.password-container ion-input {
+  --padding-end: 50px;
+}
+
+.debug-section {
+  margin-top: 20px;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  
+  h3 {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 12px;
+    margin: 2px 0;
+  }
+}
+
+/* Responsive adjustments for all screen sizes */
+/* 375x667 */
+@media (max-width: 380px) and (max-height: 670px) {
+  :host {
+    ion-content.login-screen {
+      .welcome-section {
+        padding: 12px 0 18px;
+      }
+      
+      .container {
+        .input-field {
+          margin-bottom: 10px;
+          min-height: 45px;
+        }
+        
+        .login-btn,
+        .facebook-btn,
+        .email-btn {
+          min-height: 45px;
+          --padding-top: 14px;
+          --padding-bottom: 14px;
+        }
+      }
+    }
+  }
+}
+
+/* 414x896 */
+@media (min-width: 410px) and (max-width: 420px) and (min-height: 890px) and (max-height: 900px) {
+  :host {
+    ion-content.login-screen {
+      .welcome-section {
+        padding: 18px 0 25px;
+      }
+    }
+  }
+}
+
+/* 390x844 */
+@media (min-width: 385px) and (max-width: 395px) and (min-height: 840px) and (max-height: 848px) {
+  :host {
+    ion-content.login-screen {
+      .welcome-section {
+        padding: 16px 0 22px;
+      }
+    }
+  }
+}
+
+/* 430x932 */
+@media (min-width: 425px) and (max-width: 435px) and (min-height: 925px) and (max-height: 935px) {
+  :host {
+    ion-content.login-screen {
+      .welcome-section {
+        padding: 20px 0 28px;
+      }
+    }
+  }
+}
+
+/* 412x915 */
+@media (min-width: 405px) and (max-width: 415px) and (min-height: 910px) and (max-height: 920px) {
+  :host {
+    ion-content.login-screen {
+      .welcome-section {
+        padding: 18px 0 25px;
+      }
+    }
+  }
+}
+
+/* 360x740 */
+@media (max-width: 365px) and (max-height: 745px) {
+  :host {
+    ion-content.login-screen {
+      --padding-start: 12px;
+      --padding-end: 12px;
+      
+      .welcome-section {
+        padding: 10px 0 15px;
+        
+        h2 {
+          font-size: 22px;
+        }
+      }
+      
+      .container {
+        .footer-text p {
+          font-size: 13px;
+        }
+        
+        .login-btn,
+        .facebook-btn,
+        .email-btn {
+          font-size: 13px;
+          min-height: 42px;
+        }
+      }
+    }
+  }
+}
+
+/* Tablet sizes */
+@media (min-width: 768px) and (max-width: 1024px) {
+  :host {
+    ion-content.login-screen .container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+  }
+}
+
+/* Larger screens */
+@media (min-width: 1025px) {
+  :host {
+    ion-content.login-screen .container {
+      max-width: 500px;
+      margin: 0 auto;
+      
+      .login-btn,
+      .facebook-btn,
+      .email-btn {
+        min-height: 55px;
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+/* Ensure consistent button heights and spacing */
+ion-button {
+  &.login-btn,
+  &.facebook-btn {
+    --min-height: 50px;
+  }
+}
+
+/* Fix for email button to match others */
+.email-btn {
+  line-height: 1.4;
+  text-align: center;
+  
+  /* Ensure consistent height with ion-buttons */
+  &::part(native) {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Additional consistency fixes */
+.container {
+  .login-btn,
+  .facebook-btn,
+  .email-btn {
+    margin-bottom: clamp(15px, 4vw, 20px);
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Success Popup Styles */
+.success-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.success-popup-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 320px;
+  width: 100%;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-icon {
+  margin-bottom: 20px;
+}
+
+.success-checkmark {
+  font-size: 64px;
+  color: #10dc60;
+  animation: scaleIn 0.5s ease-out 0.2s both;
+}
+
+.success-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.success-message {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 20px 0;
+  line-height: 1.4;
+}
+
+.success-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10dc60, #2dd36f);
+  border-radius: 2px;
+  animation: progressFill 2s linear;
+}
+
+/* Password Toggle Styles */
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --background: transparent;
+  --background-hover: transparent;
+  --background-activated: transparent;
+  margin: 0;
+  z-index: 10;
+}
+
+.password-toggle-icon {
+  font-size: 20px;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover .password-toggle-icon {
+  color: #C62D86;
+}
+
+/* Ensure password input has proper padding */
+.password-container ion-input {
+  --padding-end: 50px;
+  width: 100%;
+}
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Angular Animation Trigger */
+:host {
+  .success-popup-overlay {
+    animation: fadeInOut 2.2s ease-in-out;
+  }
+}
+
+/* Responsive Design for All Screen Sizes */
+
+/* Small phones (320px - 374px) */
+@media (max-width: 374px) {
+  .success-popup-card {
+    padding: 25px 20px;
+    max-width: 280px;
+    margin: 0 10px;
+  }
+  
+  .success-checkmark {
+    font-size: 56px;
+  }
+  
+  .success-title {
+    font-size: 20px;
+  }
+  
+  .success-message {
+    font-size: 14px;
+  }
+  
+  .password-toggle {
+    right: 6px;
+  }
+  
+  .password-toggle-icon {
+    font-size: 18px;
+  }
+}
+
+/* Standard phones (375px - 414px) */
+@media (min-width: 375px) and (max-width: 414px) {
+  .success-popup-card {
+    padding: 28px 22px;
+    max-width: 300px;
+  }
+  
+  .success-checkmark {
+    font-size: 60px;
+  }
+  
+  .success-title {
+    font-size: 21px;
+  }
+}
+
+/* Large phones (415px - 480px) */
+@media (min-width: 415px) and (max-width: 480px) {
+  .success-popup-card {
+    padding: 30px 25px;
+    max-width: 320px;
+  }
+}
+
+/* Extra large phones (481px - 667px) */
+@media (min-width: 481px) and (max-width: 667px) {
+  .success-popup-card {
+    padding: 32px 28px;
+    max-width: 340px;
+  }
+  
+  .success-checkmark {
+    font-size: 68px;
+  }
+  
+  .success-title {
+    font-size: 23px;
+  }
+}
+
+/* Small tablets (668px - 767px) */
+@media (min-width: 668px) and (max-width: 767px) {
+  .success-popup-card {
+    padding: 35px 30px;
+    max-width: 360px;
+  }
+  
+  .success-checkmark {
+    font-size: 72px;
+  }
+  
+  .success-title {
+    font-size: 24px;
+  }
+}
+
+/* Tablets (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .success-popup-card {
+    padding: 40px 35px;
+    max-width: 400px;
+  }
+  
+  .success-checkmark {
+    font-size: 80px;
+  }
+  
+  .success-title {
+    font-size: 26px;
+  }
+  
+  .success-message {
+    font-size: 18px;
+  }
+}
+
+/* Large tablets (820px - 912px) */
+@media (min-width: 820px) and (max-width: 912px) {
+  .success-popup-card {
+    padding: 42px 38px;
+    max-width: 420px;
+  }
+}
+
+/* iPad Pro 12.9" (1024x1366) */
+@media (width: 1024px) and (height: 1366px) {
+  .success-popup-card {
+    padding: 45px 40px;
+    max-width: 450px;
+  }
+  
+  .success-checkmark {
+    font-size: 85px;
+  }
+  
+  .success-title {
+    font-size: 28px;
+  }
+}
+
+/* Nest Hub (1024x600) */
+@media (width: 1024px) and (height: 600px) {
+  .success-popup-card {
+    padding: 30px 25px;
+    max-width: 350px;
+  }
+  
+  .success-checkmark {
+    font-size: 70px;
+  }
+}
+
+/* Galaxy Fold (280x653) */
+@media (max-width: 280px) {
+  .success-popup-card {
+    padding: 20px 15px;
+    max-width: 240px;
+    margin: 0 5px;
+  }
+  
+  .success-checkmark {
+    font-size: 48px;
+  }
+  
+  .success-title {
+    font-size: 18px;
+  }
+  
+  .success-message {
+    font-size: 13px;
+  }
+}
+
+/* Landscape Orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+  .success-popup-card {
+    padding: 20px 25px;
+    max-width: 300px;
+  }
+  
+  .success-checkmark {
+    font-size: 50px;
+  }
+  
+  .success-title {
+    font-size: 20px;
+  }
+  
+  .success-message {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+}
+
+/* Enhanced focus states */
+.password-toggle:focus {
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions */
+.success-popup-overlay,
+.success-popup-card,
+.password-toggle-icon {
+  transition: all 0.3s ease;
+}
+
+/* Ensure popup is above everything */
+.success-popup-overlay {
+  z-index: 9999;
+}
+
+/* Input field adjustments for password toggle */
+.input-field.password-container {
+  position: relative;
+}
+
+/* Fix for Ionic input with toggle */
+.password-container ion-input::part(native) {
+  padding-right: 50px !important;
+}
+
+/* Hover effects for desktop */
+@media (hover: hover) {
+  .password-toggle:hover .password-toggle-icon {
+    color: #C62D86;
+    transform: scale(1.1);
+  }
+}
+
+/* Active state for toggle */
+.password-toggle:active .password-toggle-icon {
+  transform: scale(0.95);
+}
+
+/* Loading state for password toggle */
+.password-toggle[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}

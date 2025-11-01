@@ -1,0 +1,283 @@
+<ion-header [translucent]="true" class="ion-no-border custom-header">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/total-business-data" text="" class="custom-back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title">Job Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="retryLoad()" [disabled]="loading" class="refresh-btn">
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="job-details-content">
+  <!-- Toast Notification -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    [duration]="3000"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+
+  <!-- Error Message -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-card class="error-card">
+      <ion-card-content class="error-content">
+        <ion-icon name="warning-outline" class="error-icon"></ion-icon>
+        <h3>Unable to Load Job Details</h3>
+        <p>{{ error }}</p>
+        <ion-button expand="block" (click)="retryLoad()" class="retry-btn">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-container">
+      <ion-spinner class="custom-spinner"></ion-spinner>
+      <p>Loading job details...</p>
+    </div>
+  </div>
+
+  <!-- Job Details -->
+  <div *ngIf="!loading && !error && job" class="job-details">
+    
+    <!-- Job Header -->
+    <div class="job-header-section">
+      <ion-card class="header-card">
+        <ion-card-content class="header-content">
+          <div class="job-main-info">
+            <div class="job-title-section">
+              <div class="job-avatar">
+                <ion-icon name="briefcase-outline" class="avatar-icon"></ion-icon>
+              </div>
+              <div class="job-title">
+                <h1 class="job-position">{{ job.title }}</h1>
+                <div class="company-info">
+                  <ion-icon name="business-outline" class="company-icon"></ion-icon>
+                  <span class="company-name">{{ job.business?.business_name || 'Company' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="status-badges">
+              <ion-badge [color]="isJobActive(job) ? 'success' : 'warning'" class="status-badge">
+                {{ isJobActive(job) ? 'Active' : 'Expired' }}
+              </ion-badge>
+              <ion-badge [color]="getEmploymentTypeColor(job.employment_type)" class="type-badge">
+                {{ job.employment_type | titlecase }}
+              </ion-badge>
+            </div>
+          </div>
+
+          <div class="job-meta-grid">
+            <div class="meta-item">
+              <div class="meta-icon-wrapper">
+                <ion-icon name="cash-outline" class="meta-icon"></ion-icon>
+              </div>
+              <div class="meta-content">
+                <div class="meta-label">Salary</div>
+                <div class="meta-value">{{ formatSalary(job.salary_range) }}</div>
+              </div>
+            </div>
+            
+            <div class="meta-item">
+              <div class="meta-icon-wrapper">
+                <ion-icon name="location-outline" class="meta-icon"></ion-icon>
+              </div>
+              <div class="meta-content">
+                <div class="meta-label">Location</div>
+                <div class="meta-value">{{ job.location }}</div>
+              </div>
+            </div>
+            
+            <div class="meta-item">
+              <div class="meta-icon-wrapper">
+                <ion-icon name="time-outline" class="meta-icon"></ion-icon>
+              </div>
+              <div class="meta-content">
+                <div class="meta-label">Job Type</div>
+                <div class="meta-value">{{ job.job_type | titlecase }}</div>
+              </div>
+            </div>
+            
+            <div class="meta-item">
+              <div class="meta-icon-wrapper">
+                <ion-icon name="school-outline" class="meta-icon"></ion-icon>
+              </div>
+              <div class="meta-content">
+                <div class="meta-label">Experience</div>
+                <div class="meta-value">{{ job.experience_level | titlecase }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deadline-section">
+            <div class="deadline-info">
+              <ion-icon name="calendar-outline" class="deadline-icon"></ion-icon>
+              <div class="deadline-content">
+                <div class="deadline-label">Application Deadline</div>
+                <div class="deadline-date">{{ formatDate(job.application_deadline) }}</div>
+              </div>
+            </div>
+            <ion-badge [color]="getDeadlineColor(job.application_deadline)" class="deadline-badge">
+              {{ getDaysRemaining(job.application_deadline) }}
+            </ion-badge>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Job Details Sections -->
+    <div class="job-sections">
+      
+      <!-- Job Description -->
+      <ion-card class="section-card">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="document-text-outline" class="title-icon"></ion-icon>
+            Job Description
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="description-text" [innerHTML]="formatDescription(job.description)"></div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Requirements -->
+      <ion-card class="section-card" *ngIf="job.requirements">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="list-outline" class="title-icon"></ion-icon>
+            Requirements
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="requirements-text" [innerHTML]="formatDescription(job.requirements)"></div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Skills Required -->
+      <ion-card class="section-card" *ngIf="job.skills_required && job.skills_required.length > 0">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="build-outline" class="title-icon"></ion-icon>
+            Skills Required
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="skills-container">
+            <ion-chip 
+              *ngFor="let skill of job.skills_required" 
+              [color]="getExperienceLevelColor(job.experience_level)"
+              class="skill-chip"
+            >
+              {{ skill }}
+            </ion-chip>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Benefits -->
+      <ion-card class="section-card" *ngIf="job.benefits && job.benefits.length > 0">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="gift-outline" class="title-icon"></ion-icon>
+            Benefits & Perks
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="benefits-list">
+            <div *ngFor="let benefit of job.benefits" class="benefit-item">
+              <ion-icon name="checkmark-circle-outline" class="benefit-icon"></ion-icon>
+              <span class="benefit-text">{{ benefit }}</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Company Information -->
+      <ion-card class="section-card" *ngIf="job.business">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="business-outline" class="title-icon"></ion-icon>
+            Company Information
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="company-details">
+            <div class="company-item">
+              <strong>Company Name:</strong>
+              <span>{{ job.business.business_name }}</span>
+            </div>
+            <div class="company-item">
+              <strong>Business Type:</strong>
+              <span>{{ job.business.business_type | titlecase }}</span>
+            </div>
+            <div class="company-item" *ngIf="job.business.contact_email">
+              <strong>Contact Email:</strong>
+              <span>{{ job.business.contact_email }}</span>
+            </div>
+            <div class="company-item" *ngIf="job.business.contact_phone">
+              <strong>Contact Phone:</strong>
+              <span>{{ formatPhoneNumber(job.business.contact_phone) }}</span>
+            </div>
+            <div class="company-item" *ngIf="job.business.website">
+              <strong>Website:</strong>
+              <span>{{ job.business.website }}</span>
+            </div>
+            <div class="company-item">
+              <strong>Verification Status:</strong>
+              <ion-badge [color]="getVerificationStatusColor(job.business.verification_status)" class="status-badge">
+                {{ job.business.verification_status | titlecase }}
+              </ion-badge>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Job Metadata -->
+      <ion-card class="section-card">
+        <ion-card-header class="section-header">
+          <ion-card-title class="section-title">
+            <ion-icon name="information-circle-outline" class="title-icon"></ion-icon>
+            Job Information
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="section-content">
+          <div class="metadata-grid">
+            <div class="metadata-item">
+              <strong>Job ID:</strong>
+              <span>#{{ job.id }}</span>
+            </div>
+            <div class="metadata-item">
+              <strong>Category:</strong>
+              <span>{{ job.category || 'Not specified' }}</span>
+            </div>
+            <div class="metadata-item">
+              <strong>Posted On:</strong>
+              <span>{{ formatDate(job.created_at) }}</span>
+            </div>
+            <div class="metadata-item">
+              <strong>Last Updated:</strong>
+              <span>{{ formatDate(job.updated_at) }}</span>
+            </div>
+            <div class="metadata-item">
+              <strong>Status:</strong>
+              <ion-badge [color]="job.status === 'active' ? 'success' : 'warning'" class="status-badge">
+                {{ job.status | titlecase }}
+              </ion-badge>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Action Buttons -->
+   
+  </div>
+</ion-content>

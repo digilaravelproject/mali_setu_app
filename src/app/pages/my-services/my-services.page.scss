@@ -1,0 +1,395 @@
+// My Services Page Styles - Responsive & Dark Mode Ignored
+
+// Force light theme on all elements
+:root {
+  --ion-color-primary: #C62D86;
+  --ion-color-primary-rgb: 198, 45, 134;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ae2876;
+  --ion-color-primary-tint: #cc4292;
+}
+
+// Global overrides for dark mode
+ion-content {
+  --background: #f8f9fa !important;
+  background: #f8f9fa !important;
+  color: #333333 !important;
+}
+
+ion-header {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+ion-toolbar {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --border-color: #e0e0e0 !important;
+}
+
+ion-title {
+  --color: #C62D86 !important;
+  color: #C62D86 !important;
+  font-weight: 600;
+  font-size: clamp(16px, 4vw, 18px);
+}
+
+ion-back-button {
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+ion-card-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+// Main container
+.services-container {
+  padding: clamp(12px, 3vw, 20px);
+  background: #f8f9fa !important;
+  min-height: 100%;
+
+  ion-grid {
+    padding: 0;
+
+    ion-row {
+      margin: 0 clamp(-4px, -1vw, -8px);
+
+      ion-col {
+        padding: clamp(4px, 1vw, 8px);
+      }
+    }
+  }
+
+  .service-card {
+    margin: 0;
+    border-radius: clamp(10px, 2.5vw, 12px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    height: 100%;
+    min-height: clamp(160px, 30vw, 200px);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0 !important;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    ion-card-content {
+      padding: clamp(12px, 2.5vw, 16px);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: clamp(8px, 1.5vw, 12px);
+
+      .service-name {
+        font-weight: 600;
+        font-size: clamp(14px, 3vw, 16px);
+        color: #333333 !important;
+        margin: 0;
+        padding-right: clamp(8px, 1.5vw, 12px);
+        word-break: break-word;
+        line-height: 1.3;
+      }
+
+      .service-actions {
+        display: flex;
+        gap: clamp(6px, 1.2vw, 10px);
+        flex-shrink: 0;
+
+        ion-icon {
+          font-size: clamp(16px, 3.2vw, 18px);
+          cursor: pointer;
+          transition: color 0.2s ease;
+          padding: clamp(2px, 0.5vw, 4px);
+
+          &.edit-icon {
+            color: #28a745 !important;
+
+            &:hover {
+              color: #218838 !important;
+            }
+          }
+
+          &.delete-icon {
+            color: #dc3545 !important;
+
+            &:hover {
+              color: #c22e3e !important;
+            }
+          }
+        }
+      }
+    }
+
+    .product-tag {
+      font-size: clamp(11px, 2.2vw, 13px);
+      color: #666666 !important;
+      background: #f8f9fa !important;
+      padding: clamp(4px, 0.8vw, 6px) clamp(8px, 1.5vw, 12px);
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: clamp(8px, 1.5vw, 12px);
+      border: 1px solid #e0e0e0 !important;
+    }
+
+    .service-details {
+      font-size: clamp(12px, 2.5vw, 14px);
+      color: #555555 !important;
+      margin-bottom: clamp(10px, 2vw, 14px);
+      line-height: 1.4;
+      word-break: break-word;
+      flex-grow: 1;
+    }
+
+    .created-by {
+      font-size: clamp(11px, 2.2vw, 13px);
+      color: #888888 !important;
+      margin-top: auto;
+      text-align: left;
+      font-style: italic;
+      border-top: 1px solid #f0f0f0 !important;
+      padding-top: clamp(6px, 1.2vw, 8px);
+    }
+  }
+}
+
+// Responsive Design for Specific Screen Sizes
+
+// 375px to 667px (iPhone 6/7/8, X, etc.)
+@media (width: 375px) and (height: 667px) {
+  .services-container {
+    padding: 14px;
+    
+    .service-card {
+      min-height: 170px;
+    }
+  }
+}
+
+// 414px to 896px (iPhone XR, 11, etc.)
+@media (width: 414px) and (height: 896px) {
+  .services-container {
+    padding: 16px;
+    
+    .service-card {
+      min-height: 180px;
+    }
+  }
+}
+
+// 390px to 844px (iPhone 12/13 Pro)
+@media (width: 390px) and (height: 844px) {
+  .services-container {
+    padding: 15px;
+    
+    .service-card {
+      min-height: 175px;
+    }
+  }
+}
+
+// 430px to 932px (iPhone 14 Pro Max)
+@media (width: 430px) and (height: 932px) {
+  .services-container {
+    padding: 18px;
+    
+    .service-card {
+      min-height: 190px;
+    }
+  }
+}
+
+// 412px to 915px (Samsung Galaxy devices)
+@media (width: 412px) and (height: 915px) {
+  .services-container {
+    padding: 16px;
+    
+    .service-card {
+      min-height: 185px;
+    }
+  }
+}
+
+// 360px to 740px (Various Android devices)
+@media (width: 360px) and (height: 740px) {
+  .services-container {
+    padding: 12px;
+    
+    .service-card {
+      min-height: 165px;
+    }
+  }
+}
+
+// 768px to 1024px (Tablets)
+@media (min-width: 768px) and (max-width: 1024px) {
+  .services-container {
+    padding: 20px 24px;
+    
+    .service-card {
+      min-height: 200px;
+    }
+  }
+}
+
+// 820px to 1180px (Larger Tablets)
+@media (min-width: 820px) and (max-width: 1180px) {
+  .services-container {
+    padding: 22px 28px;
+  }
+}
+
+// 1024px to 1366px (Desktop)
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .services-container {
+    padding: 24px 32px;
+    
+    .service-card {
+      min-height: 220px;
+    }
+  }
+}
+
+// 912px to 1368px (Surface Duo etc.)
+@media (min-width: 912px) and (max-width: 1368px) {
+  .services-container {
+    padding: 20px 28px;
+  }
+}
+
+// 540px to 720px (Various tablets)
+@media (min-width: 540px) and (max-width: 720px) {
+  .services-container {
+    padding: 16px 20px;
+    
+    .service-card {
+      min-height: 180px;
+    }
+  }
+}
+
+// 344px to 882px (Smaller devices)
+@media (min-width: 344px) and (max-width: 882px) {
+  .services-container {
+    padding: 14px;
+  }
+}
+
+// 883px to 1283px (Medium tablets)
+@media (min-width: 883px) and (max-width: 1283px) {
+  .services-container {
+    padding: 20px 24px;
+  }
+}
+
+// 412px to 912px (Fold devices)
+@media (min-width: 412px) and (max-width: 912px) {
+  .services-container {
+    padding: 16px 20px;
+  }
+}
+
+// 1024px to 600px (Landscape tablets)
+@media (min-width: 600px) and (max-width: 1024px) and (orientation: landscape) {
+  .services-container {
+    padding: 12px 16px;
+    
+    .service-card {
+      min-height: 160px;
+    }
+  }
+}
+
+// Very small devices (below 320px)
+@media (max-width: 319px) {
+  .services-container {
+    padding: 8px;
+    
+    .service-card {
+      min-height: 150px;
+      
+      ion-card-content {
+        padding: 10px;
+      }
+    }
+  }
+}
+
+// Height adjustments for short screens
+@media (max-height: 600px) {
+  .services-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  .service-card {
+    min-height: 150px !important;
+  }
+}
+
+// Override any potential dark mode styles
+@media (prefers-color-scheme: dark) {
+  .services-container,
+  ion-content,
+  ion-header,
+  ion-toolbar {
+    background: #f8f9fa !important;
+    color: #333333 !important;
+  }
+  
+  .service-card {
+    background: #ffffff !important;
+    border-color: #e0e0e0 !important;
+  }
+  
+  .service-name {
+    color: #333333 !important;
+  }
+  
+  .product-tag {
+    background: #f8f9fa !important;
+    color: #666666 !important;
+    border-color: #e0e0e0 !important;
+  }
+  
+  .service-details {
+    color: #555555 !important;
+  }
+  
+  .created-by {
+    color: #888888 !important;
+  }
+  
+  .edit-icon {
+    color: #28a745 !important;
+  }
+  
+  .delete-icon {
+    color: #dc3545 !important;
+  }
+  
+  ion-title {
+    color: #C62D86 !important;
+  }
+}
